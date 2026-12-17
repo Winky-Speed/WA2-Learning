@@ -15,6 +15,18 @@ def unique(pairs):
 stems = {'風':{'かぜ','かざ','ふう','ぷう','ぶう','ふり','ぶり'},
          '辛':{'から','つら','づら','しん','がら'},
          '空':{'そら','ぞら','から','あ','す','くう','むな'}}
+
+def check_reason(uid, reason):
+    """Reject empty explanations and bare verdicts. Language quality needs review."""
+    text = re.sub(r'[\W_]+', '', reason).lower()
+    if not text or text in {
+        'keep','change','unsure','pending','ok','正确','错误','保留','修改','存疑',
+        '读音正确','读音错误','原读音正确','原读音错误','符合语境','符合上下文',
+        '不符合语境','不符合上下文','没问题','无问题','不确定','无法判断','待复核',
+        '语境不足','上下文不足','证据不足','理由','略','同上',
+    }:
+        raise ValueError(f'{uid} 请说明本条的具体词义、搭配、读音边界或未解决的疑点')
+
 def validate(items,source,*,allow_pending=False,formatter=None,pilot=True):
     checked = {}
     for num,record in enumerate(source.splitlines(),1):
@@ -33,6 +45,8 @@ def validate(items,source,*,allow_pending=False,formatter=None,pilot=True):
             raise ValueError(f'{uid} 原读音不符或判断未完成')
         if not 1<=len(res['reason'].strip())<=100 or any(ord(c)<32 for c in res['reason']):
             raise ValueError(f'{uid} 理由为空、含控制符或过长')
+        if 'prev' in t and 'next' in t:
+            check_reason(uid, res['reason'])
         if d=='change':
             if y==old or not re.fullmatch('[ぁ-んー]{1,32}',y) or (pilot and y not in stems[t['target']]):
                 raise ValueError(f'{uid} 请复核新读音，检查送假名或罕见读法')
