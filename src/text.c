@@ -1,0 +1,291 @@
+// WA2 v1.3. The study build uses the original engine's sprite and glyph renderer.
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+typedef uint32_t U;
+typedef unsigned char B;
+typedef struct { U v[64]; } Sprite;
+typedef struct { U v[26]; } Args;
+typedef struct { U v[11]; } FontArgs;
+typedef struct { char name[16]; U id,offset; } Index;
+typedef int (__cdecl *Text)(Args);
+typedef int (__cdecl *Loader)(FontArgs);
+typedef int (__cdecl *Quad)(B *,int);
+typedef void (__cdecl *Glyph)(Sprite,U,int,int,int,int,int,int,U,int);
+#define ENGINE_TEXT ((Text)0x447f60)
+#define ENGINE_LOAD ((Loader)0x44b1d0)
+#define ENGINE_QUAD ((Quad)0xc50a00)
+#define ENGINE_GLYPH ((Glyph)0x447d70)
+#define FONT 980
+#define SLOT(n) ((B*)(0xa90ef8u + ((n)*128u)))
+#define EXPORT __declspec(dllexport) int __cdecl
+static WCHAR path[MAX_PATH];
+static void beside(const WCHAR *name) {
+    DWORD n=GetModuleFileNameW(NULL,path,MAX_PATH);
+    if(!n || n>=MAX_PATH-24){*path=0;return;}
+    while(n && path[n-1]!='\\')n--;
+    lstrcpyW(path+n,name);
+}
+static Index *entries;
+static B *data;
+static U count,bytes;
+static void initData(void){
+    if(entries)return;
+    beside(L"WA2Text.dat");
+    FILE *f=_wfopen(path,L"rb");
+    if(!f)return;
+    U header[2];
+    if(fread(header,4,2,f)!=2||header[0]!=76534||header[1]>24000000){fclose(f);return;}
+    count=header[0];bytes=header[1];
+    U size=count*sizeof(Index)+bytes;
+    Index *p=HeapAlloc(GetProcessHeap(),0,size);
+    if(p && fread(p,1,size,f)==size){
+        entries=p;data=(B*)(p+count);
+    }else if(p)HeapFree(GetProcessHeap(),0,p);
+    fclose(f);
+}
+#include "backlog.inc"
+#include "latin.inc"
+static int loaded=0;
+static const U names[4]={0x49fe84,0x49fe78,0x49fe68,0x49fe5c};
+static int ours(int i){
+    B *s=SLOT(FONT+i);
+    return s[0] && !strncmp((char*)s+5,(char*)names[i],32) && !strncmp((char*)s+0x45,"fnt",16);
+}
+// The original four texture IDs 452..455 stay in use by Chinese dialogue and menus.
+EXPORT WaFont(FontArgs a){
+    int r=ENGINE_LOAD(a);
+    initData();
+    if(entries)loadLatin(a);
+    if(!entries || (loaded && ours(0) && ours(1) && ours(2) && ours(3)))return r;
+    for(int i=0;i<4;i++){
+        if(SLOT(FONT+i)[0] && !ours(i))return r;
+    }
+    for(int i=0;i<4;i++){
+        FontArgs p=a;p.v[0]=FONT+i;p.v[1]=names[i];p.v[8]=(U)"fnt";
+        if(!ENGINE_LOAD(p))return r;
+    }
+    loaded=1;
+    return r;
+}
+
+static int japanese;
+enum { ORIGINAL, KANA, ROMAJI };
+static int reading;
+static void switchMode(int key){
+    if(key==VK_F5){japanese=!japanese;return;}
+    int target=key==VK_F6?KANA:ROMAJI;
+    reading=(japanese && reading==target)?ORIGINAL:target;
+    japanese=1;
+}
+// Each pass has its own coverage, including the native soft leading edge.
+static int rendering,shown;
+static B letterFade[1024];
+// The renderer scales individual glyphs for the author's <F...> passages.
+static struct { int nominalX,center,top,width; } anchors[1024];
+static float originX,originY;
+static int total,bodyCount,novel;
+static void keys(void){
+    static int prev5,prev6,prev7;
+    DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);
+    if(pid!=GetCurrentProcessId()){prev5=prev6=prev7=1;return;}
+    int a=GetAsyncKeyState(VK_F5)<0,b=GetAsyncKeyState(VK_F6)<0,c=GetAsyncKeyState(VK_F7)<0;
+    if(a&&!prev5)switchMode(VK_F5);
+    if(b&&!prev6)switchMode(VK_F6);
+    if(c&&!prev7)switchMode(VK_F7);
+    prev5=a;prev6=b;prev7=c;
+}
+// Observe Japanese glyphs only. The native renderer controls timing in both
+// languages, and ruby never contributes to the number of visible body glyphs.
+EXPORT WaQuad(B *sprite,int tex){
+    if(rendering&&shown<1024){
+        int id=*(short*)(sprite+0x4a);
+        if(id==FONT||id==FONT+1){
+            const float *pos=(const float*)(sprite+0x88);
+            anchors[shown].center=(int)((pos[0]+pos[1])*0.5f-originX+0.5f);
+            anchors[shown].top=(int)(pos[4]-originY+0.5f);
+            anchors[shown].width=(int)(pos[1]-pos[0]+0.5f);
+            letterFade[shown++]=sprite[0x66];
+        }
+    }
+    return ENGINE_QUAD(sprite,tex);
+}
+typedef struct {U code; int x,y;int small;int advance;int group;} Char;
+static Char items[2400];
+static void add(U code,int x,int y,int small,int adv,int group){
+    if(total<2400)items[total++]=(Char){code,x,y,small,adv,group};
+}
+static int dbl(B c){return c>=0x81 && (c<=0x9f||c>=0xe0);}
+static U sj(const B **s){
+    U code=*(*s)++;
+    if(dbl(code)&&**s)code|=(*(*s)++)<<8;
+    return code;
+}
+static int layout(const B *p){
+    int limit=novel?40:28,rows=novel?15:3,x=0,y=0;
+    int rubyEnd=-8;
+    total=bodyCount=0;
+    while(*p){
+        if(*p==1){p++;continue;}
+        if(*p=='\n'){p++;x=0;y++;rubyEnd=-8;continue;}
+        int annotated=(*p=='[');
+        if(annotated)p++;
+        U word[64];int n=0;
+        do{if(!*p||n==64)return 0;word[n++]=sj(&p);}while(annotated&&*p!='|');
+        if(x+n>limit && x){x=0;y++;rubyEnd=-8;}
+        if(y>=rows||n>limit)return 0;
+        int group=bodyCount+1;
+        for(int i=0;i<n;i++){
+            if(bodyCount>=1024)return 0;
+            anchors[bodyCount].nominalX=(x+i)*28+20;
+            bodyCount++;
+            add(word[i],(x+i)*28,y* (novel?43:42)+14,0,0,bodyCount);
+        }
+        if(annotated){
+            const B *r=++p;
+            while(*p&&*p!=']')p++;
+            if(!*p)return 0;
+            const B *slash=memchr(r,'/',p-r);
+            if(!slash || slash==r || slash+1==p || (p-slash-1)%2)return 0;
+            int len=slash-r, kanaCount=(p-slash-1)/2;
+            p++;
+            if(reading==KANA){
+                const B *kana=slash+1;
+                int right=min(limit*28,(x+n)*28+(*p=='['?4:24));
+                int left=max(0,max(rubyEnd+3,x*28-14));
+                int span=min(15*kanaCount,right-left);
+                if(span<=0)return 0;
+                int start=max(left,min(right-span,x*28+(n*28-span)/2+6));
+                int width=min(20,(span*4+kanaCount)/(3*kanaCount));
+                for(int j=0;j<kanaCount;j++){
+                    int center=start+((2*j+1)*span)/(2*kanaCount);
+                    add(sj(&kana),center,y*(novel?43:42),1,width,group);
+                }
+                rubyEnd=start+span;
+            }else if(reading==ROMAJI){
+                // Centre proportional type on the word. Reserve a gap between readings.
+                int right=min(limit*28,(x+n)*28+(*p=='['?4:24));
+                int left=max(0,max(rubyEnd+4,x*28-14));
+                int sum=0;
+                for(int j=0;j<len;j++)if(r[j]<128)sum+=advance[r[j]];
+                int natural=(sum+1)/2;
+                int span=min(natural,right-left);
+                if(span>0){
+                    int start=max(left,min(right-span,x*28+(n*28-span)/2+6));
+                    int width=max(6,(20*span+natural/2)/natural);
+                    int offset=0;
+                    for(int j=0;j<len;j++)if(r[j]<128){
+                        int d=advance[r[j]];
+                        int center=start+((offset*2+d)*span+sum)/(sum*2);
+                        if(latin_index[r[j]])add(r[j],center,y*(novel?43:42),1,width,group);
+                        offset+=d;
+                    }
+                    rubyEnd=start+span;
+                }
+            }
+        }
+        x+=n;
+    }
+    return bodyCount>0&&total<2400;
+}
+
+static void paintReadings(Args a,int amount){
+    Sprite drawing=*(Sprite*)a.v[0];
+    *(short*)((B*)&drawing+0x4a)=LATIN;
+    int shadow=a.v[18]!=0;
+    U tint=shadow?0x071729:0xffed9f;
+    for(int i=0;i<total;i++){
+        Char q=items[i];
+        if(!q.small||q.group>amount)continue;
+        U ink=((U)letterFade[q.group-1]<<24)|tint;
+        int index=q.group-1;
+        int w=q.advance,h=20,x=q.x-w/2,y=q.y;
+        int size=anchors[index].width;
+        if(size>0&&size<32){
+            int dx=q.x-anchors[index].nominalX;
+            w=max(4,(w*size+16)/32);
+            h=max(14,(20*size+16)/32);
+            x=anchors[index].center+dx*size/32-w/2;
+            y=max(0,anchors[index].top-h+1);
+        }
+        U glyph=reading==KANA?q.code:32+latin_index[q.code];
+        ENGINE_GLYPH(drawing,glyph,x,y,x+w,y+h,0,40,ink,shadow);
+    }
+}
+// The original buffer is immutable. Copy it in full for the native renderer.
+// For the log remove only the segment boundaries, respecting the newest page.
+static int sentence(B *display,const B *jp,int history,int segment){
+    const B *last=data+bytes;
+    if(jp<data||jp>=last)return 0;
+    const B *p=memchr(jp,0,min((size_t)(last-jp),4096));
+    if(!p||++p>=last)return 0;
+    const B *end=memchr(p,0,min((size_t)(last-p),2048));
+    if(!end)return 0;
+    if(!history){
+        memcpy(display,p,end-p+1);
+        return end>p;
+    }
+    B *out=display;
+    while(p<end){
+        if(end-p>=2&&*p=='\\'&&p[1]=='k'){
+            if(segment--<=0)break;
+            p+=2;
+        }else{
+            if(dbl(*p)&&p+1<end)*out++=*p++;
+            *out++=*p++;
+        }
+    }
+    *out=0;
+    return out!=display;
+}
+static int paint(Args a,B *display,int history){
+    Sprite drawing=*(Sprite*)a.v[0];
+    *(short*)((B*)&drawing+0x4a)=FONT;
+    a.v[0]=(U)&drawing;
+    a.v[11]=(U)display;
+    // Keep the live reveal counter and segment number across F5/F6/F7.
+    // History always uses the engine's immediate display path.
+    if(history){a.v[12]=(U)-1;a.v[13]=(U)-1;}
+    int labels=reading!=ORIGINAL && isLatin(0)&&isLatin(1);
+    if(labels){
+        a.v[25]=0;
+        originX=*(float*)((B*)&drawing+0x88);
+        originY=*(float*)((B*)&drawing+0x98);
+    }
+    shown=0;rendering=labels;
+    int complete=ENGINE_TEXT(a);
+    rendering=0;
+    if(labels)paintReadings(a,shown);
+    return complete;
+}
+EXPORT WaBody(Args a){
+    int phase=*(int*)0x4cfc64;
+    U slot=a.v[24]-0xa7f308;
+    int hist=phase==5 && slot>=3*52 && slot<=6*52 && slot%52==0;
+    if(!hist&&(slot||phase==5||phase==6))return ENGINE_TEXT(a);
+    if(a.v[18] || !*((B*)(a.v[24]-16)))keys();
+    if(!loaded||!*(U*)0x4cfc60||(!hist&& !*(B*)0xaf51f9))return ENGINE_TEXT(a);
+    const char *chapter=(const char*)0xa370a0;
+    U id=*(U*)0xa36148;
+    int size=*(int*)0x51e5f8;
+    const B *cn=hist?(const B*)a.v[11]:(const B*)0x4cfc9c;
+    const B *jp;
+    int age=0;
+    novel=hist?(a.v[3]==40||a.v[4]==15):*(U*)0x4cfc84!=0;
+    if(hist){
+        if(!japanese||!cn)return ENGINE_TEXT(a);
+        jp=historyLine(slot/52-3,size,*(int*)0x51e5f4,novel,cn,chapter,id,&age);
+    }else{
+        const Index *entry=byId(chapter,id);
+        jp=verified(entry,cn);
+        remember(jp?entry:NULL,size);
+    }
+    if(!japanese||!jp||!ours(0)||!ours(1)||!ours(2)||!ours(3))return ENGINE_TEXT(a);
+    int segment=hist&&novel&&!age ? max(0,*(int*)0x4cfc74-1):1024;
+    B display[2048];
+    if(!sentence(display,jp,hist,segment))return ENGINE_TEXT(a);
+    if(reading!=ORIGINAL&&!layout(jp))return ENGINE_TEXT(a);
+    return paint(a,display,hist);
+}
