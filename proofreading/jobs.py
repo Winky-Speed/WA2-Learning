@@ -33,6 +33,62 @@ def tasks(key):
         raise ValueError('任务丢失或编号重复 '+key)
     return items
 
+def select_batches(specs):
+    selected = {}
+    for spec in specs:
+        first, sep, last = spec.partition('-')
+        if not sep:
+            last = first
+        if (first not in batches or last not in batches
+                or first[0] != last[0] or first > last):
+            raise ValueError('无效批号 ' + spec)
+        selected.update(dict.fromkeys(k for k in batches if first <= k <= last))
+    return selected
+
+def context_hashes():
+    hashes = json.loads(read(ROOT/'context/sha256.json'), object_pairs_hook=unique)
+    if set(hashes) != set(batches):
+        raise ValueError('语境清单与任务批次不一致')
+    return hashes
+
+def contexts(key, items, hashes):
+    text = read(ROOT/'context'/(key+'.jsonl'))
+    if hashlib.sha256(text.encode()).hexdigest() != hashes[key]:
+        raise ValueError('语境文件已改变 ' + key)
+    rows = [json.loads(line, object_pairs_hook=unique) for line in text.splitlines()]
+    if [r['id'] for r in rows] != list(items):
+        raise ValueError('语境编号或行序不匹配 ' + key)
+    for row in rows:
+        t = items[row['id']][0]
+        if (set(row) != {'id','prev','context','next'}
+                or not all(isinstance(x, str) for x in row.values())
+                or t['context'] not in row['context']
+                or max(len(row['prev']), len(row['next'])) > 19
+                or len(row['context']) > 40 + len(t['target'])):
+            raise ValueError('语境内容不匹配 ' + row['id'])
+    return rows
+
+def show_context(specs, unsure, uid):
+    hashes = context_hashes()
+    found = 0
+    for key in select_batches(specs):
+        items = tasks(key)
+        if unsure:
+            checked = validate(items, read(result(key)), pilot=False)
+        for row in contexts(key, items, hashes):
+            rid = row['id']
+            if uid and uid != rid:
+                continue
+            if unsure and checked[rid]['decision'] != 'unsure':
+                continue
+            t = items[rid][0]
+            print(json.dumps(dict(batch=key, target=t['target'], old=t['old'],
+                                  count=t['count'], **row), ensure_ascii=False))
+            found += 1
+    if uid and not found:
+        raise ValueError('指定批次中没有编号 ' + uid)
+    print('匹配', found, '条', file=sys.stderr)
+
 def archive():
     ds={}
     for name,expected in [('DS500',500),('DS10000',10000)]:
@@ -52,6 +108,10 @@ def validate_result(key,items):
     return checked
 
 def verify():
+    hashes = context_hashes()
+    if {x.stem for x in (ROOT/'context').glob('*.jsonl')} != set(batches):
+        raise ValueError('语境目录与清单不一致')
+    neighbors = 0
     prior=archive()
     flags=records(ROOT/'deepseek/flags.jsonl')
     highest={r['id'] for r in flags}
@@ -70,6 +130,7 @@ def verify():
         raise ValueError('目录与清单不一致')
     for key in batches:
         items=tasks(key)
+        neighbors += sum(bool(r['prev'] and r['next']) for r in contexts(key, items, hashes))
         if seen.intersection(items): raise ValueError('重复派发 '+key)
         seen.update(items)
         counts[key[0]]+=sum(t['count'] for t,_ in items.values())
@@ -86,14 +147,23 @@ def verify():
         raise ValueError('覆盖范围有差异')
     for path in (ROOT/'results').glob('review-*.jsonl'):
         if path.stem[7:] not in {*batches,'A','B'}:raise ValueError('未知结果文件 '+path.name)
-    print('OK',len(batches),'batches',len(seen)-counts['pilot'],'tasks',counts)
+    print('OK',len(batches),'batches',len(seen)-counts['pilot'],'tasks with context,',
+          neighbors,'with both neighbors',counts)
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['status','init','check','compare','verify'])
-    p.add_argument('batch',nargs='?')
+    p.add_argument('action',choices=['status','init','check','compare','verify','context'])
+    p.add_argument('batch',nargs='*')
+    filters = p.add_mutually_exclusive_group()
+    filters.add_argument('--unsure', action='store_true', help='仅列出已完成批次的存疑项')
+    filters.add_argument('--id', help='仅列出指定编号')
     a=p.parse_args()
-    key=a.batch
+    if a.action=='context':
+        if not a.batch: p.error('需要指定批号或范围，如 C201 或 C201-C210')
+        return show_context(a.batch, a.unsure, a.id)
+    if len(a.batch)>1 or a.unsure or a.id is not None:
+        p.error('仅 context 支持多个批次和筛选参数')
+    key=a.batch[0] if a.batch else None
     if a.action=='verify': return verify()
     if a.action=='status':
         for lane in 'RVCLK':

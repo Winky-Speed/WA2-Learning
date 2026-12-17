@@ -23,6 +23,7 @@ stage1-review.json
 !/proofreading/tasks/B.jsonl
 !/proofreading/results/review-*.jsonl
 !/proofreading/queue/*.jsonl
+!/proofreading/context/*.jsonl
 !/proofreading/deepseek/*.jsonl
 /engine/
 /WA2-Native/
