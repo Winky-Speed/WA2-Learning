@@ -4,7 +4,7 @@
 
 ## 校对
 
-直接进入 proofreading/，按该目录的 README.md 和 PROMPT.md 工作。只提交分配到的 results/review-批号.jsonl。校对独立于游戏版本与构建环境。维护者复核后才将建议纳入读音规则。
+直接进入 proofreading/，按该目录的 README.md 和 PROMPT.md 工作。新任务用 jobs.py，旧的 check.py 仅限已结束的 A/B。只提交分配到的 results/review-批号.jsonl。校对独立于游戏版本与构建环境。维护者复核后才将建议纳入读音规则。
 
 ## 现有实现
 

@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -14,7 +15,7 @@ def unique(pairs):
 stems = {'風':{'かぜ','かざ','ふう','ぷう','ぶう','ふり','ぶり'},
          '辛':{'から','つら','づら','しん','がら'},
          '空':{'そら','ぞら','から','あ','す','くう','むな'}}
-def validate(items,source,*,allow_pending=False,formatter=None):
+def validate(items,source,*,allow_pending=False,formatter=None,pilot=True):
     checked = {}
     for num,record in enumerate(source.splitlines(),1):
         if not record.strip(): continue
@@ -33,7 +34,7 @@ def validate(items,source,*,allow_pending=False,formatter=None):
         if not 1<=len(res['reason'].strip())<=100 or any(ord(c)<32 for c in res['reason']):
             raise ValueError(f'{uid} 理由为空、含控制符或过长')
         if d=='change':
-            if y==old or y not in stems[t['target']]:
+            if y==old or not re.fullmatch('[ぁ-んー]{1,32}',y) or (pilot and y not in stems[t['target']]):
                 raise ValueError(f'{uid} 请复核新读音，检查送假名或罕见读法')
             proposed = ''
             if formatter is not None:
