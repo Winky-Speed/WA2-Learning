@@ -1,6 +1,6 @@
 # 日语字幕校对
 
-**无需安装游戏或任何第三方依赖。** A、B 两批试校均已收录。下一步请先复核 **[R001 的 83 条](queue/R001.jsonl)**。可直接复制 [给 Codex 的指令](HANDOFF.md)。任务可能涉及剧透。请在私有仓库内协作。
+**无需安装游戏或任何第三方依赖。** A、B 两批试校均已收录。请按维护者分配的批号工作。所有 queue 批次均可查阅[前后文](context/)。可直接复制[给 Codex 的指令](HANDOFF.md)。任务可能涉及剧透。请在私有仓库内协作。
 
 | 批号 | 任务数 | 对应注音位置 | 用途 |
 | --- | ---: | ---: | --- |
@@ -13,26 +13,44 @@
 
 第一阶段数据库包含 76,534 条双语记录、313,336 处学习注音。另有 48 处已试校、219 处标注与原作保护范围重叠。续页重复显示的位置也计入位置数。C、L 涵盖之前没审过的 302,569 处。未匹配日文的汉化额外内容不在范围内。
 
-## 领取与交付
+## 本地与合作者共用流程
 
-和维护者约定批号并检查有无同名 PR，一批一分支。先从最新 origin/main 新建分支，例如 proofreading/r001。以下命令在 proofreading 目录执行，Windows 也可以用 py -3 代替 python。
-
-~~~shell
-python -X utf8 jobs.py status
-python -X utf8 jobs.py init R001
-~~~
-
-1. 按 [校对规则](PROMPT.md) 只读分配的 queue/批号.jsonl，填写 results/review-批号.jsonl。建议每次 20 条。init 遇到已有文件会停止，直接续填即可。没有 Python 时也可按样例手工创建结果。
-2. 任务的 old 是游戏基线注音。独立判断，不读其他模型答案。context 只截取目标附近的片段，彼此不连续，不能根据前后编号推测剧情。count 是该组覆盖的位置数。C 按目标、旧音及两边各至多两个字符分组，L 仅按词形和旧音分组。所示语境只代表一个例子，不能保证组内处处相同。不同读法均可能成立时标 unsure，注明需要哪类上下文。多处共享一组不会触发自动替换。
-3. 完成后运行下方校验。只提交自己的结果文件，创建面向 main 的 PR。写明批号、保留/修改/存疑数量及需要进一步核实的编号。
+先确认分配的批号范围。GitHub 协作时先核对有无重复 PR，从最新 origin/main 建独立分支。本地校对可直接使用同一套命令。以下在 proofreading 目录执行，只用 Python 标准库。Windows 可将 python 换成 py -3。示例范围需要替换为实际分配的批号。
 
 ~~~shell
-python -X utf8 jobs.py check R001
+python -X utf8 jobs.py next C201-C210
 ~~~
+
+1. **读取任务。** next 核对任务和语境文件的哈希、编号及行序，按需创建当前批次的结果模板。每次输出同批最多 20 条未完成记录，包含 id、target、old、prev、context、next、count。已有结果会保留。单批可以写 C201，多段可写 C201-C210 L051-L052。
+2. **逐条判断。** 按[校对规则](PROMPT.md)读完每条可用的前文、当前句和后文。先独立判断【目标】的读音，再与 old 比较。每条写明 keep、change 或 unsure 及具体中文理由。禁止只看 queue 短片段或参考其他模型的答案。
+3. **回填并继续。** 仅编辑命令提示的 results/review-批号.jsonl 中对应的 pending 行。保留其余行，保存后重复相同 next 命令。它会验证已填内容，跳过已完成的行，进入下一组或下一批。中断后重复原命令即可。
+4. **验收。** 提示全部完成后对同一范围运行下方命令。缺文件、未完成、错序、空理由和常见空泛回答都会报错。程序无法确认是否认真阅读或判断是否正确，合并前仍需抽查语境与理由。协作者只提交分配的结果文件，向 main 创建 PR，汇报数量、疑点和检查结果。
+
+~~~shell
+python -X utf8 jobs.py check C201-C210
+~~~
+
+没有 Python 时，手工按 id 对齐同批 queue 和 context，逐条读完三段，按 [PROMPT.md](PROMPT.md) 回填并注明未运行校验。不要在缺少语境文件时只用 queue 作答。旧的 init 命令仅创建空模板，已有模板也可以用 next 继续。
+
+count 是该组覆盖的位置数。C 按目标、旧音及两边各至多两个字符分组，L 仅按词形和旧音分组。语境只代表一个例子，多处共享一组不会触发自动替换。
+
+## 查前后文和复核存疑项
+
+按 id 查同名批次的 [context](context/) 文件。prev 为同章上一页末尾，context 为【目标】左右各最多 18 字，next 为下一页开头。相邻页各截取最多 18 字，截断处添加省略号。续页合并后再找相邻页，缺失的一侧留空。脚本顺序在剧情分支处可能与实际播放顺序不同。每个分组只展示原任务的代表例。
+
+以下命令均只读。第一条查一个编号。第二条只列出指定范围内当前标记为 unsure 的记录，需要本地已有这些批次的完整结果。请按实际分工替换批号。
+
+~~~shell
+python -X utf8 jobs.py context C201 --id C-3de79c71f2a25f64
+python -X utf8 jobs.py context R001 V001-V005 C001-C005 --unsure
+~~~
+
+分批复核时可将范围缩小至单批。每行输出包含批号、任务 ID、词形、旧音、覆盖数和语境。不要把这些字段复制进结果文件。对已有结果无需再运行 init。只修改获分配的存疑行，每条重新阅读三段并写明判断和理由，依据仍不足时保留 unsure。逐批运行 jobs.py check 批号。
 
 ## 维护者使用
 
 - [初审记录与复核说明](deepseek/README.md) 供复核后对照。用 `python -X utf8 jobs.py compare R001` 查看与 DeepSeek 的分歧，仅适用于 R/V/K。
-- `python -X utf8 jobs.py verify` 验证清单、任务哈希、编号、覆盖数量、初审结果及已有提交。校验通过只表明数据结构完整。status 在本地统计结果文件，无法看到其他人尚未合并的分支。
+- `python -X utf8 jobs.py verify` 验证清单、任务与语境哈希、编号、覆盖数量、初审结果及已有提交。校验通过只表明数据结构完整。status 在本地统计结果文件，无法看到其他人尚未合并的分支。
+- 生成定位表后，在仓库根目录运行 `python -X utf8 tools/context.py all --check-only` 核对基线。用 `python -X utf8 tools/context.py C201` 在 .local/context 生成单批样例。维护者可用 `python -X utf8 tools/context.py all --export-review` 重新生成全部短语境与校验清单。
 - 试校 A/B 的 tasks、results、check.py 继续保留，用 `python -X utf8 check.py` 检查。新批次改用 jobs.py。
 - 同版游戏完成第一阶段基线构建后，在仓库根目录用 `.\.venv\Scripts\python.exe -X utf8 tools\catalog.py` 复现清单并在本地生成 .local/coverage.tsv。脚本要求基线与当前清单一致。通过编号回查整组原句后，维护者单独修正规则、验证和构建。不要提交定位表、完整剧本或游戏成品。

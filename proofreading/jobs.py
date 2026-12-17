@@ -33,6 +33,104 @@ def tasks(key):
         raise ValueError('任务丢失或编号重复 '+key)
     return items
 
+def select_batches(specs):
+    selected = {}
+    for spec in specs:
+        first, sep, last = spec.partition('-')
+        if not sep:
+            last = first
+        if (first not in batches or last not in batches
+                or first[0] != last[0] or first > last):
+            raise ValueError('无效批号 ' + spec)
+        selected.update(dict.fromkeys(k for k in batches if first <= k <= last))
+    return selected
+
+def context_hashes():
+    hashes = json.loads(read(ROOT/'context/sha256.json'), object_pairs_hook=unique)
+    if set(hashes) != set(batches):
+        raise ValueError('语境清单与任务批次不一致')
+    return hashes
+
+def contexts(key, items, hashes):
+    text = read(ROOT/'context'/(key+'.jsonl'))
+    if hashlib.sha256(text.encode()).hexdigest() != hashes[key]:
+        raise ValueError('语境文件已改变 ' + key)
+    rows = [json.loads(line, object_pairs_hook=unique) for line in text.splitlines()]
+    if [r['id'] for r in rows] != list(items):
+        raise ValueError('语境编号或行序不匹配 ' + key)
+    for row in rows:
+        t = items[row['id']][0]
+        if (set(row) != {'id','prev','context','next'}
+                or not all(isinstance(x, str) for x in row.values())
+                or t['context'] not in row['context']
+                or max(len(row['prev']), len(row['next'])) > 19
+                or len(row['context']) > 40 + len(t['target'])):
+            raise ValueError('语境内容不匹配 ' + row['id'])
+    return rows
+
+def review_items(key, hashes):
+    """One input for local and collaborative review, including every available cue."""
+    items = tasks(key)
+    for row in contexts(key, items, hashes):
+        task = items[row['id']][0]
+        task.update(row)
+    return items
+
+def init_result(key, items):
+    with result(key).open('x', encoding='utf8', newline='\n') as f:
+        for uid, (t, _) in items.items():
+            row = dict(id=uid, old=t['old'], decision='pending', new='', reason='')
+            f.write(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n')
+
+def review_page(key, items):
+    if not result(key).exists():
+        init_result(key, items)
+    checked = validate(items, read(result(key)), pilot=False, allow_pending=True)
+    pending = [uid for uid, r in checked.items() if r['decision'] == 'pending']
+    if not pending:
+        return False
+    print(key, '待校对', len(pending), '条，本次', min(20, len(pending)), '条，写入',
+          result(key).relative_to(ROOT), file=sys.stderr)
+    for uid in pending[:20]:
+        t = items[uid][0]
+        row = {k: t[k] for k in ('id','target','old','prev','context','next','count')}
+        print(json.dumps(row, ensure_ascii=False, separators=(',', ':')))
+    return True
+
+def run_assignment(action, specs):
+    hashes = context_hashes()
+    total = Counter()
+    for key in select_batches(specs):
+        items = review_items(key, hashes)
+        if action == 'next':
+            if review_page(key, items):
+                return
+        else:
+            checked = validate_result(key, items)
+            total.update(r['decision'] for r in checked.values())
+    if action == 'next':
+        print('指定批次均已完成，请运行 jobs.py check 核对并汇总。', file=sys.stderr)
+    else:
+        print('合计', sum(total.values()), '条', dict(total))
+
+def show_context(specs, unsure, uid):
+    hashes = context_hashes()
+    found = 0
+    for key in select_batches(specs):
+        items = review_items(key, hashes)
+        if unsure:
+            checked = validate(items, read(result(key)), pilot=False)
+        for rid, (t, _) in items.items():
+            if uid and uid != rid:
+                continue
+            if unsure and checked[rid]['decision'] != 'unsure':
+                continue
+            print(json.dumps(dict(batch=key, **t), ensure_ascii=False))
+            found += 1
+    if uid and not found:
+        raise ValueError('指定批次中没有编号 ' + uid)
+    print('匹配', found, '条', file=sys.stderr)
+
 def archive():
     ds={}
     for name,expected in [('DS500',500),('DS10000',10000)]:
@@ -52,6 +150,10 @@ def validate_result(key,items):
     return checked
 
 def verify():
+    hashes = context_hashes()
+    if {x.stem for x in (ROOT/'context').glob('*.jsonl')} != set(batches):
+        raise ValueError('语境目录与清单不一致')
+    neighbors = 0
     prior=archive()
     flags=records(ROOT/'deepseek/flags.jsonl')
     highest={r['id'] for r in flags}
@@ -69,7 +171,8 @@ def verify():
     if {x.stem for x in (ROOT/'queue').glob('*.jsonl')}!=set(batches):
         raise ValueError('目录与清单不一致')
     for key in batches:
-        items=tasks(key)
+        items=review_items(key, hashes)
+        neighbors += sum(bool(t['prev'] and t['next']) for t,_ in items.values())
         if seen.intersection(items): raise ValueError('重复派发 '+key)
         seen.update(items)
         counts[key[0]]+=sum(t['count'] for t,_ in items.values())
@@ -86,29 +189,41 @@ def verify():
         raise ValueError('覆盖范围有差异')
     for path in (ROOT/'results').glob('review-*.jsonl'):
         if path.stem[7:] not in {*batches,'A','B'}:raise ValueError('未知结果文件 '+path.name)
-    print('OK',len(batches),'batches',len(seen)-counts['pilot'],'tasks',counts)
+    print('OK',len(batches),'batches',len(seen)-counts['pilot'],'tasks with context,',
+          neighbors,'with both neighbors',counts)
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['status','init','check','compare','verify'])
-    p.add_argument('batch',nargs='?')
+    p.add_argument('action',choices=['next','status','init','check','compare','verify','context'])
+    p.add_argument('batch',nargs='*')
+    filters = p.add_mutually_exclusive_group()
+    filters.add_argument('--unsure', action='store_true', help='仅列出已完成批次的存疑项')
+    filters.add_argument('--id', help='仅列出指定编号')
     a=p.parse_args()
-    key=a.batch
+    if a.action=='context':
+        if not a.batch: p.error('需要指定批号或范围，如 C201 或 C201-C210')
+        return show_context(a.batch, a.unsure, a.id)
+    if a.unsure or a.id is not None:
+        p.error('仅 context 支持筛选参数')
+    if a.action in ('next','check'):
+        if not a.batch: p.error('需要指定分配的批号或范围，例如 C201-C210')
+        return run_assignment(a.action, a.batch)
+    if len(a.batch)>1:
+        p.error('仅 next、check、context 支持多个批次')
+    key=a.batch[0] if a.batch else None
     if a.action=='verify': return verify()
     if a.action=='status':
+        hashes = context_hashes()
         for lane in 'RVCLK':
             keys=[k for k in batches if k.startswith(lane)]
             done=[k for k in keys if result(k).exists()]
-            for k in done:validate(tasks(k),read(result(k)),pilot=False,allow_pending=True)
+            for k in done:validate(review_items(k,hashes),read(result(k)),pilot=False,allow_pending=True)
             print(lane,'已创建结果文件',len(done),'/',len(keys),'下一份未创建',next((k for k in keys if k not in done),'无'))
         return
     if not key:p.error('需要提供批次编号，如 R001')
-    items=tasks(key)
+    items=review_items(key, context_hashes())
     if a.action=='init':
-        with result(key).open('x',encoding='utf8',newline='\n') as f:
-            for uid,(t,_) in items.items():
-                row=dict(id=uid,old=t['old'],decision='pending',new='',reason='')
-                f.write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
+        init_result(key, items)
         print(key,len(items),result(key))
         return
     current=validate_result(key,items)
