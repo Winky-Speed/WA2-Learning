@@ -6,6 +6,7 @@
 
 | 你的任务 | 从这里开始 |
 | --- | --- |
+| 查看校对分工 | 在[任务清单](proofreading/ASSIGNMENTS.md)查看负责人和交付进度，或按批号筛选[批次明细（CSV）](proofreading/assignments.csv)。 |
 | 参与日语校对 | 进入 **[proofreading/ 校对区](proofreading/)**。各批次均有可按编号查询的前后文。[复制合作者指令](proofreading/HANDOFF.md)。无需游戏、词典或编译器。 |
 | 体验三种快捷键 | 准备同版游戏，按下方命令在自己电脑上构建一次。全程不需要调用 AI。 |
 | 开发或修复功能 | 先看 [工程交接](AGENTS.md)。游戏正文、历史记录、暂停和字体均有现成实现。 |
