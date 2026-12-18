@@ -1,4 +1,4 @@
-{"id":"C-4f74b95735e38e90","old":"いっしょ","decision":"keep","new":"","reason":"请求共同保护一纱，一緒に读いっしょに"}
+{"id":"C-4f74b95735e38e90","old":"いっしょ","decision":"keep","new":"","reason":"请求一起保护かずさ，用一緒に護る"}
 {"id":"C-a7adb91b0ebbd2ff","old":"か","decision":"keep","new":"","reason":"饮料还能续杯，お代わり中代读か"}
 {"id":"C-11e5dd6ccc44af42","old":"おそ","decision":"keep","new":"","reason":"为夜深打扰致歉，夜遅く取おそ"}
 {"id":"C-7b3b1621f0b642cd","old":"やわ","decision":"keep","new":"","reason":"痛苦逐渐缓和，和らぐ取やわ"}
@@ -13,7 +13,7 @@
 {"id":"C-df75cfb82a03a854","old":"とお","decision":"keep","new":"","reason":"未从头到尾弹过，通しで取とお"}
 {"id":"C-136797f63ff1e7da","old":"しんい","decision":"keep","new":"","reason":"自称资历最浅的新人，新入り去り读しんい"}
 {"id":"C-e481bd5239d6d71b","old":"ひと","decision":"keep","new":"","reason":"指受虐的人们，人たち读ひとたち"}
-{"id":"C-2ada506f7e764226","old":"ぎゃく","decision":"keep","new":"","reason":"反过来世界需要一纱，逆に读ぎゃくに"}
+{"id":"C-2ada506f7e764226","old":"ぎゃく","decision":"keep","new":"","reason":"转而是世界需要かずさ，逆に读ぎゃくに"}
 {"id":"C-5cffb16543fc0a3c","old":"さけ","decision":"keep","new":"","reason":"一口喝小酒盅里的酒，酒独用读さけ"}
 {"id":"C-77db11557a969452","old":"つか","decision":"keep","new":"","reason":"为共同生活而使用，動词使う取つか"}
 {"id":"C-5e197690a5c10d46","old":"たけや","decision":"keep","new":"","reason":"大声喊话的人是武也，名读たけや"}
@@ -85,7 +85,7 @@
 {"id":"C-752a444ee3dd30b7","old":"いま","decision":"keep","new":"","reason":"毕业典礼叙述转到此刻，今读いま"}
 {"id":"C-77d2a5b1d6e8d33c","old":"ほほえ","decision":"keep","new":"","reason":"希望雪菜真心微笑，微笑んで取ほほえ"}
 {"id":"C-f4dc098bc14533b7","old":"よん","decision":"keep","new":"","reason":"收到第四个，四個目首音读よん"}
-{"id":"C-162e29479edea5bb","old":"わか","decision":"keep","new":"","reason":"和一纱分别后，別れた取わか"}
+{"id":"C-162e29479edea5bb","old":"わか","decision":"keep","new":"","reason":"与かずさ分别用別れた，別读わか"}
 {"id":"C-d9a61f91b3aed325","old":"た","decision":"keep","new":"","reason":"顾此失彼的惯用句，立たず取た"}
 {"id":"C-83476c270d8b26c8","old":"ほう","decision":"keep","new":"","reason":"与背后方向相对，雪菜の方读ほう"}
 {"id":"C-c85997209afa12aa","old":"こ","decision":"keep","new":"","reason":"电话数量超过三位数，超えた取こ"}

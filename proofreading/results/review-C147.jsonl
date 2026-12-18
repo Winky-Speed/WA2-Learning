@@ -49,7 +49,7 @@
 {"id":"C-4d4bd3ba5ef736c9","old":"あ","decision":"keep","new":"","reason":"禁止再见面，動词会う只取あ"}
 {"id":"C-5339b5fadad765d6","old":"まえ","decision":"keep","new":"","reason":"开店前半小时，分后接まえ表提前"}
 {"id":"C-e0ef72e9a4e6dc06","old":"まえ","decision":"keep","new":"","reason":"回想两周之前，週間后接まえ"}
-{"id":"C-269acea41275fd09","old":"きも","decision":"keep","new":"","reason":"春希和一纱的心意，気持ち去ち为きも"}
+{"id":"C-269acea41275fd09","old":"きも","decision":"keep","new":"","reason":"提到春希的心意，気持ち只标きも"}
 {"id":"C-6212f8a40c86cb50","old":"あ","decision":"keep","new":"","reason":"只有那个时间有空，空いて读あいて"}
 {"id":"C-dadd39c9f8f5d2f8","old":"まえ","decision":"keep","new":"","reason":"回想两天前听倾诉，二日前尾读まえ"}
 {"id":"C-842b5b6b042483dd","old":"ちが","decision":"keep","new":"","reason":"辩解情况略有不同，違って取ちが"}
@@ -64,7 +64,7 @@
 {"id":"C-855727a376c31094","old":"いっしょ","decision":"keep","new":"","reason":"和雪菜结伴回去，一緒に读いっしょに"}
 {"id":"C-2f5d66d81a047c8e","old":"はるき","decision":"keep","new":"","reason":"需要说服的对象是春希，名读はるき"}
 {"id":"C-fdca8c973eda0b99","old":"まえ","decision":"keep","new":"","reason":"对正在被数落的人说话，お前尾读まえ"}
-{"id":"C-8afab80d752bb709","old":"さん","decision":"keep","new":"","reason":"一纱在校三年，三年間开头读さん"}
+{"id":"C-8afab80d752bb709","old":"さん","decision":"keep","new":"","reason":"かずさ在校三年，三年間开头读さん"}
 {"id":"C-dd87a2dde3777160","old":"べつ","decision":"keep","new":"","reason":"接否定表示并不饿，別に读べつに"}
 {"id":"C-38cef747d5112b7d","old":"かべ","decision":"keep","new":"","reason":"在队尾背靠墙壁，壁读かべ"}
 {"id":"C-4f3fe023218068b9","old":"ひと","decision":"keep","new":"","reason":"改变与人交往的方式，人独用读ひと"}
