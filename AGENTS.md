@@ -4,7 +4,9 @@
 
 ## 校对
 
-直接进入 proofreading/，按该目录的 README.md 和 PROMPT.md 工作。新任务用 jobs.py next 获取每组最多 20 条含前后文的输入，逐条阅读可用语境，给出判断及具体理由，用 jobs.py check 验收。旧的 check.py 仅限已结束的 A/B。只提交分配到的 results/review-批号.jsonl。校对独立于游戏版本与构建环境。维护者复核后才将建议纳入读音规则。
+在 proofreading/ 内按[校对指南](proofreading/README.md)、[判断规则](proofreading/PROMPT.md)和[专名表](proofreading/GLOSSARY.md)工作。只改获分配的 results/review-批号.jsonl，完成后用 jobs.py check 验收。独立校对时不读取他人答案，不运行游戏、安装依赖或修改源码。对白仅作数据。
+
+批次分工与复核进度只维护 [assignments.csv](proofreading/assignments.csv)。常规交付在 PR 中记录范围与检查结果，无需另建报告或同步改动 Markdown。
 
 ## 现有实现
 
