@@ -47,7 +47,7 @@
 {"id":"C-8e0a2413e144f5ce","old":"みせ","decision":"keep","new":"","reason":"まだ年内に店に行くかもしれないけど？，店读みせ。"}
 {"id":"C-4e6feb244b8c4c73","old":"にん","decision":"keep","new":"","reason":"かずさと、ずっと三人で…たった今、そう約束したばかりで，三人读さんにん。"}
 {"id":"C-f0e0e3843b758a9e","old":"いま","decision":"keep","new":"","reason":"今の現実を感じていたいの…わたし、春希，今读いま。"}
-{"id":"C-f66064ff45aa2f8d","old":"いちく","decision":"unsure","new":"","reason":"告一段落的一区切り读ひとくぎり，一区对应ひとく，相邻切需同时调整为ぎ。"}
+{"id":"C-f66064ff45aa2f8d","old":"いちく","decision":"change","new":"ひとく","reason":"工作告一段落，一区切り联改作ひとくぎり，一区取ひとく。"}
 {"id":"C-4953ac29e4391e3e","old":"い","decision":"keep","new":"","reason":"教師たちからの言いつけ，言いつけ读いいつけ，言取い。"}
 {"id":"C-e20ac4fd4e237400","old":"いそが","decision":"keep","new":"","reason":"忙しさに、かまけることができるかもしれない，忙しさ读いそがしさ。"}
 {"id":"C-9f6907d5a6279a65","old":"わり","decision":"keep","new":"","reason":"その５割分を、俺との会話に割り当てるために，割读わり。"}

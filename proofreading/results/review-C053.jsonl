@@ -8,7 +8,7 @@
 {"id":"C-c25481f67e705c4b","old":"こ","decision":"keep","new":"","reason":"来れた是来られた的口语缩约"}
 {"id":"C-8239328ad3fc809a","old":"はるき","decision":"keep","new":"","reason":"春希接くん作话题，读はるき"}
 {"id":"C-02420d318020b028","old":"せつな","decision":"keep","new":"","reason":"雪菜接は作话题，读せつな"}
-{"id":"C-c3c8c746c140b1b7","old":"と","decision":"unsure","new":"","reason":"止める可表示阻止とめる或放弃やめる，需动作对象"}
+{"id":"C-c3c8c746c140b1b7","old":"と","decision":"keep","new":"","reason":"双手被占无法阻挡外来动作，止める取と。"}
 {"id":"C-5307926d7cbe6ac9","old":"は","decision":"keep","new":"","reason":"恥ずかしくて表示因害羞"}
 {"id":"C-b6b2a74bd93bbb28","old":"きょう","decision":"keep","new":"","reason":"今日も表示今天也如此"}
 {"id":"C-f472b7aec8ffad7f","old":"ねん","decision":"keep","new":"","reason":"三年前より表示与三年前相比"}
@@ -38,7 +38,7 @@
 {"id":"C-a4d402303b848500","old":"のぞ","decision":"keep","new":"","reason":"俺を除く表示把我排除在外"}
 {"id":"C-4c70a69a4f0dc636","old":"ひ","decision":"keep","new":"","reason":"动词后接日表示发生事情的那天"}
 {"id":"C-c9ab79019666413e","old":"ひとこと","decision":"keep","new":"","reason":"その一言指雪菜说的那一句话"}
-{"id":"C-5db08f4f6424c599","old":"ばつ","decision":"unsure","new":"","reason":"罰可读ばつ表示惩罚或ばち表示报应，需上下文"}
+{"id":"C-5db08f4f6424c599","old":"ばつ","decision":"keep","new":"","reason":"因带人去贵店而施加的惩罚，用ばつ。"}
 {"id":"C-165191c76bb19c4b","old":"あ","decision":"keep","new":"","reason":"開けてもいい询问能否打开"}
 {"id":"C-9840c5422b579d43","old":"いっしょ","decision":"keep","new":"","reason":"一緒に表示会合后共同探望"}
 {"id":"C-6c8299aacb1dde21","old":"き","decision":"keep","new":"","reason":"ここに来る表示来到这里"}

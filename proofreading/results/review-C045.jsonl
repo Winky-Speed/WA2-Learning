@@ -47,7 +47,7 @@
 {"id":"C-b6b51cd521f50e2b","old":"ひと","decision":"keep","new":"","reason":"知ってる人指知道这件事的人"}
 {"id":"C-3a28de6951426b04","old":"はな","decision":"keep","new":"","reason":"話してくれる表示愿意与我说话"}
 {"id":"C-0dd6901941762432","old":"ほう","decision":"keep","new":"","reason":"レストランの方指餐厅那边"}
-{"id":"C-db0878182c01a8a2","old":"か","decision":"unsure","new":"","reason":"连续两天为ふつかれんぞく，需核对二是否标ふつ"}
+{"id":"C-db0878182c01a8a2","old":"か","decision":"keep","new":"","reason":"连续两天是ふつかれんぞく，日为か，联查二为ふつ。"}
 {"id":"C-6193243f18308491","old":"ねん","decision":"keep","new":"","reason":"西历数字后年是年份单位"}
 {"id":"C-612f2a315d101218","old":"くる","decision":"keep","new":"","reason":"息が苦しい表示呼吸困难"}
 {"id":"C-892d13b8784924e8","old":"いま","decision":"keep","new":"","reason":"今ここにいる指此刻在这里"}
@@ -74,7 +74,7 @@
 {"id":"C-842430d068a70995","old":"ま","decision":"keep","new":"","reason":"待っ为等待命令的中断形式"}
 {"id":"C-431218d390b26228","old":"わる","decision":"keep","new":"","reason":"悪いもの指不好的东西"}
 {"id":"C-4e6cdcfb5db680c7","old":"だい","decision":"keep","new":"","reason":"峰城大付指大学附属校，取だい"}
-{"id":"C-2f0fc6605058860c","old":"か","decision":"unsure","new":"","reason":"三日三晩中三日读みっか，需核对三的促音标注"}
+{"id":"C-2f0fc6605058860c","old":"か","decision":"keep","new":"","reason":"三天三夜的三日读みっか，已核三标みっ。"}
 {"id":"C-c4169afee7d3827c","old":"かあ","decision":"keep","new":"","reason":"母さん称呼母亲，读かあさん"}
 {"id":"C-d1c248f4fa44f632","old":"いま","decision":"keep","new":"","reason":"今でも表示即使到了现在"}
 {"id":"C-72c6a3378b77277a","old":"いま","decision":"keep","new":"","reason":"今まで表示截至此前，读いま"}

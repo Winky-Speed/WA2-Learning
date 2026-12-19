@@ -31,7 +31,7 @@
 {"id":"C-d4ca342528138be2","old":"じ","decision":"keep","new":"","reason":"回房已过凌晨三点，時读じ"}
 {"id":"C-658b57a590af9d5f","old":"ねん","decision":"keep","new":"","reason":"附属三年级的冬天，年读ねん"}
 {"id":"C-65f20d0082dd0b16","old":"ふたつき","decision":"keep","new":"","reason":"后接十一和十二月，近两个月读ふたつき"}
-{"id":"C-2b826b0da71c9fea","old":"なん","decision":"unsure","new":"","reason":"说与自己毫无关系，何も可读なにも或なんも"}
+{"id":"C-2b826b0da71c9fea","old":"なん","decision":"change","new":"なに","reason":"后文并列否定关联和兴趣，何も取なにも。"}
 {"id":"C-0ca26c32176285b8","old":"いちばん","decision":"keep","new":"","reason":"强调最初阶段，一番读いちばん"}
 {"id":"C-b0437d81c1b75508","old":"まえ","decision":"keep","new":"","reason":"警告你们会留级，お前ら读おまえら"}
 {"id":"C-494e9a871710b88e","old":"おぎそ","decision":"keep","new":"","reason":"疑问中的人物姓氏，小木曽读おぎそ"}

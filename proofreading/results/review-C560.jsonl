@@ -31,7 +31,7 @@
 {"id":"C-bd2e2558e6159369","old":"さま","decision":"keep","new":"","reason":"ご主人様の匂いを確かめ，读さま。"}
 {"id":"C-2db0ae967a7ea780","old":"まえ","decision":"keep","new":"","reason":"けどお前はピアノを，お前读まえ。"}
 {"id":"C-86222352908f1e6e","old":"つな","decision":"keep","new":"","reason":"いつでも繋がるようにしとけ，读つながる。"}
-{"id":"C-59852b7f4cf62d87","old":"つき","decision":"keep","new":"","reason":"病院の検査は週３回。月・水・金，月读つき。"}
+{"id":"C-59852b7f4cf62d87","old":"つき","decision":"change","new":"げつ","reason":"每周三次检查的月水金指周一三五，月取げつ。"}
 {"id":"C-14d2f00626b7f213","old":"いちおう","decision":"keep","new":"","reason":"一応、締め切りには間に合わせた，读いちおう。"}
 {"id":"C-91b75366cd0e4988","old":"せつな","decision":"keep","new":"","reason":"素直になって、雪菜を怒るべき，专名读せつな。"}
 {"id":"C-3dcc37def4c08221","old":"ひた","decision":"keep","new":"","reason":"タオルを何度もお湯に浸し，浸す读ひたす。"}

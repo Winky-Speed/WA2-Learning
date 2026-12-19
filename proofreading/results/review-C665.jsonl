@@ -31,7 +31,7 @@
 {"id":"C-0190e369815340cd","old":"おぎそ","decision":"keep","new":"","reason":"指小木曽，姓氏按表读おぎそ。"}
 {"id":"C-328a9553d4b02341","old":"ひとりぐ","decision":"keep","new":"","reason":"「一人暮らしの女性の部屋」名词一人暮らし，读ひとりぐらし，取ひとりぐ。"}
 {"id":"C-3da24d8552b688d5","old":"はっ","decision":"keep","new":"","reason":"「彼女が発したその罵声」动词発する，读はっした，取はっ。"}
-{"id":"C-f02faf360e6c2653","old":"いま","decision":"keep","new":"","reason":"「今日帰りに寄っとくよ」表今天，今读いま。"}
+{"id":"C-f02faf360e6c2653","old":"いま","decision":"unsure","new":"","reason":"前句说今天请了病假，回答今天回家路上顺道去，今日应合读きょう，须调整今和日帰。"}
 {"id":"C-9c373e757f98e9fb","old":"おと","decision":"keep","new":"","reason":"「お節介なピアノの音が」名词音，读おと。"}
 {"id":"C-700b57d84f44c3a4","old":"め","decision":"keep","new":"","reason":"「彼らが目を背けるほど」名词目，读め。"}
 {"id":"C-7956a2b77ef8f7ea","old":"きず","decision":"keep","new":"","reason":"「傷つき、傷つけた俺」名词傷，读きず。"}

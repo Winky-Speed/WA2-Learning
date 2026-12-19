@@ -93,7 +93,7 @@
 {"id":"C-b495adf695b78f18","old":"いま","decision":"keep","new":"","reason":"今の俺にはもどかしかった指现在的我，今读いま"}
 {"id":"C-5d727e1fb8700ffc","old":"えら","decision":"keep","new":"","reason":"選べる選択肢指能选择的选项，選读えら"}
 {"id":"C-518900e6ec6ce0be","old":"て","decision":"keep","new":"","reason":"春希の手には握力がかかった指春希的手被握紧，手读て"}
-{"id":"C-88d9ddc76679b336","old":"いち","decision":"keep","new":"","reason":"たった一晩きり指仅仅一晚，一读いち"}
+{"id":"C-88d9ddc76679b336","old":"いち","decision":"change","new":"ひと","reason":"仅有一晚，一晩读ひとばん，晩在外。"}
 {"id":"C-d8f2693145661cc7","old":"うえ","decision":"keep","new":"","reason":"雪菜の身体の上で指在雪菜身上，上读うえ"}
 {"id":"C-23a42e33daf49d4f","old":"こぼ","decision":"keep","new":"","reason":"俺が零しそうになっていたもの指快要溢出的东西，零读こぼ"}
 {"id":"C-797395ed59f5c9be","old":"あいだ","decision":"keep","new":"","reason":"女の子のスタッフの間だけで指只在女工作人员之间，間读あいだ"}

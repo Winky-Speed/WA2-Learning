@@ -22,7 +22,7 @@
 {"id":"C-6034accac08cfb77","old":"おお","decision":"keep","new":"","reason":"大いなる一大事の幕開け是宏大事件的开幕，大いなる读おおいなる"}
 {"id":"C-eea905f3cdeddab0","old":"い","decision":"keep","new":"","reason":"どれだけスパイス入れたら是放了多少香料，入れたら读いれたら"}
 {"id":"C-704ca32188ad5955","old":"くち","decision":"keep","new":"","reason":"口から出てくるのは是从嘴里说出，口读くち"}
-{"id":"C-014daefe9b21b46f","old":"とお","decision":"keep","new":"","reason":"いつも通り出てこないと思うよ是像平时一样不出来，通り读とおり"}
+{"id":"C-014daefe9b21b46f","old":"とお","decision":"change","new":"どお","reason":"像平常一样不出来，いつも通り的通取どお。"}
 {"id":"C-80fa451ffe716c66","old":"きょう","decision":"keep","new":"","reason":"あたしたちも今日まで知らなかった是直到今天才知道，今日读きょう"}
 {"id":"C-2628824d9e137b07","old":"はるき","decision":"keep","new":"","reason":"わたしのために春希くんが道を踏み外した是为了我春希走错了路，春希读はるき"}
 {"id":"C-6ef229607b0c7e28","old":"きょう","decision":"keep","new":"","reason":"今日、部屋に来てから働きづめ是今天来房间后一直干活，今日读きょう"}

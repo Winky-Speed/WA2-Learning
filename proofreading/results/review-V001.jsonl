@@ -2,7 +2,7 @@
 {"id":"T01-0fd2228e9026","old":"ご","decision":"change","new":"あと","reason":"この後指接下来教做法，读このあと"}
 {"id":"T03-c03cd113e6bb","old":"かた","decision":"change","new":"ほう","reason":"比较做错与做对的难度，用ほう"}
 {"id":"T03-6841183126c2","old":"ぜん","decision":"change","new":"まえ","reason":"この前指上一次，读このまえ"}
-{"id":"T02-2687af239f33","old":"なん","decision":"unsure","new":"","reason":"惊问可用なに或なん，需听末尾截音"}
+{"id":"T02-2687af239f33","old":"なん","decision":"change","new":"なに","reason":"追问这回又是什么，句末何取なに，っ留在括号外。"}
 {"id":"T03-50f951a4d260","old":"ぜん","decision":"change","new":"まえ","reason":"说前些天刚交稿，この前读まえ"}
 {"id":"T07-55c23f150866","old":"とお","decision":"change","new":"どお","reason":"按时刻表运行，名词后通り连浊"}
 {"id":"D1-dd3c65e2227a","old":"あいだ","decision":"change","new":"ま","reason":"不知不觉展露爱好，いつのまにか"}
@@ -22,7 +22,7 @@
 {"id":"T03-3569b3e41563","old":"きん","decision":"change","new":"かね","reason":"金をかける表示花钱，读かね"}
 {"id":"T07-0ebe91d47bbf","old":"つう","decision":"change","new":"いた","reason":"按疼时的痛呼，痛い截为痛っ"}
 {"id":"T03-7bb67f85bbce","old":"もと","decision":"change","new":"した","reason":"俺の下で指身体下方的位置"}
-{"id":"T06-0f9efba99504","old":"はじ","decision":"unsure","new":"","reason":"弾けた可指会弹奏或放开自己，需上下文区分ひ与はじ"}
+{"id":"T06-0f9efba99504","old":"はじ","decision":"change","new":"ひ","reason":"惊讶于能演奏，弾く的可能形弾けた，取ひ。"}
 {"id":"T03-79e1d15bcb70","old":"せい","decision":"change","new":"なま","reason":"生の情報表示直接获取的一手信息"}
 {"id":"T03-19fcd5643553","old":"もと","decision":"change","new":"した","reason":"桌子底下是空间位置，读した"}
 {"id":"T05-e24e28142f38","old":"ぽん","decision":"change","new":"ほん","reason":"第二支牙刷读にほんめ，本不半浊化"}
@@ -67,7 +67,7 @@
 {"id":"T01-5e27776abadd","old":"あいだ","decision":"change","new":"ま","reason":"受牵动而不自觉行动，いつのまにか"}
 {"id":"T03-b6e364de7a94","old":"おん","decision":"change","new":"おと","reason":"音沙汰指音讯，读おとさた"}
 {"id":"T04-495fd1ab7fbf","old":"いつ","decision":"change","new":"なんじ","reason":"今天不知会到几点，问钟点"}
-{"id":"T06-39e94dd38538","old":"はじ","decision":"unsure","new":"","reason":"可能是弹得好也可能是玩得开，需演奏或行为语境"}
+{"id":"T06-39e94dd38538","old":"はじ","decision":"change","new":"ひ","reason":"怀疑春希能否演奏到这种程度，弾けた取ひ。"}
 {"id":"T01-90e67556695a","old":"かた","decision":"change","new":"ほう","reason":"比较哪种方式更快，方读ほう"}
 {"id":"T05-5f0a83946c9d","old":"ぽん","decision":"change","new":"ほん","reason":"转乘两趟地方线，二本读にほん"}
 {"id":"T03-c2b48c0da9a5","old":"こん","decision":"change","new":"いま","reason":"现在刚到车站，时间副词读いま"}
@@ -78,7 +78,7 @@
 {"id":"T04-3c3c7954ec3d","old":"いつ","decision":"change","new":"なんじ","reason":"今何時问现在几点，时刻读なんじ"}
 {"id":"T10-155afa428318","old":"のみしろ","decision":"unsure","new":"","reason":"酒钱可说のみだい或のみしろ，需听音辨别"}
 {"id":"T06-124146be2e19","old":"いだ","decision":"change","new":"だ","reason":"あなたに抱かれる指被对方拥抱，读だかれる"}
-{"id":"T05-d218aaba5b93","old":"ふた","decision":"unsure","new":"","reason":"每周两天应读ふつか，需核对日字注音边界"}
+{"id":"T05-d218aaba5b93","old":"ふた","decision":"change","new":"ふつ","reason":"每周可用两天，二日读ふつか，日已标か。"}
 {"id":"T02-b83002652b6f","old":"なん","decision":"change","new":"なに","reason":"何か作作る的宾语，表示某样东西"}
 {"id":"T07-dc99808d9585","old":"ほて","decision":"change","new":"あつ","reason":"热得惊呼，熱い截去词尾い"}
 {"id":"T03-2be3e6004c26","old":"なんどき","decision":"change","new":"なんじ","reason":"问现在几点，用なんじ询问时刻"}

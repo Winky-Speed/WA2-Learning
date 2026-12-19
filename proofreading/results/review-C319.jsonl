@@ -28,7 +28,7 @@
 {"id":"C-115244fd0af12e67","old":"はな","decision":"keep","new":"","reason":"話したくないなら別にいいけど指不想说的话也可以，話读はな"}
 {"id":"C-55f91cef05be2354","old":"どお","decision":"keep","new":"","reason":"普段通りでない反応は指不是平时的反应，通读どお"}
 {"id":"C-ff36e2907d503f0a","old":"め","decision":"keep","new":"","reason":"小春がはっきりと目を覚まし指小春完全醒来，目读め"}
-{"id":"C-064a92fffac30214","old":"ゆ","decision":"keep","new":"","reason":"ハタチ過ぎればただの人って、よく言うけど指人们常说，言读い"}
+{"id":"C-064a92fffac30214","old":"ゆ","decision":"change","new":"い","reason":"引用常见说法，よく言う按いう取い。"}
 {"id":"C-ae523a66dbfc2f46","old":"ご","decision":"keep","new":"","reason":"もう五年か？お前ちっとも連絡よこさんし是问已经五年了吗，五读ご"}
 {"id":"C-5feda184d90b7803","old":"ぎゃく","decision":"keep","new":"","reason":"逆に、かなり年下の男のどっちかだった指相反是年轻得多的男人，逆读ぎゃく"}
 {"id":"C-2d4bd2592358abf4","old":"いっき","decision":"keep","new":"","reason":"シャワーの蛇口を一気に捻る指一下子拧开水龙头，一気读いっき"}
@@ -40,9 +40,9 @@
 {"id":"C-6de02744a4ced715","old":"ことわ","decision":"keep","new":"","reason":"ＯＫするのも断るのも気楽に考えてね指答应或拒绝都随意，断る读ことわ"}
 {"id":"C-992b369fd6e5aec0","old":"ことば","decision":"keep","new":"","reason":"言葉の刃を刺された方じゃなく指不是被言语之刃刺中的一方，言葉读ことば"}
 {"id":"C-388e94f4d9272f22","old":"はじ","decision":"keep","new":"","reason":"三月の初めです指三月初，初め读はじ"}
-{"id":"C-f38f96a49ecdee72","old":"ふかし","decision":"unsure","new":"","reason":"深后内容中断，倾向ふか，无法确认是否有拖音或省略。"}
+{"id":"C-f38f96a49ecdee72","old":"ふかし","decision":"change","new":"ふか","reason":"形容深的中断感叹，深い词干为ふか。"}
 {"id":"C-713248efef3684b3","old":"いちど","decision":"keep","new":"","reason":"一度もやる前に追加公演決定指一次都还没举办就定加场，一度读いちど"}
-{"id":"C-293c9c1b9c1e532c","old":"ゆ","decision":"keep","new":"","reason":"強がり言うけど～是逞强地说，言读ゆ"}
+{"id":"C-293c9c1b9c1e532c","old":"ゆ","decision":"change","new":"い","reason":"歌词里说逞强的话，按言う的标准假名取い。"}
 {"id":"C-4c51243e203630ad","old":"いま","decision":"keep","new":"","reason":"今はまだマシになった方で指现在还算好一点，今读いま"}
 {"id":"C-992ff02d081ca466","old":"しりぞ","decision":"keep","new":"","reason":"決して退くことなく指绝不退让，退く读しりぞ"}
 {"id":"C-dca03d8feb9e5d19","old":"あし","decision":"keep","new":"","reason":"踵を返せば急に駆け足になる自分の足を指突然变成小跑的自己脚，足读あし"}

@@ -70,7 +70,7 @@
 {"id":"L-0339d433d5e03cca","old":"ゆうやみ","decision":"keep","new":"","reason":"后文说已过五点，夕闇指暮色"}
 {"id":"L-db3f3c9d8b5ea936","old":"きょどう","decision":"keep","new":"","reason":"形容举动可爱，挙動读きょどう"}
 {"id":"L-0afcfc3bf3d1427d","old":"かい","decision":"keep","new":"","reason":"古典乐界用界作领域后缀"}
-{"id":"L-eeb6e64b8d637d69","old":"ひょう","decision":"unsure","new":"","reason":"６８３票末尾三后涉及半浊音，需核对数词连读"}
+{"id":"L-eeb6e64b8d637d69","old":"ひょう","decision":"change","new":"ぴょう","reason":"有效票数末位为三，三票读さんぴょう，票取ぴょう。"}
 {"id":"L-b23795011a43b165","old":"どうき","decision":"keep","new":"","reason":"人事部同期入职同事读どうき"}
 {"id":"L-2fb04fea8763566c","old":"みょうじ","decision":"keep","new":"","reason":"下句称北原，名字表示姓氏"}
 {"id":"L-9a167a3ea9c43822","old":"かていてき","decision":"keep","new":"","reason":"与专情并列指顾家用家庭的"}

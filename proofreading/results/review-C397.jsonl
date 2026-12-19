@@ -24,7 +24,7 @@
 {"id":"C-26fc8c7058af391f","old":"ひと","decision":"keep","new":"","reason":"何か一つを捨てて表示舍弃某一样，一读ひと，原音正确"}
 {"id":"C-747043b24324a594","old":"べつ","decision":"keep","new":"","reason":"別に雪菜ちゃんを避けてる訳じゃない表示并不是特意躲着雪菜，別读べつ，原音正确"}
 {"id":"C-6513861cf3306a11","old":"いち","decision":"keep","new":"","reason":"史上初の一年生グランプリ表示史上首个一年级大奖，一读いち，原音正确"}
-{"id":"C-1379fe1572363de6","old":"ゆ","decision":"keep","new":"","reason":"覆われる…と言うには表示说是被寂静笼罩，言读ゆ，原音正确"}
+{"id":"C-1379fe1572363de6","old":"ゆ","decision":"change","new":"い","reason":"形容街道归于寂静的说法，と言うには取い。"}
 {"id":"C-a9512ef87b71e46b","old":"あと","decision":"keep","new":"","reason":"仕事の話は後にして表示工作的事以后再说，後读あと，原音正确"}
 {"id":"C-cedf8664bc92d1f9","old":"おろ","decision":"keep","new":"","reason":"愚かな女って表示愚蠢的女人，愚读おろ，原音正确"}
 {"id":"C-01a13309183615d7","old":"おく","decision":"keep","new":"","reason":"午後７時くらいでも送ろうとしてた表示七点左右还想送我，送读おく，原音正确"}
@@ -70,7 +70,7 @@
 {"id":"C-1cf6c6ed51e31d6d","old":"さん","decision":"keep","new":"","reason":"三大欲求を我慢する表示忍三大欲求，三读さん，原音正确"}
 {"id":"C-0cff7aea650ad8ad","old":"し","decision":"keep","new":"","reason":"命知らずとか表示不要命之类的，知读し，原音正确"}
 {"id":"C-168a3a3e8db927b1","old":"おんなのこ","decision":"keep","new":"","reason":"お節介な女の子表示多管闲事的女孩，女の子读おんなのこ，原音正确"}
-{"id":"C-23392c86686dbd38","old":"き","decision":"keep","new":"","reason":"一区切りついた表示告一段落，切读き，原音正确"}
+{"id":"C-23392c86686dbd38","old":"き","decision":"change","new":"ぎ","reason":"告一段落的一区切り，一区已联改为ひとく，切取ぎ。"}
 {"id":"C-57588a26447feabc","old":"せつな","decision":"keep","new":"","reason":"雪菜是人名读せつな，原音正确"}
 {"id":"C-26718aef5b2ec159","old":"まわ","decision":"keep","new":"","reason":"両腕を回す表示环抱双臂，回读まわ，原音正确"}
 {"id":"C-054e4c312cc944b2","old":"す","decision":"keep","new":"","reason":"好きか嫌いかじゃない表示不是喜欢还是讨厌，好读す，原音正确"}
@@ -83,7 +83,7 @@
 {"id":"C-4d5f20704a55fc5b","old":"ねん","decision":"keep","new":"","reason":"この一年で得たもの表示这一年所得，年读ねん，原音正确"}
 {"id":"C-d1c96b4ee79763c1","old":"まえ","decision":"keep","new":"","reason":"三秒前の予想を簡単に正解にする表示轻易让三秒前的预想成真，前读まえ，原音正确"}
 {"id":"C-5d1019e912042023","old":"せつな","decision":"keep","new":"","reason":"雪菜是人名读せつな，原音正确"}
-{"id":"C-e3d28dace533ea41","old":"す","decision":"keep","new":"","reason":"素人受けがいい表示受外行欢迎，素读す，原音正确"}
+{"id":"C-e3d28dace533ea41","old":"す","decision":"unsure","new":"","reason":"指受到外行欢迎，素人应整体读しろうと，不能把素独立读す。"}
 {"id":"C-b080bf2a585ef103","old":"ふん","decision":"keep","new":"","reason":"五分に至っては十八倍の時間表示至于五分钟则是十八倍时间，分读ふん，原音正确"}
 {"id":"C-10387f12b7d4ca33","old":"ず","decision":"keep","new":"","reason":"想定済みなのは表示早就预想到，済读ず，原音正确"}
 {"id":"C-c17e2f0d4191a4a8","old":"い","decision":"keep","new":"","reason":"行きましょうよ北原さん表示走吧北原，行读い，原音正确"}

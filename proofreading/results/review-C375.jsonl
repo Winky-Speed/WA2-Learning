@@ -78,7 +78,7 @@
 {"id":"C-fda7c6b37af8309f","old":"きず","decision":"keep","new":"","reason":"すごく傷つけちゃったけど，傷读きず"}
 {"id":"C-043bed8ca3b3c139","old":"かのじょ","decision":"keep","new":"","reason":"雪菜、彼女の話をするときは生き生きしてるって，彼女读かのじょ"}
 {"id":"C-ae2e1559642221e0","old":"おお","decision":"keep","new":"","reason":"この仕事は編集部の期待も大きいしさぁ，大读おお"}
-{"id":"C-874a07abfc312ff0","old":"ゆ","decision":"keep","new":"","reason":"明日は二倍働いて返せって言う，言读ゆ"}
+{"id":"C-874a07abfc312ff0","old":"ゆ","decision":"change","new":"い","reason":"转述要求加倍工作的原话，って言う按いう取い。"}
 {"id":"C-d9f063f0cf80ca3d","old":"こえ","decision":"keep","new":"","reason":"感嘆の声が、誰もいない湯船から，声读こえ"}
 {"id":"C-f3ab60325b8ccacd","old":"いいんちょう","decision":"keep","new":"","reason":"ほんと、委員長は抜かりがないよね，委員長读いいんちょう"}
 {"id":"C-44d58ec99b86690d","old":"ほう","decision":"keep","new":"","reason":"帰ったらもう一度電話してみた方が，方读ほう"}

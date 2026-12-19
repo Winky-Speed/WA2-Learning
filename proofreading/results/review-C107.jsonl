@@ -35,7 +35,7 @@
 {"id":"C-6430c4b845b6ece6","old":"かあ","decision":"keep","new":"","reason":"弟弟询问妈妈，母さん读かあさん"}
 {"id":"C-22bee9e6dba20b9f","old":"きょう","decision":"keep","new":"","reason":"强调唯独今天，今日读きょう"}
 {"id":"C-7c2239e23dccbd01","old":"さん","decision":"keep","new":"","reason":"说要好的三人组，三读さん"}
-{"id":"C-c160bbb81634b344","old":"ゆ","decision":"unsure","new":"","reason":"重复と言うか斟酌措辞，いう或ゆう难断"}
+{"id":"C-c160bbb81634b344","old":"ゆ","decision":"change","new":"い","reason":"重复と言うか改述，言う按いう标注，取い。"}
 {"id":"C-2f8374780e8a33da","old":"ゆる","decision":"keep","new":"","reason":"指没能原谅自己，許す读ゆるす"}
 {"id":"C-7289eef4432c9998","old":"の","decision":"keep","new":"","reason":"两个女人在喝酒，飲んで读のんで"}
 {"id":"C-a4bfd3fa7070fffa","old":"き","decision":"keep","new":"","reason":"美穗子还没来，来て读きて"}

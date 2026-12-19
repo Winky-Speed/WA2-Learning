@@ -92,7 +92,7 @@
 {"id":"C-820f58a4d827d456","old":"いちおう","decision":"keep","new":"","reason":"一応綺麗にした表示好歹清理过，一応读いちおう，原音正确"}
 {"id":"C-7f7bcdb7bd163eed","old":"い","decision":"keep","new":"","reason":"行こっか表示走吧，行读い，原音正确"}
 {"id":"C-ebbcdb57e90c0ddb","old":"きも","decision":"keep","new":"","reason":"気持ちだったんだよ表示当时是那种心情，気持读きも，原音正确"}
-{"id":"C-8676a9ddd5a65104","old":"ゆ","decision":"keep","new":"","reason":"言うけど表示虽说，言读ゆ，原音正确"}
+{"id":"C-8676a9ddd5a65104","old":"ゆ","decision":"change","new":"い","reason":"承接前句说是会说，言うけど按标准假名截い。"}
 {"id":"C-6fbc2500235b0160","old":"いま","decision":"keep","new":"","reason":"俺は今表示我现在，今读いま，原音正确"}
 {"id":"C-5451c18f5f5eae9c","old":"からだ","decision":"keep","new":"","reason":"体の芯に表示身体核心，体读からだ，原音正确"}
 {"id":"C-3b66516683049a2b","old":"おぎそ","decision":"keep","new":"","reason":"小木曽是姓氏，固定读おぎそ，原音正确"}

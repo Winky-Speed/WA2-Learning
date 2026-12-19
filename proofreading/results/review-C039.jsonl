@@ -35,7 +35,7 @@
 {"id":"C-527e83c6764b7f22","old":"へん","decision":"keep","new":"","reason":"変なの指奇怪之处，读へん"}
 {"id":"C-f4016594a572a48f","old":"いっしょうけんめい","decision":"keep","new":"","reason":"一生懸命形容努力寻找"}
 {"id":"C-c05e9e4d4a57650a","old":"い","decision":"keep","new":"","reason":"生きてきた指一路生活至今"}
-{"id":"C-5117692a139cd539","old":"か","decision":"unsure","new":"","reason":"二日前读ふつかまえ，日可取か但需核查二是否读ふつ"}
+{"id":"C-5117692a139cd539","old":"か","decision":"keep","new":"","reason":"两天前读ふつかまえ，日为か，前段二须由ふた改为ふつ。"}
 {"id":"C-65761f70963cccd7","old":"はね","decision":"keep","new":"","reason":"羽のように軽い表示像羽毛般轻"}
 {"id":"C-2b794f38f8d0f8e2","old":"きも","decision":"keep","new":"","reason":"気持ちよくなる表示变舒服"}
 {"id":"C-2d748f2e6d54e513","old":"いま","decision":"keep","new":"","reason":"今から飲む指现在开始喝"}

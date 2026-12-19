@@ -55,7 +55,7 @@
 {"id":"C-d2e9f4d0fccf2ffb","old":"いや","decision":"keep","new":"","reason":"そんなの嫌だぁ，讨厌读いや。"}
 {"id":"C-6327a9cce8a176a2","old":"はるき","decision":"keep","new":"","reason":"专名表春希读はるき，指北原春希。"}
 {"id":"C-de2c6b82eb849fce","old":"にん","decision":"keep","new":"","reason":"ほんの数人だけが，读にん。"}
-{"id":"C-bbc37ad41011a6d0","old":"せい","decision":"keep","new":"","reason":"一世一代（一生一次）读いっせいちだい。"}
+{"id":"C-bbc37ad41011a6d0","old":"せい","decision":"change","new":"せ","reason":"形容罕有的大舞台，前段いっ与后段いち之间取せ，避免重复い。"}
 {"id":"C-ef3851e277a0da68","old":"どお","decision":"keep","new":"","reason":"予定通り（如预定）读よていどおり，浊音。"}
 {"id":"C-0fc0639f5dc832fc","old":"みせ","decision":"keep","new":"","reason":"その店がある（那家店）读みせ。"}
 {"id":"C-574570fc165151c7","old":"はな","decision":"keep","new":"","reason":"今、話したくない是話す的愿望，读はな。"}

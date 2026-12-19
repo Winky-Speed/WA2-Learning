@@ -47,7 +47,7 @@
 {"id":"C-308c0e179cefb848","old":"ゆび","decision":"keep","new":"","reason":"こんなに指動かない是手指，指读ゆび正确"}
 {"id":"C-67aeab5bbbb8870b","old":"せつな","decision":"keep","new":"","reason":"雪菜はついてこない是角色雪菜，せつな正确"}
 {"id":"C-30a320bf749b571e","old":"ひと","decision":"keep","new":"","reason":"お前の乏しい人生経験の中でも一つや二つ是一两个，一读ひと"}
-{"id":"C-eb6fd8c9c2bb35b6","old":"おぎそけ","decision":"keep","new":"","reason":"小木曽家の人々是姓氏小木曽，こぎそけ正确"}
+{"id":"C-eb6fd8c9c2bb35b6","old":"おぎそけ","decision":"keep","new":"","reason":"被关门声惊动的是小木曽一家，姓おぎそ接け。"}
 {"id":"C-c0541fe761052011","old":"まり","decision":"keep","new":"","reason":"麻理さんにぶつけてしまった是人名麻理，まり正确"}
 {"id":"C-854f4ab9a2965fa8","old":"とき","decision":"keep","new":"","reason":"あの時は心の中で是那时，時读とき正确"}
 {"id":"C-84041da4c6c75c98","old":"はな","decision":"keep","new":"","reason":"身振り手振りで無理やり話してたら是話す，話读はな"}

@@ -59,7 +59,7 @@
 {"id":"C-6c690b26c1ca60af","old":"に","decision":"keep","new":"","reason":"直前で逃げるんだ是临阵逃跑，逃げる读にげる"}
 {"id":"C-54f9914d02f53d36","old":"あと","decision":"keep","new":"","reason":"その後もずっと、俺を、芝居の中是那之后也一直把我，後读あと"}
 {"id":"C-f825bd7c97f810a8","old":"あつ","decision":"keep","new":"","reason":"そこまで熱く語る女いないわよ是没有人那么热情地谈论，熱く读あつく"}
-{"id":"C-94f8638147db4bb2","old":"なん","decision":"keep","new":"","reason":"何も…考えなければ是什么都不想，何读なん"}
+{"id":"C-94f8638147db4bb2","old":"なん","decision":"change","new":"なに","reason":"旁白表示什么都不想，何も接否定读なにも。"}
 {"id":"C-73102ae5b31bc977","old":"まえ","decision":"keep","new":"","reason":"春希、お前機能とコストパフォーマンスしか見てない是春希你只看功能和性价比，お前读おまえ"}
 {"id":"C-1e6430f7d88e4002","old":"こころ","decision":"keep","new":"","reason":"心に傷があったって、看病しますよね是心受了伤也会照顾吧，心读こころ"}
 {"id":"C-6787e6a21ba6e375","old":"にち","decision":"keep","new":"","reason":"ただの冬の一日只是冬天的一天，日读にち"}

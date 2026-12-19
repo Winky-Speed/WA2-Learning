@@ -32,13 +32,13 @@
 {"id":"T03-6613b4d0942c","old":"こと","decision":"change","new":"ごと","reason":"表示自己的烦心事，心配事末尾连浊"}
 {"id":"T04-f99fa113ac92","old":"なんどき","decision":"change","new":"なんじ","reason":"同时询问日期和时间，何時读なんじ"}
 {"id":"T09-cc7638809fc0","old":"はは","decision":"change","new":"かあ","reason":"お母さん说到一半改口，母读かあ"}
-{"id":"T05-5395f4b81837","old":"ふた","decision":"unsure","new":"","reason":"二号清晨读ふつか，需核对日字注音"}
+{"id":"T05-5395f4b81837","old":"ふた","decision":"change","new":"ふつ","reason":"元旦后初二清晨，二日为ふつか，日已标か。"}
 {"id":"T03-a1146a08f1fd","old":"ぜん","decision":"change","new":"まえ","reason":"指上次来电话时，この前读このまえ"}
 {"id":"T03-78bf6e3fcf88","old":"しんたい","decision":"change","new":"からだ","reason":"身体が勝手に指身体自发行动，读からだ"}
 {"id":"T03-b9085de80bc0","old":"こんにち","decision":"change","new":"きょう","reason":"说今天由自己来做，今日读きょう"}
 {"id":"T03-2a2b1aaa9b9f","old":"よう","decision":"change","new":"さま","reason":"对冬马致歉时用尊称さま"}
 {"id":"T03-c48792c788e3","old":"もと","decision":"change","new":"した","reason":"表面优雅而底下挣扎，下表下方"}
-{"id":"T05-330f4243ce72","old":"ふた","decision":"unsure","new":"","reason":"仅用两天读ふつか，需核查整词划分"}
+{"id":"T05-330f4243ce72","old":"ふた","decision":"change","new":"ふつ","reason":"才两天就反悔，二日读ふつか，日已标か。"}
 {"id":"T03-75b9a0dcc47f","old":"ぜん","decision":"change","new":"まえ","reason":"句首单说以前的事，前读まえ"}
 {"id":"T01-8f381ed5c62e","old":"かん","decision":"change","new":"あいだ","reason":"この間指前些天对小春做事时"}
 {"id":"T03-17f4d7f52af3","old":"もの","decision":"change","new":"ぶつ","reason":"借天は二物を与えず之说，二物读にぶつ"}

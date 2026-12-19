@@ -13,7 +13,7 @@
 {"id":"L-cbf5ddac910be94b","old":"むかんけい","decision":"keep","new":"","reason":"指与自己院系无关的课，無读む"}
 {"id":"L-94528158824d5d81","old":"へんかん","decision":"keep","new":"","reason":"将和弦转为指形，変換作动词词干"}
 {"id":"L-f7de807f4dccc191","old":"ぶあいそう","decision":"keep","new":"","reason":"形容待人冷淡，無愛想中無读ぶ"}
-{"id":"L-8a0e23d74a0e0548","old":"けいい","decision":"unsure","new":"","reason":"讲述难为情的事情经过，けいい和いきさつ皆通"}
+{"id":"L-8a0e23d74a0e0548","old":"けいい","decision":"keep","new":"","reason":"指应交代的事情经过，経緯取けいい。"}
 {"id":"L-203f612548eb32e0","old":"にんぎょう","decision":"keep","new":"","reason":"钥匙扣附有小人偶，形在此读ぎょう"}
 {"id":"L-a266cd78c4a9462f","old":"はつもうで","decision":"keep","new":"","reason":"与滑雪并列的新年参拜活动"}
 {"id":"L-f8ff05248e46d092","old":"せんぼう","decision":"keep","new":"","reason":"与担忧并列，羨望指心中羡慕"}

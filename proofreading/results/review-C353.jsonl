@@ -61,7 +61,7 @@
 {"id":"C-e600abc8fbc8ab77","old":"いちど","decision":"keep","new":"","reason":"一週間に一度表示每周一次，一度读いちど"}
 {"id":"C-51cb60a569e9b877","old":"いま","decision":"keep","new":"","reason":"今はしてる場合じゃ，今读いま"}
 {"id":"C-3c29f7fea56235b8","old":"ふく","decision":"keep","new":"","reason":"服越しにわかる表示隔着衣服，服读ふく"}
-{"id":"C-5818db60cc4a1624","old":"ゆ","decision":"keep","new":"","reason":"口语中言う常读ゆう，此处对话随意"}
+{"id":"C-5818db60cc4a1624","old":"ゆ","decision":"change","new":"い","reason":"禁止继续说下去，言うなよ按学习用拼写取い。"}
 {"id":"C-5d46a28919341be2","old":"たよ","decision":"keep","new":"","reason":"一番頼りたいと思ってる，頼る读たよる"}
 {"id":"C-9dffd68ea1eb6f2a","old":"き","decision":"keep","new":"","reason":"気もする表示感觉，気读き"}
 {"id":"C-5eb8e90f6b582bdd","old":"おもいで","decision":"keep","new":"","reason":"思い出なんか語れない，思い出读おもいで"}

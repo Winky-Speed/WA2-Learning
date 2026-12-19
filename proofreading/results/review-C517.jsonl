@@ -48,7 +48,7 @@
 {"id":"C-8c9b61c42c362013","old":"ころ","decision":"keep","new":"","reason":"あの頃の自分たち、なのかもしれなくて，頃读ころ。"}
 {"id":"C-04b863d4ddb1bb72","old":"あいて","decision":"keep","new":"","reason":"かずさがテンポを上げれば、相手がさらにテンポアップする，相手读あいて。"}
 {"id":"C-969cdf1f4cdc1418","old":"いっかい","decision":"keep","new":"","reason":"俺でさえおかわりは１回しかしなかったのに，１回读いっかい。"}
-{"id":"C-b257476db2747c74","old":"ねつ","decision":"keep","new":"","reason":"あ、熱…や、やだ…き、気持ち…，熱读ねつ。"}
+{"id":"C-b257476db2747c74","old":"ねつ","decision":"change","new":"あつ","reason":"即时感到烫的断续感叹，熱い取词干あつ。"}
 {"id":"C-a4b6eb53cc737421","old":"ふたりぐみ","decision":"keep","new":"","reason":"二人組の女の子が自分とつかず離れず、ずっと，二人組读ふたりぐみ。"}
 {"id":"C-f52abd5fb62cee11","old":"なん","decision":"keep","new":"","reason":"宿についてエンジン切った後なら何とでも言え，何读なん。"}
 {"id":"C-dc7e36d03f738169","old":"す","decision":"keep","new":"","reason":"ハンバーガーの一つも食べてたらすぐに過ぎる時間だろ，過ぎる读すぎる。"}

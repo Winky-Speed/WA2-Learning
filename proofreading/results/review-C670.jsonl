@@ -71,7 +71,7 @@
 {"id":"C-95d1d306ab95f88a","old":"て","decision":"keep","new":"","reason":"「唇も、手も、指の先すらも」名词手，读て。"}
 {"id":"C-9d951444519fcc23","old":"いや","decision":"keep","new":"","reason":"「誰も見ていないところで、嫌な自分になります」形容动词嫌，读いや。"}
 {"id":"C-31dee91eb9190748","old":"はるき","decision":"keep","new":"","reason":"「あけましておめでと～春希ぃ」人名春希，读はるき。"}
-{"id":"C-e0ce7140f71b6870","old":"ぶん","decision":"unsure","new":"","reason":"一分一秒的分为ぷん，前面一原标いち，需联动检查いっ。"}
+{"id":"C-e0ce7140f71b6870","old":"ぶん","decision":"change","new":"ぷん","reason":"一分一秒指时长，一已联改为いっ，分取ぷん。"}
 {"id":"C-b78937d201f88a34","old":"まえ","decision":"keep","new":"","reason":"「二人を前に、深々と頭を下げる俺を」名词前，读まえ。"}
 {"id":"C-e9ee732b9e4aa809","old":"いま","decision":"keep","new":"","reason":"「春希が今するべきなのは」名词今，读いま。"}
 {"id":"C-8794ed3f55010612","old":"はな","decision":"keep","new":"","reason":"「一昨日話したばっかだろ」动词話す，读はなした，取はな。"}

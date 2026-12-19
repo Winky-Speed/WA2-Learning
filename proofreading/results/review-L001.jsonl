@@ -9,7 +9,7 @@
 {"id":"L-14afe0be7206f691","old":"だれ","decision":"keep","new":"","reason":"反问谁能阻止，疑问代词誰读だれ"}
 {"id":"L-ceeb360949aa3055","old":"いって","decision":"keep","new":"","reason":"早就说过不要招人，言ってた取いって"}
 {"id":"L-f5b8a78054f40c28","old":"かお","decision":"keep","new":"","reason":"武也将脸探出窗外，顔读かお"}
-{"id":"L-6121d707ab47be85","old":"こはる","decision":"unsure","new":"","reason":"小春希像给春希起的绰号，小与春希的切分待核"}
+{"id":"L-6121d707ab47be85","old":"こはる","decision":"keep","new":"","reason":"借小春与春希叠名，前两字保留小春的こはる，后段希应联查き。"}
 {"id":"L-fe2fc9d63149182d","old":"かんが","decision":"keep","new":"","reason":"质问是否有如此打算，考えて取かんが"}
 {"id":"L-70b44f5c60b45781","old":"せんぱい","decision":"keep","new":"","reason":"回顾以前的学长们，先輩读せんぱい"}
 {"id":"L-cd161ec621c06119","old":"かれ","decision":"keep","new":"","reason":"代指上文的前辈，彼ら取かれ"}

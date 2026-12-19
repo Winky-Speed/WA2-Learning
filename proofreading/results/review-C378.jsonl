@@ -23,12 +23,12 @@
 {"id":"C-ea79c4152e0fead8","old":"まえ","decision":"keep","new":"","reason":"俺の前で踏ん張った表示在我面前坚持住，前读まえ，原音正确"}
 {"id":"C-5ded1bdce90b4f2b","old":"せつな","decision":"keep","new":"","reason":"雪菜是角色名，固定读せつな，原音正确"}
 {"id":"C-abecfb36f64fab96","old":"きょう","decision":"keep","new":"","reason":"今日は言い争いしな表示今天争吵了，今日读きょう，原音正确"}
-{"id":"C-b88782f03e460597","old":"かお","decision":"keep","new":"","reason":"いい香り表示好香味，香读か，原音正确"}
+{"id":"C-b88782f03e460597","old":"かお","decision":"keep","new":"","reason":"指好闻的气味，香り读かおり，取かお。"}
 {"id":"C-2cbc5dc4588e225f","old":"かえ","decision":"keep","new":"","reason":"帰るはずだった表示本该回去，帰读かえ，原音正确"}
 {"id":"C-dbbb19fbb68f14d4","old":"すう","decision":"keep","new":"","reason":"この数年で表示这几年，数读すう，原音正确"}
 {"id":"C-3b85835277621258","old":"へんしゅうぶ","decision":"keep","new":"","reason":"編集部に直行した表示直接去编辑部，編集部读へんしゅうぶ，原音正确"}
 {"id":"C-267aed5cd35e6b35","old":"ひ","decision":"keep","new":"","reason":"休みの日にまで表示连休息日都，日读ひ，原音正确"}
-{"id":"C-87932b2b53ab884a","old":"かかり","decision":"unsure","new":"","reason":"教育係作为负责培训的人，核かかり与がかり，未定。"}
+{"id":"C-87932b2b53ab884a","old":"かかり","decision":"change","new":"がかり","reason":"负责带新人的教育係，复合词后项係读がかり。"}
 {"id":"C-1b92891aaae15f01","old":"かみ","decision":"keep","new":"","reason":"神って呼んでもいい表示可以叫神吗，神读かみ，原音正确"}
 {"id":"C-7b46e0a1e8fa33ad","old":"す","decision":"keep","new":"","reason":"４時過ぎてる表示过了四点，過读す，原音正确"}
 {"id":"C-b1a16fabd0717f6b","old":"かえ","decision":"keep","new":"","reason":"お帰りなさい是问候语，帰读かえ，原音正确"}

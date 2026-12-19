@@ -8,12 +8,12 @@
 {"id":"C-73b4c268dfe57939","old":"なか","decision":"keep","new":"","reason":"俺の体の中に埋め込む是身体内部，中读なか正确"}
 {"id":"C-4d4d52b4ff8bca3f","old":"せつな","decision":"keep","new":"","reason":"雪菜は聡明な女性だから是角色雪菜，せつな正确"}
 {"id":"C-8f1c818b90ab87d8","old":"あと","decision":"keep","new":"","reason":"後はほとんど変わらない是之后，後读あと正确"}
-{"id":"C-94172983723e180e","old":"かお","decision":"keep","new":"","reason":"ほのかに漂うカレーの香り是香味，香读か"}
+{"id":"C-94172983723e180e","old":"かお","decision":"keep","new":"","reason":"咖喱香味为かおり，末尾り在外，香取かお。"}
 {"id":"C-1958fb23b7264c98","old":"あい","decision":"keep","new":"","reason":"とびっきりの愛を込めた是爱，愛读あい正确"}
 {"id":"C-6f1b4e468f54b908","old":"いま","decision":"keep","new":"","reason":"あなたは今まで結果を出してきた是至今，今读いま"}
 {"id":"C-47036b03f3f462d0","old":"だいがく","decision":"keep","new":"","reason":"楽しい大学生活を送れる是大学生活，だいがく"}
 {"id":"C-93af3774c79a1ccd","old":"ふ","decision":"keep","new":"","reason":"普段着の雪菜と触れた場所是触れる，触读ふ"}
-{"id":"C-06e5579f2466caa3","old":"おぎそけ","decision":"keep","new":"","reason":"小木曽家を失礼し是姓氏小木曽家，こぎそけ正确"}
+{"id":"C-06e5579f2466caa3","old":"おぎそけ","decision":"keep","new":"","reason":"表示从小木曽家告辞，完整目标为おぎそけ。"}
 {"id":"C-f87828241a260157","old":"ししゃごにゅう","decision":"keep","new":"","reason":"麻理は四捨五入するともう３０是四捨五入，ししゃごにゅう"}
 {"id":"C-ab2995f92db42672","old":"まえ","decision":"keep","new":"","reason":"お前が音楽のことであたしに偉そうな口是代称你，まえ"}
 {"id":"C-e12e9a03d2f9a018","old":"たい","decision":"keep","new":"","reason":"小木曽に対しての防波堤是对于，対读たい正确"}
@@ -35,7 +35,7 @@
 {"id":"C-61597f5686b30570","old":"おし","decision":"keep","new":"","reason":"ひとに教えるの苦手是教える，教读おし正确"}
 {"id":"C-880c1de91cae65cd","old":"ど","decision":"keep","new":"","reason":"三度ほど躊躇した是次数，度读ど正确"}
 {"id":"C-712923b8a9aa3c5e","old":"ひと","decision":"keep","new":"","reason":"人の何倍もの経験是别人，人读ひと正确"}
-{"id":"C-80c7238fc5202e25","old":"かた","decision":"unsure","new":"","reason":"という方がどうかしている偏向ほう，仍须辨明是比较还是对人的称呼。"}
+{"id":"C-80c7238fc5202e25","old":"かた","decision":"change","new":"ほう","reason":"认为叫人别担心才奇怪，举出对比选项取ほう。"}
 {"id":"C-de83bc5aee840ae8","old":"かのじょ","decision":"keep","new":"","reason":"彼女の言葉に刺はなかった指她，かのじょ正确"}
 {"id":"C-97809889c45ceb64","old":"やす","decision":"keep","new":"","reason":"肉も安い豚だろ是便宜，安读やす正确"}
 {"id":"C-d9bd496b424375e0","old":"ねん","decision":"keep","new":"","reason":"もう三年だよ是三年，年读ねん正确"}

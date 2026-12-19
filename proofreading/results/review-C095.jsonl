@@ -26,7 +26,7 @@
 {"id":"C-16eabd785cb10113","old":"だ","decision":"keep","new":"","reason":"送礼物劝打起精神，元気出しなさい读だし"}
 {"id":"C-ca3ff447af2dd5e3","old":"はなし","decision":"keep","new":"","reason":"指十年前的事，話为名词读はなし"}
 {"id":"C-e1397876687f0fbc","old":"ねん","decision":"keep","new":"","reason":"回溯到两年前，二年读にねん"}
-{"id":"C-c19168a24e719818","old":"ゆ","decision":"keep","new":"","reason":"叫对方别说了，言うな口语常发ゆうな"}
+{"id":"C-c19168a24e719818","old":"ゆ","decision":"change","new":"い","reason":"告诉对方别说话，言うな按标准拼写取い。"}
 {"id":"C-594c75f03348f131","old":"おと","decision":"keep","new":"","reason":"推开教室门的声音，音单用读おと"}
 {"id":"C-4a9db939438ddc7c","old":"た","decision":"keep","new":"","reason":"感动得起鸡皮疙瘩，立ってる读たってる"}
 {"id":"C-090e278934d2b261","old":"ばか","decision":"keep","new":"","reason":"回敬没人比冬马笨，馬鹿读ばか"}
@@ -89,7 +89,7 @@
 {"id":"C-3936e324dbd4647a","old":"ひとり","decision":"keep","new":"","reason":"独自为选择反复纠结，一人读ひとり"}
 {"id":"C-778ccae27ad8ea00","old":"せつな","decision":"keep","new":"","reason":"受伤害者是雪菜，名字读せつな"}
 {"id":"C-239d46f299c172e1","old":"き","decision":"keep","new":"","reason":"注意到音色变化，気づいた读きづいた"}
-{"id":"C-9ce0bf4a533c3507","old":"なん","decision":"unsure","new":"","reason":"一概不听从，何も可读なにも或口语なんも"}
+{"id":"C-9ce0bf4a533c3507","old":"なん","decision":"change","new":"なに","reason":"后接従わない表示一概不听，何も读なにも。"}
 {"id":"C-e21b1b7cdd9bf39b","old":"さ","decision":"keep","new":"","reason":"否认被说中，図星を指された读さされた"}
 {"id":"C-8d6923eb78c87e8e","old":"い","decision":"keep","new":"","reason":"催对方说点什么，言いなさい读いいなさい"}
 {"id":"C-1f3b9c40ea05beed","old":"まえ","decision":"keep","new":"","reason":"劝你别再受伤，お前是第二人称"}

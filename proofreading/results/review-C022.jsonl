@@ -24,7 +24,7 @@
 {"id":"C-9b00b565733eef08","old":"はるき","decision":"keep","new":"","reason":"疑问语气呼唤春希，读はるき"}
 {"id":"C-f4872c8d5387a907","old":"せつな","decision":"keep","new":"","reason":"雪菜接ちゃん，名字读せつな"}
 {"id":"C-68e6937896ec419a","old":"か","decision":"keep","new":"","reason":"勝てない表示不能取胜，取か"}
-{"id":"C-2da13c79fb75c232","old":"ふた","decision":"unsure","new":"","reason":"两天前读ふつかまえ，需连同日核查注音划分"}
+{"id":"C-2da13c79fb75c232","old":"ふた","decision":"change","new":"ふつ","reason":"两天前的夜晚是ふつかまえ，日已标か。"}
 {"id":"C-f702ba9cfd52005d","old":"すこ","decision":"keep","new":"","reason":"少しだけ表示只要少许"}
 {"id":"C-dfd0a87641f395e7","old":"うご","decision":"keep","new":"","reason":"動いてる指正在动，取うご"}
 {"id":"C-14e452e44e189942","old":"つな","decision":"keep","new":"","reason":"繋がり表示彼此的联系，取つな"}

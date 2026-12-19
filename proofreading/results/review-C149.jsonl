@@ -43,7 +43,7 @@
 {"id":"C-e5e20cfe5092941c","old":"ひと","decision":"keep","new":"","reason":"指自己之外的其他人，人读ひと"}
 {"id":"C-f5eecf675abfc706","old":"ひと","decision":"keep","new":"","reason":"人が悪い指故意捉弄人，人读ひと"}
 {"id":"C-852e0a8a60b36ea3","old":"ひと","decision":"keep","new":"","reason":"前面一间音乐室，一つ手前取ひと"}
-{"id":"C-eeee82ec136c7901","old":"ねつ","decision":"unsure","new":"","reason":"独字夹在喘息间，或为熱い截断あつ或名词ねつ"}
+{"id":"C-eeee82ec136c7901","old":"ねつ","decision":"change","new":"あつ","reason":"感觉发热时中断在形容词词干，熱取あつ。"}
 {"id":"C-edfed62c76792514","old":"み","decision":"keep","new":"","reason":"通过努力掌握本领，身につける取み"}
 {"id":"C-3cc550610f47bd74","old":"こた","decision":"keep","new":"","reason":"睡意朦胧地应答，応える取こた"}
 {"id":"C-457561eb7ac5e011","old":"なに","decision":"keep","new":"","reason":"询问缺少什么，何が读なにが"}
@@ -89,7 +89,7 @@
 {"id":"C-86d7bf32d92c9617","old":"からだ","decision":"keep","new":"","reason":"和内心并列的身体，体读からだ"}
 {"id":"C-40b1a7a75083cd99","old":"ほか","decision":"keep","new":"","reason":"提醒还有别的客人，他の读ほかの"}
 {"id":"C-52d298f0a40c2080","old":"おぎそ","decision":"keep","new":"","reason":"连喊对方姓氏小木曽，读おぎそ"}
-{"id":"C-f308f67905e4dafd","old":"くみ","decision":"unsure","new":"","reason":"三年Ａ班，字母后組可读くみ或连浊ぐみ"}
+{"id":"C-f308f67905e4dafd","old":"くみ","decision":"change","new":"ぐみ","reason":"付属学园三年Ａ班，班别Ａ組通常读エーぐみ。"}
 {"id":"C-590ee964e6a97dfb","old":"とお","decision":"keep","new":"","reason":"和说过的一样，言った通り取とお"}
 {"id":"C-34a11750c099d3bb","old":"くや","decision":"keep","new":"","reason":"咬牙显出不甘，悔しそう取くや"}
 {"id":"C-7b7311af0e1e0894","old":"おんな","decision":"keep","new":"","reason":"泛指女性的感情，女独用读おんな"}

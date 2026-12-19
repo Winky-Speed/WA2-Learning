@@ -6,7 +6,7 @@
 {"id":"C-c81e6253ddac6530","old":"こた","decision":"keep","new":"","reason":"答えを出そうという指下定结论，答读こた"}
 {"id":"C-9454678c919a4382","old":"のぞ","decision":"keep","new":"","reason":"望むところです指正合我意，望读のぞ"}
 {"id":"C-de75c2ce9cb2935c","old":"からだ","decision":"keep","new":"","reason":"俺の体に様々な変調が一気に訪れた指我的身体突然各种不适，体读からだ"}
-{"id":"C-69dcb643a841093e","old":"なん","decision":"keep","new":"","reason":"な、何よ…何がおかしいの是问有什么好笑的，何读なん"}
+{"id":"C-69dcb643a841093e","old":"なん","decision":"change","new":"なに","reason":"结巴着反问笑什么，何よ读なによ，よ在外。"}
 {"id":"C-b9d0345e80682812","old":"つう","decision":"keep","new":"","reason":"雪菜の二通目のメール指雪菜的第二封邮件，通读つう"}
 {"id":"C-4b0088d2410550b5","old":"とき","decision":"keep","new":"","reason":"あの時の面影もない指那时的影子也没了，時读とき"}
 {"id":"C-7860391007d05ed1","old":"ひとこと","decision":"keep","new":"","reason":"一言言ってやらなければ指必须说上一句，一言读ひとこと"}

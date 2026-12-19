@@ -95,6 +95,6 @@
 {"id":"C-ee8d8238b990c120","old":"うま","decision":"keep","new":"","reason":"嘘が上手くなる表示更会撒谎"}
 {"id":"C-c97236ca2a37be41","old":"すべ","decision":"keep","new":"","reason":"全て表示所有的一切"}
 {"id":"C-e728e12b808925c7","old":"まえ","decision":"keep","new":"","reason":"お前是对听话人的称呼"}
-{"id":"C-9ea6a2fe66d1be31","old":"さん","decision":"unsure","new":"","reason":"两三天可说にさんにち或に、みっか，需核查日和原音"}
+{"id":"C-9ea6a2fe66d1be31","old":"さん","decision":"keep","new":"","reason":"两三天后复工，二为に且日为にち，连读にさんにち。"}
 {"id":"C-34da8b80d515833d","old":"つら","decision":"keep","new":"","reason":"辛い思い表示痛苦的感受"}
 {"id":"C-80a2ebfdbf11d2f8","old":"せつな","decision":"keep","new":"","reason":"雪菜と会う表示与雪菜见面"}

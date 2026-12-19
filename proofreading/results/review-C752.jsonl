@@ -12,7 +12,7 @@
 {"id":"C-37077c6c93ecbb1e","old":"せつな","decision":"keep","new":"","reason":"人物小木曽雪菜，名读せつな。"}
 {"id":"C-5f4690140f2615a2","old":"まえ","decision":"keep","new":"","reason":"お前称呼对方，前读まえ，お在外。"}
 {"id":"C-8c555a6d556dd955","old":"なに","decision":"keep","new":"","reason":"何一つ叶わない表示一个也不实现，何读なに。"}
-{"id":"C-d049682722946f7b","old":"い","decision":"unsure","new":"","reason":"否认的话在違处中断，倾向違う的ちが，缺少语音无法确定实际截断位置。"}
+{"id":"C-d049682722946f7b","old":"い","decision":"change","new":"ちが","reason":"后句明确重述違う，前一句截于ちが。"}
 {"id":"C-25bb92dc7d20578a","old":"い","decision":"keep","new":"","reason":"言え是言う的命令形，读いえ。"}
 {"id":"C-ad0f7b398a38b7c1","old":"ひと","decision":"keep","new":"","reason":"同じ人指同一个人，人读ひと。"}
 {"id":"C-bd707244dddce669","old":"すこ","decision":"keep","new":"","reason":"少しだけ表示稍微，少し读すこし。"}

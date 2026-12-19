@@ -44,7 +44,7 @@
 {"id":"C-7c51d95fffb3b228","old":"ねん","decision":"keep","new":"","reason":"お前、チーフになってもう二年だろ，年读ねん"}
 {"id":"C-4f63f19a7e91924e","old":"だい","decision":"keep","new":"","reason":"今度は手放しで大絶賛してたし，大絶賛读だいぜっさん"}
 {"id":"C-c4dafe8f3360a7b8","old":"さけ","decision":"keep","new":"","reason":"ただお酒飲んで騒いでるだけでいいなら，酒读さけ"}
-{"id":"C-9cd3622ee81c10e2","old":"まれ","decision":"unsure","new":"","reason":"结合上句疑似小春和春希的双关，き合理，不能直接按普通姓名确定。"}
+{"id":"C-9cd3622ee81c10e2","old":"まれ","decision":"change","new":"き","reason":"上句点名春希，小春希叠用两人名字，希承接春希取き。"}
 {"id":"C-03183f8489bc9bf3","old":"いちど","decision":"keep","new":"","reason":"来月、一度帰国するんでしょ，一度读いちど"}
 {"id":"C-05b5022c653ea7f4","old":"ちい","decision":"keep","new":"","reason":"歩幅は小さいかも知れないけれど、一歩前に踏み，小さい读ちいさい"}
 {"id":"C-b300eebf0f5fd609","old":"くみ","decision":"keep","new":"","reason":"２組は飲み屋で捕捉して４人がシロ，組读くみ"}
@@ -93,7 +93,7 @@
 {"id":"C-67ede1a747d6d338","old":"ひと","decision":"keep","new":"","reason":"雪菜の脳裏に、その情景が一つ一つ鮮明に浮かんでくる，一读ひと"}
 {"id":"C-abe521fecaa97299","old":"からだ","decision":"keep","new":"","reason":"触れあう身体が、こんなにも温かいから，身体读からだ"}
 {"id":"C-47e833f075f03ea3","old":"よう","decision":"keep","new":"","reason":"最後の一葉が、散ってしまいそうなんだよ，一葉读いちよう"}
-{"id":"C-6868703edcee97ce","old":"きょう","decision":"unsure","new":"","reason":"强烈程度的形容词词干つよ有可能，但句子中断。"}
+{"id":"C-6868703edcee97ce","old":"きょう","decision":"change","new":"つよ","reason":"表示太强的中断感叹，強い截到词干つよ。"}
 {"id":"C-92fa44d5938fe275","old":"さゆり","decision":"keep","new":"","reason":"さ、早百合…，早百合读さゆり"}
 {"id":"C-49482b0754088f07","old":"からだ","decision":"keep","new":"","reason":"必死で俺の体に手足を回し，体读からだ"}
 {"id":"C-6b1451fcd72788d4","old":"ねん","decision":"keep","new":"","reason":"ほんの腕試しのはずの、２年ぶりの復帰戦で，年读ねん"}

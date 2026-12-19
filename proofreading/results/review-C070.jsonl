@@ -11,7 +11,7 @@
 {"id":"C-ef94b5f5b8e1c981","old":"あいて","decision":"keep","new":"","reason":"指动作的对象，相手读あいて"}
 {"id":"C-f6fb55240a8d6a09","old":"い","decision":"keep","new":"","reason":"说俏皮话用言う，言读い"}
 {"id":"C-adab29d1590925ab","old":"ひと","decision":"keep","new":"","reason":"工作人员用スタッフの人たち"}
-{"id":"C-0fac48e8d9240ab8","old":"ふた","decision":"unsure","new":"","reason":"二日目读ふつかめ，需与日合核注音边界"}
+{"id":"C-0fac48e8d9240ab8","old":"ふた","decision":"change","new":"ふつ","reason":"小春打工第二天读ふつかめ，日已标か。"}
 {"id":"C-b257dc9ed49dd07d","old":"なん","decision":"unsure","new":"","reason":"口语何か可读なにか或なんか，难定"}
 {"id":"C-72cf3669218b0f3b","old":"ゆ","decision":"keep","new":"","reason":"揺るがない表示不可动摇"}
 {"id":"C-17ae2a302998c950","old":"まえ","decision":"keep","new":"","reason":"お前ら为对方数人的称呼"}

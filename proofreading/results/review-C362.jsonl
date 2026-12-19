@@ -8,7 +8,7 @@
 {"id":"C-afd05f23d39de327","old":"まえ","decision":"keep","new":"","reason":"お前、この前言ってたよな，前读まえ"}
 {"id":"C-65baa1a3f9743413","old":"あ","decision":"keep","new":"","reason":"ボーカルはカラオケ上がりだし，上がり读あがり"}
 {"id":"C-b17986bccaf0324d","old":"あ","decision":"keep","new":"","reason":"時間と場所はそちらに合わせます，合わせる读あわせる"}
-{"id":"C-a001b35b23db3a3b","old":"ゆ","decision":"keep","new":"","reason":"言うな、言うなって，言う读いう"}
+{"id":"C-a001b35b23db3a3b","old":"ゆ","decision":"change","new":"い","reason":"连续制止朋说话，第二次言うな也按いう截取い。"}
 {"id":"C-c1565edbe2b62f5f","old":"かぎ","decision":"keep","new":"","reason":"あくまでも強気で、限りなく積極的に，限り读かぎり"}
 {"id":"C-f1c1239144a2e53f","old":"たの","decision":"keep","new":"","reason":"相当、楽しくなくは、なかった，楽しい读たのしい"}
 {"id":"C-e134c311338120a6","old":"あゆ","decision":"keep","new":"","reason":"駆け足のつもりの歩みは、遅々として進まない，歩み读あゆみ"}

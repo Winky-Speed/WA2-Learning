@@ -14,7 +14,7 @@
 {"id":"C-fc963579962d393d","old":"つぎ","decision":"keep","new":"","reason":"次は表示接下来的项目"}
 {"id":"C-ad5bb7319b8ae5ed","old":"い","decision":"keep","new":"","reason":"言わない表示绝不会说"}
 {"id":"C-899ccccd1fd0a9b2","old":"め","decision":"keep","new":"","reason":"目を閉じる表示闭上眼睛"}
-{"id":"C-cda9971c6b5b6f69","old":"ふた","decision":"unsure","new":"","reason":"短短两天应读ふつか，需核查日的注音边界"}
+{"id":"C-cda9971c6b5b6f69","old":"ふた","decision":"change","new":"ふつ","reason":"仅有两天的时长为ふつか，日已标か。"}
 {"id":"C-3db1bcde0f27536f","old":"き","decision":"keep","new":"","reason":"そう決めた表示已经作出决定"}
 {"id":"C-e20e760a4e1caa28","old":"と","decision":"keep","new":"","reason":"震えが止まらない表示颤抖不止"}
 {"id":"C-9d24a0347751289e","old":"すく","decision":"keep","new":"","reason":"少なくとも表示至少，取すく"}

@@ -30,7 +30,7 @@
 {"id":"C-4806d0eb3e4beec6","old":"し","decision":"keep","new":"","reason":"正体知ってるよな即知道真面目吧，知る读しる。"}
 {"id":"C-77449a8e56381961","old":"さん","decision":"keep","new":"","reason":"給料三か月分即三个月工资，三读さん。"}
 {"id":"C-de26c1f15ed7b4b8","old":"おし","decision":"keep","new":"","reason":"隠し味まで教えなくちゃ即连秘方都得教，教える读おしえる。"}
-{"id":"C-6583d93adf506454","old":"に","decision":"keep","new":"","reason":"入学して二月足らず即入学不到两个月，二读に。"}
+{"id":"C-6583d93adf506454","old":"に","decision":"change","new":"ふた","reason":"入学不到两个月，二月足らず读ふたつきたらず，目标二取ふた。"}
 {"id":"C-0b1f9df5789b992d","old":"み","decision":"keep","new":"","reason":"身を任せることができた即能把身体交给你，身读み。"}
 {"id":"C-44131f2bb9dd14fa","old":"おお","decision":"keep","new":"","reason":"大きな波は来ていない即没有大浪来袭，大きな读おおきな。"}
 {"id":"C-6eaa83bc35c72042","old":"ことば","decision":"keep","new":"","reason":"そんな言葉を口にしたら即若说出那种话，言葉读ことば。"}

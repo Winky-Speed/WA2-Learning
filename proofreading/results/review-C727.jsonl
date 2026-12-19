@@ -39,7 +39,7 @@
 {"id":"C-62f6cb285c54cc86","old":"か","decision":"keep","new":"","reason":"書かれていた曲名＝写着的曲名。"}
 {"id":"C-554a351d0643a9c4","old":"せつな","decision":"keep","new":"","reason":"人物小木曽雪菜，作主语读せつな。"}
 {"id":"C-daa1863680180deb","old":"ひび","decision":"keep","new":"","reason":"耳に心地良く響く声＝悦耳的嗓音。"}
-{"id":"C-3d18fd8501c00bb4","old":"いち","decision":"unsure","new":"","reason":"一世一代读いっせいちだい，后段世和一要避免多读一个い。"}
+{"id":"C-3d18fd8501c00bb4","old":"いち","decision":"change","new":"いっ","reason":"一生一次的大舞台，一世一代首一取いっ，世同步标せ。"}
 {"id":"C-0d506f4c5fd68bcf","old":"ひとり","decision":"keep","new":"","reason":"俺一人で＝我自己一个人。"}
 {"id":"C-9fdee1add1888baf","old":"つよ","decision":"keep","new":"","reason":"強く抱きしめて＝紧紧抱住。"}
 {"id":"C-343ea7a2130439fa","old":"ふたり","decision":"keep","new":"","reason":"二人の唾液＝两人的唾液。"}

@@ -20,7 +20,7 @@
 {"id":"C-b657b1c5550629b0","old":"まえ","decision":"keep","new":"","reason":"警告对方小心千晶，お前是第二人称"}
 {"id":"C-ff6ddc71e83ce6a6","old":"い","decision":"keep","new":"","reason":"想说多余的话，言う意向形为いおう"}
 {"id":"C-81c381a8d2d8b81b","old":"だ","decision":"keep","new":"","reason":"忍不住紧紧拥抱，抱きしめる读だきしめる"}
-{"id":"C-9821916d1a3c9ed6","old":"い","decision":"unsure","new":"","reason":"指外出打扮，よそいき和よそゆき均可"}
+{"id":"C-9821916d1a3c9ed6","old":"い","decision":"change","new":"ゆ","reason":"よそ行き指外出打扮，惯用よそゆき，行应为ゆ。"}
 {"id":"C-547b9cebb902fdef","old":"あたら","decision":"keep","new":"","reason":"用新表格代替丢掉的那张，新しい读あたらしい"}
 {"id":"C-f6f716dd40e5c5a6","old":"たい","decision":"keep","new":"","reason":"报道事务所对此事的回应，に対して读にたいして"}
 {"id":"C-532d711d99bcf166","old":"けん","decision":"keep","new":"","reason":"列举兼任多种乐器，连接职责用けん"}

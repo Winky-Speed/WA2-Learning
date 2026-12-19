@@ -61,7 +61,7 @@
 {"id":"C-0db2a8bc9d8b02ff","old":"ことば","decision":"keep","new":"","reason":"本人、すごく言葉を選んでたけどね，言葉读ことば。"}
 {"id":"C-787391a9eb09776f","old":"ひゃくまん","decision":"keep","new":"","reason":"そんなのもう、あたしは百万回誓ってる，百万读ひゃくまん。"}
 {"id":"C-977f60b277a243b0","old":"いちど","decision":"keep","new":"","reason":"一度それに気づいてしまえば後は毎年配られ，一度读いちど。"}
-{"id":"C-e435182ff3b7dab9","old":"てい","decision":"unsure","new":"","reason":"说到身高差时把低い说了一半，倾向ひく，不能确定停在哪一拍。"}
+{"id":"C-e435182ff3b7dab9","old":"てい","decision":"change","new":"ひく","reason":"说到个子矮又改说身高差，低い在词干ひく处中断。"}
 {"id":"C-e8166bf89b7d7c75","old":"まえ","decision":"keep","new":"","reason":"いいから落ち着けよ雪菜。お前が演奏する訳じゃない，お前读まえ。"}
 {"id":"C-1e4e5f860d7e5691","old":"せつな","decision":"keep","new":"","reason":"つまり雪菜は、春希と別れたことを，雪菜读せつな。"}
 {"id":"C-961ea56cdefccd1e","old":"せつな","decision":"keep","new":"","reason":"雪菜の揺れる瞳が、依緒を本気で見下そうと，雪菜读せつな。"}

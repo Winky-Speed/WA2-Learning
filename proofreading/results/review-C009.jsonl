@@ -87,7 +87,7 @@
 {"id":"C-34df8b7c998083f0","old":"まえ","decision":"keep","new":"","reason":"お前には指对方，读おまえ"}
 {"id":"C-490e1a11f42c7c04","old":"とき","decision":"keep","new":"","reason":"その時は指在那一刻"}
 {"id":"C-9bc60ab6306b974b","old":"はるき","decision":"keep","new":"","reason":"向春希道歉，人名读はるき"}
-{"id":"C-ca69d4a9519e5f35","old":"と","decision":"unsure","new":"","reason":"阻止进程多读とめる，若指自身停不下可读やめる，需看动作主体"}
+{"id":"C-ca69d4a9519e5f35","old":"と","decision":"keep","new":"","reason":"无法阻止对方继续受伤，他人事态用止める的と。"}
 {"id":"C-7b5f32b796cd415c","old":"し","decision":"keep","new":"","reason":"骨身に染みる表示深有体会"}
 {"id":"C-a830b1993af9a964","old":"いま","decision":"keep","new":"","reason":"今まで表示迄今为止，读いま"}
 {"id":"C-7504ee1001bbd76f","old":"に","decision":"keep","new":"","reason":"还剩两小时，二時間读にじかん"}

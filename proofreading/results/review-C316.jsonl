@@ -78,7 +78,7 @@
 {"id":"C-bbe1f4da96302bc6","old":"おんな","decision":"keep","new":"","reason":"女のコだったら可愛げあるもんな指是女孩的话就可爱，女读おんな"}
 {"id":"C-0ef4ff21fd8d6754","old":"こえ","decision":"keep","new":"","reason":"相変わらず声は小さく、言葉は強く指声音依旧很小，声读こえ"}
 {"id":"C-0ec07c30b4939b9e","old":"みみ","decision":"keep","new":"","reason":"それは…耳が痛いな指这话很刺耳，耳读みみ"}
-{"id":"C-a0980b14f9e8059e","old":"いち","decision":"keep","new":"","reason":"それじゃこっちはもう一品…指那我这再要一道菜，一读いち"}
+{"id":"C-a0980b14f9e8059e","old":"いち","decision":"unsure","new":"","reason":"再来一道菜可读ひとしな或いっぴん，须与品联动核实。"}
 {"id":"C-fdf3f33e5149e02c","old":"いや","decision":"keep","new":"","reason":"嫌だね。これだけは何があっても譲れない指不干，这点绝不让步，嫌读いや"}
 {"id":"C-3c6cfadde9ea0a88","old":"す","decision":"keep","new":"","reason":"理由があまりにも稚拙に過ぎる指理由过于幼稚，過ぎる读す"}
 {"id":"C-10ecb18b87076e16","old":"か","decision":"keep","new":"","reason":"俺絡みの用事で掛けてきたってのに指明明是因我的事打来电话，掛读か"}
@@ -94,7 +94,7 @@
 {"id":"C-c40d9d26909c8fa0","old":"き","decision":"keep","new":"","reason":"静かに聞いてるしかできないぞ指只能安静地听着，聞读き"}
 {"id":"C-99fe1e1812231efa","old":"はげ","decision":"keep","new":"","reason":"目が覚めた簒奪者に激しい肉体的な罰を与える指给篡夺者激烈的肉体惩罚，激读はげ"}
 {"id":"C-07193685e3e85525","old":"なか","decision":"keep","new":"","reason":"ちょっと待って！中に入るの、少しだけ待って指进去里面稍等一下，中读なか"}
-{"id":"C-caa9610c8dbb4414","old":"はなし","decision":"keep","new":"","reason":"ちょっとつっかけてみた世間話を指稍微提起的闲话，話读はなし"}
+{"id":"C-caa9610c8dbb4414","old":"はなし","decision":"change","new":"ばなし","reason":"随口挑起闲聊，世間話的后项连浊为ばなし。"}
 {"id":"C-dd7613f2e4a8f1d4","old":"ひ","decision":"keep","new":"","reason":"その日の出来に納得いかなかった場合指如果不满意那天的完成度，日读ひ"}
 {"id":"C-56ead0e5b5bc5cc0","old":"くち","decision":"keep","new":"","reason":"直接、かずさの口を塞ぐしかない指只能直接堵住和纱的嘴，口读くち"}
 {"id":"C-6124b5839101b2ff","old":"かのじょ","decision":"keep","new":"","reason":"彼と彼女の世界に、わたしもずっといさせて指让我也一直待在他和她的世界里，读かのじょ"}

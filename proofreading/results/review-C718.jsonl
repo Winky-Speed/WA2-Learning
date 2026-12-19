@@ -81,7 +81,7 @@
 {"id":"C-fad2467ed45e6333","old":"ま","decision":"keep","new":"","reason":"待ちなさいかずさ即等等かずさ，待つ读まつ，ち为活用。"}
 {"id":"C-a21a3fe786ba658a","old":"よろこ","decision":"keep","new":"","reason":"虐げられることで悦ぶ即因被虐待而喜悦，悦ぶ读よろこぶ。"}
 {"id":"C-f95f23ebc1a24cf8","old":"ひとり","decision":"keep","new":"","reason":"一人芝居のため即独角戏，一人读ひとり。"}
-{"id":"C-77636a1b9ee545f8","old":"そん","decision":"keep","new":"","reason":"三方一両損即三方皆损，損读そん。"}
+{"id":"C-77636a1b9ee545f8","old":"そん","decision":"change","new":"ぞん","reason":"三方一両損指各方都吃亏，末尾損连浊取ぞん。"}
 {"id":"C-da381f521d306c74","old":"ものがたり","decision":"keep","new":"","reason":"この物語に関わってくる即参与这个故事，物語读ものがたり。"}
 {"id":"C-374acab7f141d38b","old":"い","decision":"keep","new":"","reason":"居辛くなった即待着难受，居る读いる，辛く为形容。"}
 {"id":"C-f915241649595a75","old":"にがっき","decision":"keep","new":"","reason":"平穏無事な二学期即平安无事的第二学期，二学期读にがっき。"}
@@ -95,6 +95,6 @@
 {"id":"C-99f77c4de376e55e","old":"ふたり","decision":"keep","new":"","reason":"二人して飲む前にお開き即两人都以为喝前就散，二人读ふたり。"}
 {"id":"C-74033c6b43e81402","old":"わけ","decision":"keep","new":"","reason":"乱暴な訳じゃなく即并非粗暴，訳读わけ。"}
 {"id":"C-ed7f7ca6c87995cd","old":"ば","decision":"keep","new":"","reason":"冴場あたり即滑雪场一带，場读ば。"}
-{"id":"C-ef78a4bf395b4e3b","old":"ほ","decision":"unsure","new":"","reason":"十歩读じっぽ或じゅっぽ，歩取ぽ，前面的十需同时改为促音。"}
+{"id":"C-ef78a4bf395b4e3b","old":"ほ","decision":"change","new":"ぽ","reason":"擦肩而过的十步，じっぽ或じゅっぽ均以ぽ结尾，十须联查。"}
 {"id":"C-3a813a0fd3dc863c","old":"おんな","decision":"keep","new":"","reason":"キモい女の心即恶心女人的心，女读おんな。"}
 {"id":"C-8b573b36a7923483","old":"き","decision":"keep","new":"","reason":"情報としては聞いてた即作为消息听说过，聞く读きく。"}

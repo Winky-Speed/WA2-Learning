@@ -35,7 +35,7 @@
 {"id":"C-cd8f6857a4fbefa2","old":"ゆる","decision":"keep","new":"","reason":"許されない表示不被允许"}
 {"id":"C-911135829497580b","old":"か","decision":"keep","new":"","reason":"書いて表示写上升学字样"}
 {"id":"C-4863386ccf3ae076","old":"とう","decision":"keep","new":"","reason":"お父さん指小木曽的父亲"}
-{"id":"C-83e4fd880560acc6","old":"そら","decision":"unsure","new":"","reason":"空可指天空或空缺，片段仅见空は，需补足前后文"}
+{"id":"C-83e4fd880560acc6","old":"そら","decision":"keep","new":"","reason":"前文开始降落，后文以眼泪拟雨雪，指天空读そら。"}
 {"id":"C-9177bdc566b8026c","old":"て","decision":"keep","new":"","reason":"伸ばした手表示伸出的手"}
 {"id":"C-fe62beb81517c15e","old":"せつな","decision":"keep","new":"","reason":"雪菜に対して指对待雪菜"}
 {"id":"C-f841e0b1a12afbfe","old":"まえ","decision":"keep","new":"","reason":"お前用于直接称呼，前读まえ"}

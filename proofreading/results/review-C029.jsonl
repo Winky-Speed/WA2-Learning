@@ -37,10 +37,10 @@
 {"id":"C-b92bf3fa5116e39c","old":"いま","decision":"keep","new":"","reason":"たった今から指从此刻开始"}
 {"id":"C-39b1fcfccd9424d8","old":"も","decision":"keep","new":"","reason":"墓まで持ってく指带进坟墓"}
 {"id":"C-74e3aab3487a7aad","old":"すえ","decision":"keep","new":"","reason":"悩んだ末表示苦恼之后，读すえ"}
-{"id":"C-36e6320247612e22","old":"からだ","decision":"unsure","new":"","reason":"指身体通常读からだ，也可读しんたい，需核实原音"}
+{"id":"C-36e6320247612e22","old":"からだ","decision":"keep","new":"","reason":"熬夜后身体不耐暑，具体感受用からだ。"}
 {"id":"C-7dd64957011de558","old":"ひと","decision":"keep","new":"","reason":"色んな人たち指各式各样的人"}
 {"id":"C-0a33798fb98eba75","old":"どお","decision":"keep","new":"","reason":"指摘通り表示正如所指出，通连浊"}
-{"id":"C-3196c3bf56810449","old":"と","decision":"unsure","new":"","reason":"解けたら可读とけたら或ほどけたら，需明确解开的对象"}
+{"id":"C-3196c3bf56810449","old":"と","decision":"keep","new":"","reason":"主语是雪，融化后露出原貌，解ける取とける。"}
 {"id":"C-a646f6ee99e7e356","old":"す","decision":"keep","new":"","reason":"重复好きで强调喜欢的程度"}
 {"id":"C-7cc24168cfa5c275","old":"きも","decision":"keep","new":"","reason":"恋する気持ち指恋爱的心情"}
 {"id":"C-cb9add5ef0fca19a","old":"まえ","decision":"keep","new":"","reason":"お前って奴指对方这家伙"}

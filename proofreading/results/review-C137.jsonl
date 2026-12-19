@@ -6,7 +6,7 @@
 {"id":"C-f5e11a8b509b8802","old":"い","decision":"keep","new":"","reason":"表示说不出口，言えない取い"}
 {"id":"C-f080773530041c0c","old":"さむ","decision":"keep","new":"","reason":"冷得几乎冻僵，寒くて取さむ"}
 {"id":"C-8cabcd4b6fdcc417","old":"いま","decision":"keep","new":"","reason":"三年后的如今，今取いま"}
-{"id":"C-99cd8b141a2690d0","old":"ふた","decision":"keep","new":"","reason":"连休两天，二日取ふた"}
+{"id":"C-99cd8b141a2690d0","old":"ふた","decision":"change","new":"ふつ","reason":"连续两天休息，二日続けて的二取ふつ。"}
 {"id":"C-838224feaf8d24cf","old":"てき","decision":"keep","new":"","reason":"不共戴天的仇敌，敵读てき"}
 {"id":"C-ffe5e10a5d3bb9a3","old":"つぎ","decision":"keep","new":"","reason":"接下来讲文件，次读つぎ"}
 {"id":"C-1ee4aa0f06db9fe5","old":"つ","decision":"change","new":"づ","reason":"形容突然得意，調子付く后项连浊读づ"}
@@ -17,7 +17,7 @@
 {"id":"C-6455e534f7d73c1f","old":"きょう","decision":"keep","new":"","reason":"今天想继续做梦，今日读きょう"}
 {"id":"C-b7e36c0671b47f86","old":"いま","decision":"keep","new":"","reason":"小木曾至今的努力，今取いま"}
 {"id":"C-395de72a27feb350","old":"せつな","decision":"keep","new":"","reason":"抱着哭泣的雪菜，名字读せつな"}
-{"id":"C-e112a4a8ec8fc52a","old":"とお","decision":"keep","new":"","reason":"照旧称小木曾，今まで通り取とお"}
+{"id":"C-e112a4a8ec8fc52a","old":"とお","decision":"change","new":"どお","reason":"要求照旧称小木曽同学，今まで通り取どお。"}
 {"id":"C-d92f5ebb0f9b9932","old":"だい","decision":"keep","new":"","reason":"非常感谢上司，大感謝取だい"}
 {"id":"C-0225345141635330","old":"うえ","decision":"keep","new":"","reason":"指方向朝上，上读うえ"}
 {"id":"C-ca2847ec09314b15","old":"ご","decision":"keep","new":"","reason":"措辞夹杂敬语，丁寧語取ご"}

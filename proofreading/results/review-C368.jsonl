@@ -8,7 +8,7 @@
 {"id":"C-f578aaf5231e08cb","old":"ひと","decision":"keep","new":"","reason":"客観的に見られる人かは置いといて，人读ひと"}
 {"id":"C-93f0419f4e45aafd","old":"こお","decision":"keep","new":"","reason":"周りの喧騒ごと凍りつかせるくらいに冷え込んで，凍る读こおる"}
 {"id":"C-34dfeb4ec9daa849","old":"なに","decision":"keep","new":"","reason":"抵抗も何もなく、こんなにも素直に，何读なに"}
-{"id":"C-abb2d13536bb8294","old":"ゆ","decision":"keep","new":"","reason":"デタラメ言うな。知り合って十年も経ってない，言う读いう"}
+{"id":"C-abb2d13536bb8294","old":"ゆ","decision":"change","new":"い","reason":"别胡说的言うな按标准假名いう取い。"}
 {"id":"C-de276ef7dba9c23f","old":"ぎゃく","decision":"keep","new":"","reason":"逆に困るよ、俺，逆に读ぎゃくに"}
 {"id":"C-94a4598baa1b16f1","old":"とき","decision":"keep","new":"","reason":"教師に反抗しなくちゃならない時がある，時读とき"}
 {"id":"C-545f7946f418a1b4","old":"こた","decision":"keep","new":"","reason":"そういうのはお前が勝手に答えといて，答える读こたえる"}

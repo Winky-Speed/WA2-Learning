@@ -54,7 +54,7 @@
 {"id":"C-4353bfcf40fb17dc","old":"おぎそ","decision":"keep","new":"","reason":"どうせ小木曽の二連覇確定じゃね指小木曽两连冠，读おぎそ"}
 {"id":"C-703b082e05cf8b7c","old":"いま","decision":"keep","new":"","reason":"向こう今２１なんだから指对方现在21岁，今读いま"}
 {"id":"C-0d7dd9b06af98234","old":"いや","decision":"keep","new":"","reason":"ちっとも嫌がらない指一点也不嫌弃，嫌读いや"}
-{"id":"C-24791e67ca790b2a","old":"さん","decision":"keep","new":"","reason":"二言三言言葉を交わすだけ指只交换两三句话，三读さん"}
+{"id":"C-24791e67ca790b2a","old":"さん","decision":"unsure","new":"","reason":"只交谈几句，二言三言接言葉，后段言言错切，须整组按ふたことみこと、ことば核对。"}
 {"id":"C-9f39dbb7b6a7c41d","old":"あ","decision":"keep","new":"","reason":"モノが上がらなきゃ指东西不提升，上读あ"}
 {"id":"C-f2331829753c54ca","old":"ご","decision":"keep","new":"","reason":"その四日後に会おう指四天后再见，後读ご"}
 {"id":"C-6525d47afc59d49a","old":"て","decision":"keep","new":"","reason":"二人の手を繋いだくらい指牵着两人的手，手读て"}

@@ -93,7 +93,7 @@
 {"id":"C-73e1bf196d73a8e4","old":"いっしょ","decision":"keep","new":"","reason":"四人聚到一起，一緒读いっしょ"}
 {"id":"C-bf0875656919d9a5","old":"いっしょ","decision":"keep","new":"","reason":"三人在一起用一緒にいる"}
 {"id":"C-54eeffbf8dedb8a1","old":"せつな","decision":"keep","new":"","reason":"对话中呼唤雪菜，读せつな"}
-{"id":"C-4c33385449cd7aca","old":"い","decision":"unsure","new":"","reason":"入れた可指放入或得以进入，缺宾语"}
+{"id":"C-4c33385449cd7aca","old":"い","decision":"keep","new":"","reason":"描述放入的瞬间及随后的反应，入れた用他动词いれた。"}
 {"id":"C-324248ae626581bf","old":"い","decision":"keep","new":"","reason":"选择不去用行かない，行读い"}
 {"id":"C-35358a0e9ad838af","old":"とき","decision":"keep","new":"","reason":"あの時のまま指保持当时的样子"}
 {"id":"C-5740a1aad4c6cbe8","old":"からだ","decision":"keep","new":"","reason":"与心并列的体指身体，读からだ"}

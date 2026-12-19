@@ -77,7 +77,7 @@
 {"id":"C-ad5efcfd5cb30be4","old":"つよ","decision":"keep","new":"","reason":"もっと強い想い表更强烈的思念，強い读つよい取つよ"}
 {"id":"C-b5eedb606266350b","old":"だいがく","decision":"keep","new":"","reason":"峰城大学商学部表大学名，大学读だいがく"}
 {"id":"C-36b7223785427437","old":"かみ","decision":"keep","new":"","reason":"神様も何を勘違い表神明也搞错，神様读かみさま取かみ"}
-{"id":"C-72da3f37c77bee8f","old":"ふん","decision":"keep","new":"","reason":"今11分になった表现在11分了，分读ふん"}
+{"id":"C-72da3f37c77bee8f","old":"ふん","decision":"change","new":"ぷん","reason":"时钟从十分走到十一分，十一分读じゅういっぷん。"}
 {"id":"C-e4ada9d2f4125540","old":"かえ","decision":"keep","new":"","reason":"帰りたくないかも表可能不想回去，帰る读かえる取かえ"}
 {"id":"C-9bb7a0d84fd7a182","old":"き","decision":"keep","new":"","reason":"聴きに来たのに表明明是来听的，来る读くる取き"}
 {"id":"C-2cec666a96944589","old":"まわ","decision":"keep","new":"","reason":"お前の周りに人が集まって表你周围的人聚过来，周り读まわり取まわ"}

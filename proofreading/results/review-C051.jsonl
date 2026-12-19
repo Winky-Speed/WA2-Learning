@@ -37,7 +37,7 @@
 {"id":"C-e03d39f9d0eff405","old":"い","decision":"keep","new":"","reason":"言いたかった表示原想说出"}
 {"id":"C-d3c824edf306dd2b","old":"と","decision":"keep","new":"","reason":"泊める表示留人在房间过夜"}
 {"id":"C-f52e76fdb16534ea","old":"なん","decision":"unsure","new":"","reason":"单独问何可说なに或なん，缺少语音"}
-{"id":"C-9d5018925f4248d6","old":"じつ","decision":"change","new":"にち","reason":"ここ数日指最近几天，数日读すうにち"}
+{"id":"C-9d5018925f4248d6","old":"じつ","decision":"keep","new":"","reason":"近日每天感受到的气氛，数日读すうじつ。"}
 {"id":"C-5e403e4e216361ee","old":"まり","decision":"keep","new":"","reason":"麻理さん指人物麻理，读まり"}
 {"id":"C-823cb989a2bbc9ad","old":"がつ","decision":"keep","new":"","reason":"八月指月份，月读がつ"}
 {"id":"C-6c800631a0920028","old":"よる","decision":"keep","new":"","reason":"夜が明ける表示天亮，夜读よる"}
@@ -85,7 +85,7 @@
 {"id":"C-20b7a7138990c25c","old":"ふたり","decision":"keep","new":"","reason":"二人きり表示只有两个人"}
 {"id":"C-d15112e91e32f471","old":"ふたり","decision":"keep","new":"","reason":"たった二人表示仅仅两人"}
 {"id":"C-b1afd1923668b9b8","old":"ふか","decision":"change","new":"ぶか","reason":"用心深く表示小心谨慎，深在词中连浊"}
-{"id":"C-c3b4bbb99d291363","old":"しんたい","decision":"unsure","new":"","reason":"身体を支える常用からだ，也可读しんたい，需核音"}
+{"id":"C-c3b4bbb99d291363","old":"しんたい","decision":"change","new":"からだ","reason":"手臂支撑身体的动作，身体指躯体取からだ。"}
 {"id":"C-295999d28f978336","old":"ねん","decision":"keep","new":"","reason":"二年後表示两年以后，年读ねん"}
 {"id":"C-fefc71ffe0f7e4dc","old":"はるき","decision":"keep","new":"","reason":"呼唤人名春希，读はるき"}
 {"id":"C-b7106d7d5a9dacdd","old":"わる","decision":"keep","new":"","reason":"俺が悪い表示过错在自己"}

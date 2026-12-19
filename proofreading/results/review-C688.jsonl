@@ -42,7 +42,7 @@
 {"id":"C-70891d0cd89c76ff","old":"おぎそ","decision":"keep","new":"","reason":"「小木曽がおずおずと」的姓按词表读おぎそ。"}
 {"id":"C-8b6f6634df16fea9","old":"すく","decision":"keep","new":"","reason":"「比較的少ない選択肢」形容词，少读すく，ない在外。"}
 {"id":"C-3da5414ed7cae215","old":"さら","decision":"keep","new":"","reason":"「更に二週間」读さらに，更取さら。"}
-{"id":"C-8577e51a8c02f790","old":"ねつ","decision":"keep","new":"","reason":"「熱ぅ…」发热义读ねつ，原音保留。"}
+{"id":"C-8577e51a8c02f790","old":"ねつ","decision":"change","new":"あつ","reason":"熱ぅ是形容词的口语感叹，取あつ，ぅ在外。"}
 {"id":"C-0d585934be385f77","old":"はるき","decision":"keep","new":"","reason":"人名「春希」，按词表读はるき。"}
 {"id":"C-b7bc4261035ec6bc","old":"め","decision":"keep","new":"","reason":"「駄～目」读だめ，目取め。"}
 {"id":"C-28f5cad8ecabe58c","old":"ま","decision":"keep","new":"","reason":"「混ざり」为混ざる，混读ま，ざり在外。"}

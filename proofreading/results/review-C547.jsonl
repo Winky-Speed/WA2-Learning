@@ -41,7 +41,7 @@
 {"id":"C-30f8a3e2b68e3c9b","old":"ふたた","decision":"keep","new":"","reason":"再び目覚めた=ふたたびめざめた，再读ふたた。"}
 {"id":"C-953b2c0f7449fb57","old":"いち","decision":"keep","new":"","reason":"俺の一年間=いちねんかん，一读いち。"}
 {"id":"C-5c6714263a4792bf","old":"き","decision":"keep","new":"","reason":"材料切り=ざいりょうぎり，切读き。"}
-{"id":"C-d1d6e439b26c41db","old":"とお","decision":"unsure","new":"","reason":"二通り指两种，读ふたとおり，通取とお，需联查二的读法ふた。"}
+{"id":"C-d1d6e439b26c41db","old":"とお","decision":"keep","new":"","reason":"两种含义为ふたとおり，り在外，前段二应另核ふた。"}
 {"id":"C-38f0255f306d1a48","old":"まわ","decision":"keep","new":"","reason":"後手に回らざる=まわらざる，回读まわ。"}
 {"id":"C-fa81b88e3fe6f9d2","old":"とお","decision":"keep","new":"","reason":"通り一遍=とおりいっぺん，通り读とおり。"}
 {"id":"C-b39319df448cbd0e","old":"ほう","decision":"keep","new":"","reason":"固定電話の方=ほう，表方面。"}

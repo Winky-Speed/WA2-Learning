@@ -17,7 +17,7 @@
 {"id":"C-ff24fcc656cf303b","old":"ひと","decision":"keep","new":"","reason":"一两段恋情，一つ取ひと"}
 {"id":"C-05b2a787e8e4de53","old":"せつな","decision":"keep","new":"","reason":"紧抱的对象雪菜读せつな"}
 {"id":"C-fff4b1d116e351fc","old":"み","decision":"keep","new":"","reason":"充满喧闹声，満ちて取み"}
-{"id":"C-2e47be14ed44ed71","old":"とお","decision":"keep","new":"","reason":"和往常同一位置，今まで通り取とお"}
+{"id":"C-2e47be14ed44ed71","old":"とお","decision":"change","new":"どお","reason":"所在位置一如既往，今まで通り接尾どおり，り在外。"}
 {"id":"C-c8471e8885287ba8","old":"いや","decision":"keep","new":"","reason":"让和纱不舒服，嫌な取いや"}
 {"id":"C-46f7c633c6b146b1","old":"み","decision":"keep","new":"","reason":"声音充满期待，満ちた取み"}
 {"id":"C-8375f6c840ddd51c","old":"なに","decision":"keep","new":"","reason":"引出受欢迎的例证，何しろ取なに"}

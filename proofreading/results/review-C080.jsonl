@@ -32,7 +32,7 @@
 {"id":"C-9864cf5d51886ff3","old":"つと","decision":"keep","new":"","reason":"お勤め表示当天的工作"}
 {"id":"C-44f8cd501fa12f7e","old":"あと","decision":"keep","new":"","reason":"结束以后的事用終わった後"}
 {"id":"C-fc13c919148890e5","old":"ひ","decision":"keep","new":"","reason":"说过某事的那天用言った日"}
-{"id":"C-7e856602e9ed11b3","old":"よご","decision":"unsure","new":"","reason":"汚された可指弄脏或玷污，需辨よご与けが"}
+{"id":"C-7e856602e9ed11b3","old":"よご","decision":"keep","new":"","reason":"脸和口中被弄脏，指具体污渍，用よごされた。"}
 {"id":"C-b0bd0ccf4e8be350","old":"お","decision":"keep","new":"","reason":"今年也要结束用終わり"}
 {"id":"C-4038b9a33464725b","old":"ことば","decision":"keep","new":"","reason":"词语的含义用言葉の持つ意味"}
 {"id":"C-dbeecda4143f0ca2","old":"に","decision":"keep","new":"","reason":"二度と接否定表示再也不"}

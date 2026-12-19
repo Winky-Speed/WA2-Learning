@@ -86,7 +86,7 @@
 {"id":"C-39d9eae9a0b03b2b","old":"なか","decision":"keep","new":"","reason":"未だにベッドの中で目を覚まさない眠り姫，中读なか"}
 {"id":"C-d8c1031eb6ba9167","old":"ひど","decision":"keep","new":"","reason":"かずさに会ってしまえば、余計、酷い別れになってしまう，酷い读ひどい"}
 {"id":"C-b34cd0a5b1f72e02","old":"から","decision":"keep","new":"","reason":"俺はようやく、絡みついていた雪菜の手をほどくと，絡む读からむ"}
-{"id":"C-d0945df2d57c8c81","old":"とお","decision":"keep","new":"","reason":"けれど今まで通り並んで歩く，通取とお、り在外"}
+{"id":"C-d0945df2d57c8c81","old":"とお","decision":"change","new":"どお","reason":"依旧并肩行走，今まで通り的通取どお。"}
 {"id":"C-487f87c4d99ecaca","old":"くん","decision":"keep","new":"","reason":"飯塚君に聞いて，君读くん"}
 {"id":"C-782715d39d46047d","old":"ただ","decision":"keep","new":"","reason":"いくら口で正しいこと言っても，正しい读ただしい"}
 {"id":"C-3d722be5c6864327","old":"ことば","decision":"keep","new":"","reason":"あなたはさっきの言葉を撤回してくれるのかなぁ，言葉读ことば"}

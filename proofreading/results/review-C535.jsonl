@@ -23,7 +23,7 @@
 {"id":"C-edec823f747fb211","old":"ふりかえ","decision":"keep","new":"","reason":"麻理さんはふてくされたように振り返りもしなかった，振り返り读ふりかえり。"}
 {"id":"C-042a82efe83777bd","old":"ほほえ","decision":"keep","new":"","reason":"彼女がいくら微笑みかけてくれても，微笑み读ほほえみ。"}
 {"id":"C-e8c990fddcdebfce","old":"からだ","decision":"keep","new":"","reason":"自分の体が回復していることを実感する，体读からだ。"}
-{"id":"C-e7c21585d34cb884","old":"ふん","decision":"unsure","new":"","reason":"表示各占一半，五分五分读ごぶごぶ，两个分都应为ぶ，需联改。"}
+{"id":"C-e7c21585d34cb884","old":"ふん","decision":"change","new":"ぶ","reason":"成功率对半开，五分五分首个分读ぶ，后者也为ぶ。"}
 {"id":"C-9cfcaba2bf527b0f","old":"しちじ","decision":"keep","new":"","reason":"午後七時，七時读しちじ。"}
 {"id":"C-279148f7f7a5f415","old":"く","decision":"keep","new":"","reason":"芸能人とか文化人とか来るし，来る读くる。"}
 {"id":"C-d6723a3b6ba606f8","old":"そら","decision":"keep","new":"","reason":"空から舞い落ちる雪に見とれてる，空读そら。"}

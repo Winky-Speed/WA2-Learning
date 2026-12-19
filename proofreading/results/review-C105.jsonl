@@ -30,7 +30,7 @@
 {"id":"C-630eda2189a8ad50","old":"た","decision":"keep","new":"","reason":"叫对方站起来，立て读たて"}
 {"id":"C-992bb7f145141405","old":"すこ","decision":"keep","new":"","reason":"生活略有变化，少し读すこし"}
 {"id":"C-7242b1c995fa7220","old":"はるき","decision":"keep","new":"","reason":"叫春希停下，名字读はるき"}
-{"id":"C-dcda3d0de02210d2","old":"ゆ","decision":"unsure","new":"","reason":"旁白假设这样说，言う的いう和ゆう未能区分"}
+{"id":"C-dcda3d0de02210d2","old":"ゆ","decision":"change","new":"い","reason":"なんて言うと是说出这种评价，言う按いう取い。"}
 {"id":"C-ee9b15dc7b87708b","old":"せつな","decision":"keep","new":"","reason":"顾及雪菜的感受，人名读せつな"}
 {"id":"C-05fb1235c756f7d0","old":"き","decision":"keep","new":"","reason":"没打算道歉，気表意愿读き"}
 {"id":"C-b5e7b6e32fe7f42d","old":"はず","decision":"keep","new":"","reason":"外した是外す的过去式，读はずした"}
@@ -65,7 +65,7 @@
 {"id":"C-3e1342d8c446b604","old":"とお","decision":"keep","new":"","reason":"已经远离东京，遠く读とおく"}
 {"id":"C-af411445a0c4f950","old":"きも","decision":"keep","new":"","reason":"形容搔痒舒服，気持ち中気持读きも"}
 {"id":"C-2024342361e1789a","old":"いっけん","decision":"keep","new":"","reason":"再去一家店，一軒读いっけん"}
-{"id":"C-e22153159be6b9f0","old":"ゆ","decision":"unsure","new":"","reason":"纸条叮嘱别说，言う的书写いう与常见发音ゆう难分"}
+{"id":"C-e22153159be6b9f0","old":"ゆ","decision":"change","new":"い","reason":"便条禁止告诉雪菜，言うな按标准假名只填い。"}
 {"id":"C-94e9f0ed78df8fc5","old":"しあわ","decision":"keep","new":"","reason":"心满意足地结束，幸せ读しあわせ"}
 {"id":"C-2434b890c3056696","old":"かね","decision":"keep","new":"","reason":"花钱守规矩，お金读おかね"}
 {"id":"C-8c775d86f4c32868","old":"こえ","decision":"keep","new":"","reason":"指对方微弱嗓音，声读こえ"}

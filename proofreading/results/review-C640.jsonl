@@ -29,7 +29,7 @@
 {"id":"C-628860dd292e6945","old":"はるき","decision":"keep","new":"","reason":"【春希】のこと諦めない，春希读はるき。"}
 {"id":"C-69fabd9224caaadc","old":"すこ","decision":"keep","new":"","reason":"戯れで【少】し突き上げる，少し读すこ。"}
 {"id":"C-2c51cb3de8423f53","old":"くち","decision":"keep","new":"","reason":"大きな【口】を叩ける，读くち。"}
-{"id":"C-82b5e1cdfa6cf472","old":"ねつ","decision":"keep","new":"","reason":"【熱】…は、春希くんの，读ねつ。"}
+{"id":"C-82b5e1cdfa6cf472","old":"ねつ","decision":"change","new":"あつ","reason":"表达热的直接感受，熱い中断取あつ。"}
 {"id":"C-6010f92e7f564ab0","old":"ひ","decision":"keep","new":"","reason":"週末に【日】をまたがず，日读ひ。"}
 {"id":"C-d0e034d9a318219e","old":"いっぷん","decision":"keep","new":"","reason":"【一分】でも長く，读いっぷん。"}
 {"id":"C-5c61905b61ded7a7","old":"あす","decision":"keep","new":"","reason":"【明日】こそ説得してみせる，读あす。"}

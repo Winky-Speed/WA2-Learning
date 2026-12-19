@@ -67,7 +67,7 @@
 {"id":"C-b87f9e709c38fcc0","old":"き","decision":"keep","new":"","reason":"今の、聞こえた？＝刚才那声听见了吗。"}
 {"id":"C-9a2ba9be26b11812","old":"そと","decision":"keep","new":"","reason":"下りるまでずっと外見てろ＝下车前一直看外面。"}
 {"id":"C-076dfc6e501a471a","old":"ひとねむ","decision":"keep","new":"","reason":"昼まで一眠りして＝中午睡一觉。"}
-{"id":"C-545076c631693823","old":"い","decision":"unsure","new":"","reason":"否认的话在違处中断，倾向違う的ちが，缺少语音无法确定实际截断位置。"}
+{"id":"C-545076c631693823","old":"い","decision":"change","new":"ちが","reason":"だから后试图否认，違う被打断取ちが。"}
 {"id":"C-6077c61abb251ab1","old":"かのうせい","decision":"keep","new":"","reason":"その可能性に賭ける＝赌上那个可能性。"}
 {"id":"C-dccedf750cbb3335","old":"うえ","decision":"keep","new":"","reason":"上から目線＝居高临下的视线。"}
 {"id":"C-a439079e6d29c680","old":"ま","decision":"keep","new":"","reason":"赤みが混じり＝泛着微红，混じる读まじる。"}

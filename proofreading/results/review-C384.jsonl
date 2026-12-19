@@ -17,7 +17,7 @@
 {"id":"C-35971970c3be76ca","old":"ほし","decision":"keep","new":"","reason":"満天の星を覆い隠す表示遮住满天繁星，星读ほし，原音正确"}
 {"id":"C-a65370d73008265d","old":"いったい","decision":"keep","new":"","reason":"一体何をしようとしてる表示究竟想做什么，一体读いったい，原音正确"}
 {"id":"C-2c93d9a54e9b9b20","old":"さび","decision":"keep","new":"","reason":"寂しくなんかない表示才不寂寞，寂读さび，原音正确"}
-{"id":"C-21d9a39ca19e5097","old":"なん","decision":"keep","new":"","reason":"何よ！？表示干嘛啊，何读なん，原音正确"}
+{"id":"C-21d9a39ca19e5097","old":"なん","decision":"change","new":"なに","reason":"惊讶地反问，何よ读なによ，よ在外。"}
 {"id":"C-b43392bd8ff4fb43","old":"ひ","decision":"keep","new":"","reason":"最高の日だったなあ表示最好的日子，日读ひ，原音正确"}
 {"id":"C-602bb4745810f3bf","old":"ひ","decision":"keep","new":"","reason":"ただの日だけど表示只是平常的一天，日读ひ，原音正确"}
 {"id":"C-ae1cf2af87e02a72","old":"せつな","decision":"keep","new":"","reason":"雪菜是角色名，固定读せつな，原音正确"}
@@ -88,7 +88,7 @@
 {"id":"C-ef198ecca8b97ba9","old":"ゆあ","decision":"keep","new":"","reason":"湯上がりの火照った肌表示刚出浴发烫的肌肤，湯上读ゆあ，原音正确"}
 {"id":"C-b7e48922979063af","old":"きも","decision":"keep","new":"","reason":"わたしの本当の気持ちじゃ表示不是我真心，気持读きも，原音正确"}
 {"id":"C-81e32af42d5ac3ee","old":"ことば","decision":"keep","new":"","reason":"言葉なんかよりも表示比起言语，言葉读ことば，原音正确"}
-{"id":"C-344cbd52adf58724","old":"なん","decision":"keep","new":"","reason":"何も、聞かないでくれ表示什么都别问，何读なん，原音正确"}
+{"id":"C-344cbd52adf58724","old":"なん","decision":"change","new":"なに","reason":"请求什么都别问，何も与否定呼应，取なに。"}
 {"id":"C-f2742b802549f5bb","old":"ほんにん","decision":"keep","new":"","reason":"冬馬かずさ本人の希望表示冬马本人意愿，本人读ほんにん，原音正确"}
 {"id":"C-a172e7907fd138ea","old":"さき","decision":"keep","new":"","reason":"もうこの先、雪菜しかいない表示往后只剩雪菜，先读さき，原音正确"}
 {"id":"C-f438e13651200f8f","old":"こころ","decision":"keep","new":"","reason":"そんな小春の心の内表示小春的内心，心读こころ，原音正确"}

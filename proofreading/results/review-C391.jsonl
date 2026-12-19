@@ -19,7 +19,7 @@
 {"id":"C-5e243e3e95a73484","old":"なに","decision":"keep","new":"","reason":"何も感じやしない表示一点感觉都没有，何读なに，原音正确"}
 {"id":"C-6c29885ae1406e5e","old":"なん","decision":"keep","new":"","reason":"何じゃそらって表示那是什么啊，何读なん，原音正确"}
 {"id":"C-f46469dd1fc66ac5","old":"なに","decision":"keep","new":"","reason":"目覚めても何をするでもなく天井を見上げ表示醒来也只是望着天花板，何读なに，原音正确"}
-{"id":"C-d37ef27eb9324ec8","old":"ゆ","decision":"keep","new":"","reason":"全部彼女の言うがまま表示全听她说的，言读ゆ，原音正确"}
+{"id":"C-d37ef27eb9324ec8","old":"ゆ","decision":"change","new":"い","reason":"全听她的安排，言うがまま按いう取い。"}
 {"id":"C-cca9cec30685cc66","old":"ひと","decision":"keep","new":"","reason":"あの人だけレベル違うように見える表示那个人水平好像不一样，人读ひと，原音正确"}
 {"id":"C-a9251db05c7c1ca0","old":"まえ","decision":"keep","new":"","reason":"教室の前を空けろ表示把教室前让开，前读まえ，原音正确"}
 {"id":"C-3cc7732e5b41fd4a","old":"はるき","decision":"keep","new":"","reason":"春希为角色名，固定读はるき，原音正确"}

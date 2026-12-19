@@ -20,7 +20,7 @@
 {"id":"C-4739ba586c3e5f90","old":"かえ","decision":"keep","new":"","reason":"帰ろうか＝回去吧，帰る读かえる。"}
 {"id":"C-811c6e3b61d291db","old":"わ","decision":"keep","new":"","reason":"元気を分けてくれて＝分享活力，分ける读わける。"}
 {"id":"C-5da736c5363ed38f","old":"なが","decision":"keep","new":"","reason":"噂が流れ始めた＝传闻开始流传，流れる读ながれる。"}
-{"id":"C-967910024c6af180","old":"お","decision":"keep","new":"","reason":"汚ぇ＝脏，口語汚い读お。"}
+{"id":"C-967910024c6af180","old":"お","decision":"change","new":"きたね","reason":"结巴着说汚ぇ，きたない的口语变形为きたねぇ，ぇ在外。"}
 {"id":"C-508c0897b3b5272e","old":"おもいで","decision":"keep","new":"","reason":"五人組の思い出＝五人组的回忆，思い出读おもいで。"}
 {"id":"C-37a9194b979bf878","old":"く","decision":"keep","new":"","reason":"着替えて来れば＝换好衣服再来，来れば读くれば。"}
 {"id":"C-4b25f5ebb9205817","old":"か","decision":"change","new":"にち","reason":"１月２７日＝にじゅうしちにち，日读にち。"}

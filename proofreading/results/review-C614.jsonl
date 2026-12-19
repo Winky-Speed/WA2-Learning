@@ -28,7 +28,7 @@
 {"id":"C-f04be73dcb2aeb4a","old":"ぜん","decision":"keep","new":"","reason":"恋人との睦みごとに全神経を集中する，全神经读ぜんしんけい，全取ぜん。"}
 {"id":"C-7f60bd23b86ef607","old":"ひとり","decision":"keep","new":"","reason":"わたし一人で歩いてる時だと，一人读ひとり。"}
 {"id":"C-80e2a22907265f92","old":"とお","decision":"keep","new":"","reason":"かずさの言う通り的外れだった，通り读とおり，通取とお不含り。"}
-{"id":"C-e22bfcc5555145ce","old":"なん","decision":"unsure","new":"","reason":"句末单独追问何，倾向なに，缺少语音难排除口语なん。"}
+{"id":"C-e22bfcc5555145ce","old":"なん","decision":"change","new":"なに","reason":"同意听对方商量后问什么事，独立发问用なに。"}
 {"id":"C-50e568092ab3dc16","old":"せつな","decision":"keep","new":"","reason":"駅の切符売り場で雪菜を見つけた，雪菜读せつな。"}
 {"id":"C-6271e8ab9bb2614d","old":"すご","decision":"keep","new":"","reason":"春希くん凄いねってしか思わない，凄い取すご。"}
 {"id":"C-e2d6d877396b07d9","old":"いっぽうてき","decision":"keep","new":"","reason":"一方的に仲直りしたと決めつけて，一方的读いっぽうてき。"}

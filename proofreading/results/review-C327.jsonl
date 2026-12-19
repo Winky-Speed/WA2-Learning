@@ -81,7 +81,7 @@
 {"id":"C-439a6ab4f53dc4e0","old":"した","decision":"keep","new":"","reason":"ライトの下に指灯光之下，下读した正确"}
 {"id":"C-31c64cfb3f16fab3","old":"くら","decision":"keep","new":"","reason":"比べると是比较，比读くら构成くらべる"}
 {"id":"C-3478167ba14168a2","old":"で","decision":"keep","new":"","reason":"携帯なんだから出て当然是出る，出读で正确"}
-{"id":"C-57485df3019d23bb","old":"ゆ","decision":"keep","new":"","reason":"自覚なしに言う小春是言う，言读ゆ正确"}
+{"id":"C-57485df3019d23bb","old":"ゆ","decision":"change","new":"い","reason":"描述小春无意识地说出话，言う按いう取い。"}
 {"id":"C-0ff5a1a8214df79a","old":"あいて","decision":"keep","new":"","reason":"勿体なさ過ぎる相手じゃないか指对方，あいて"}
 {"id":"C-ff5b469dc9b9985b","old":"うれ","decision":"keep","new":"","reason":"嬉しそうに笑う是嬉しい，嬉读うれ正确"}
 {"id":"C-499fcac96fea5693","old":"はるき","decision":"keep","new":"","reason":"春希への想い指角色春希，はるき正确"}

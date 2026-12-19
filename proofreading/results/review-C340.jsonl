@@ -63,7 +63,7 @@
 {"id":"C-0d49ab639a79c156","old":"わ","decision":"keep","new":"","reason":"床にしゃがみ込んで、割れた皿の欠片を拾い始める是割れる，割读わ"}
 {"id":"C-77a9c90dc6b2df8d","old":"ねん","decision":"keep","new":"","reason":"でもわたし三年後輩だから是三年后辈，三读ねん正确"}
 {"id":"C-fecf48e4964da274","old":"つな","decision":"keep","new":"","reason":"心の底から繋がれるわけなんかない是繋がれる，繋读つな"}
-{"id":"C-d49b9e1137eb31d2","old":"とお","decision":"keep","new":"","reason":"それって、今まで通り何も変わらないってことか是照旧，通读とお"}
+{"id":"C-d49b9e1137eb31d2","old":"とお","decision":"change","new":"どお","reason":"确认一切照旧，今まで通り后项为どおり，取どお。"}
 {"id":"C-0c132a7aef3f4449","old":"ふ","decision":"keep","new":"","reason":"何度も頭を縦に振る是点头，振读ふ正确"}
 {"id":"C-1a38cd07eef9b026","old":"こえ","decision":"keep","new":"","reason":"たまに来ても上司に声すら掛けないってどういうことだ是声音，こえ"}
 {"id":"C-03779d473301b5a6","old":"かのじょ","decision":"keep","new":"","reason":"そんな彼女をずっと愛し続けて欲しい指曜子，かのじょ"}

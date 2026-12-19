@@ -55,7 +55,7 @@
 {"id":"C-01e09ceb574c6c3f","old":"どお","decision":"keep","new":"","reason":"紧张如预期，予想通り取连浊どお"}
 {"id":"C-7d222b544ff082d4","old":"やす","decision":"keep","new":"","reason":"请求休息喘口气，休ませて取やす"}
 {"id":"C-35be40dba0a6e329","old":"じょしゅせき","decision":"keep","new":"","reason":"与驾驶席并列，副驾座读じょしゅせき"}
-{"id":"C-07621491908e47f4","old":"ふた","decision":"keep","new":"","reason":"连续两天离开教室，二日取ふた"}
+{"id":"C-07621491908e47f4","old":"ふた","decision":"change","new":"ふつ","reason":"连续两天被带出教室，二日读ふつか，二取ふつ。"}
 {"id":"C-69df5e386b834a51","old":"す","decision":"keep","new":"","reason":"指喜欢的人，好き取す"}
 {"id":"C-adaf482965eb29d1","old":"ゆる","decision":"keep","new":"","reason":"麻理已经原谅自己，許して取ゆる"}
 {"id":"C-e5a8238cf2355fa6","old":"ふたり","decision":"keep","new":"","reason":"双方距离拉远，二人读ふたり"}

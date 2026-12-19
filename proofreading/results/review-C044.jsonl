@@ -39,7 +39,7 @@
 {"id":"C-72b2764680d2eb15","old":"だいがく","decision":"keep","new":"","reason":"大学に通う表示上大学"}
 {"id":"C-121807eaa81e6382","old":"ちから","decision":"keep","new":"","reason":"力を込める表示稍加用力"}
 {"id":"C-c931a19b087d297b","old":"なに","decision":"keep","new":"","reason":"何やってんだ问在干什么"}
-{"id":"C-026ef3ef8733e9dc","old":"しりぞ","decision":"unsure","new":"","reason":"退け可能读しりぞけ或どけ，需确认是击退还是命令让开"}
+{"id":"C-026ef3ef8733e9dc","old":"しりぞ","decision":"keep","new":"","reason":"连用形承接骂退一人再与另一人争吵，退ける取しりぞける。"}
 {"id":"C-2b487c9faa1dcaf6","old":"に","decision":"keep","new":"","reason":"第二音楽室的序号为だいに"}
 {"id":"C-88a830aeb9c459ab","old":"すこ","decision":"keep","new":"","reason":"もう少しくらい表示至少再多些"}
 {"id":"C-65d6141805c2e34e","old":"ただ","decision":"keep","new":"","reason":"正しいこと指正确的事"}

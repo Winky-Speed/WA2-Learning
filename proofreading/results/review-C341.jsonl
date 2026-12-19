@@ -5,7 +5,7 @@
 {"id":"C-4013c24c2fa02d2c","old":"こた","decision":"keep","new":"","reason":"俺の望む答えをかずさから全て引き出した是答案，答读こた正确"}
 {"id":"C-3899abda1b8c84c4","old":"さん","decision":"keep","new":"","reason":"名刺を、三分間そのまま放置してしまった是三分钟，三读さん正确"}
 {"id":"C-c4fbd61b6ae224bb","old":"おそ","decision":"keep","new":"","reason":"そんなに遅い時間に、しかもいつもの暗号連絡是遅い，遅读おそ"}
-{"id":"C-6feb698c56bd31ac","old":"ゆ","decision":"keep","new":"","reason":"英才教育を受けたエリートと言うべきか是言う，言读ゆ正确"}
+{"id":"C-6feb698c56bd31ac","old":"ゆ","decision":"change","new":"い","reason":"称为精英的说法，と言うべき按いう取い。"}
 {"id":"C-a5677cfa458dd7e9","old":"あい","decision":"keep","new":"","reason":"おためごかしの愛。誤魔化しの愛…是爱，愛读あい正确"}
 {"id":"C-3e090326fa1b89bf","old":"まわ","decision":"keep","new":"","reason":"みんなには一人一人謝って回るから是挨个转着道歉，回读まわ"}
 {"id":"C-81905da094a6426e","old":"ふく","decision":"keep","new":"","reason":"服とか髪とか乱れてませんか是衣服，服读ふく正确"}
@@ -69,7 +69,7 @@
 {"id":"C-a865649a56f61933","old":"ふたり","decision":"keep","new":"","reason":"だって、あの二人の邪魔したくないもん是那两人，ふたり正确"}
 {"id":"C-97cb9e297d1552df","old":"さし","decision":"change","new":"とげ","reason":"バラの刺で指を傷つけた指玫瑰的刺，读とげ"}
 {"id":"C-420a19d6092676d8","old":"わか","decision":"keep","new":"","reason":"あの日、雪菜と別れてからの数日間是別れる，別读わか正确"}
-{"id":"C-7e90dd19e5889d4a","old":"かお","decision":"keep","new":"","reason":"春の全身から漂う、俺だけに効く誘惑の香りに是香味，香读か"}
+{"id":"C-7e90dd19e5889d4a","old":"かお","decision":"keep","new":"","reason":"指散发的香气，香り读かおり，り在外。"}
 {"id":"C-52e9b550f14ae389","old":"ひ","decision":"keep","new":"","reason":"やっぱ駄目だ。弾き方忘れてる是弾く，弾读ひ正确"}
 {"id":"C-3e774c112d42843e","old":"いっぱん","decision":"keep","new":"","reason":"一般論や道徳論ばかりで自分の経験に根差し是泛论，一般读いっぱん"}
 {"id":"C-ba1f7d456308e0e6","old":"せつな","decision":"keep","new":"","reason":"俺が目を閉じて押し黙ってても、雪菜はじいっとこっちを見つめ続けてた是雪菜，せつな"}

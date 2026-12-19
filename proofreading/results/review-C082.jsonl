@@ -44,7 +44,7 @@
 {"id":"C-7dd3ec14e3197ce1","old":"みま","decision":"keep","new":"","reason":"見舞い指探望病人，い在框外"}
 {"id":"C-38503196464c2d0a","old":"め","decision":"keep","new":"","reason":"誰の目にも指在谁看来都"}
 {"id":"C-88715f69f4a9a001","old":"まえ","decision":"keep","new":"","reason":"お前ら表示你们，前读まえ"}
-{"id":"C-7f4b561f063356a7","old":"なん","decision":"unsure","new":"","reason":"何も通常读なにも，口语也可缩为なんも"}
+{"id":"C-7f4b561f063356a7","old":"なん","decision":"change","new":"なに","reason":"承接雪菜做了什么的质问，否定省略句中何も取なにも。"}
 {"id":"C-92882a0585e39646","old":"ひと","decision":"keep","new":"","reason":"指正在努力的人，读ひと"}
 {"id":"C-d8988645dbd961c9","old":"あいだ","decision":"keep","new":"","reason":"私たちの間表示我们之间"}
 {"id":"C-c9c3cac9d9dbc6f0","old":"ほう","decision":"keep","new":"","reason":"近寄らない方が表示不靠近为好"}

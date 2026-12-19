@@ -60,7 +60,7 @@
 {"id":"C-6c8194846eeb8d4c","old":"こころ","decision":"keep","new":"","reason":"あたしの心を映し出す、夢の終わりの空，心读こころ"}
 {"id":"C-7548899f34d40455","old":"かかり","decision":"keep","new":"","reason":"どっかのうるさい教育係が，係读かかり"}
 {"id":"C-3102e43fc285b420","old":"なに","decision":"keep","new":"","reason":"リーダーシップを何より大切にしていた，何读なに"}
-{"id":"C-631d25f2c2388968","old":"みのき","decision":"unsure","new":"","reason":"数量词，排除建筑术语みのき。计店铺常用さんげん，复核清浊音。"}
+{"id":"C-631d25f2c2388968","old":"みのき","decision":"change","new":"さんげん","reason":"商店数量减少三家，三軒是店铺计数，读さんげん。"}
 {"id":"C-25163d08da5288ca","old":"だ","decision":"keep","new":"","reason":"三階建ての家、豪華な食事，建读だ"}
 {"id":"C-8afc90f145b6966d","old":"おお","decision":"keep","new":"","reason":"湯気をたたえた大きめのお盆，大读おお"}
 {"id":"C-b13f9c0ae3cf45b0","old":"いちばん","decision":"keep","new":"","reason":"部員の中で一番仕事の範囲が広い，一番读いちばん"}

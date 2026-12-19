@@ -17,7 +17,7 @@
 {"id":"T05-5f1fefde896f","old":"よん","decision":"change","new":"よ","reason":"升入四年级读よねん，四读よ"}
 {"id":"T01-808fea2eb5ad","old":"あいだ","decision":"change","new":"ま","reason":"いつの間にか表示未曾察觉"}
 {"id":"T03-5dc62318fef6","old":"いつ","decision":"change","new":"なんじ","reason":"与六点醒来相对，指几点睡下"}
-{"id":"T04-471b25f08db3","old":"なんどき","decision":"unsure","new":"","reason":"何時まで可问几点或持续到何时，需后文"}
+{"id":"T04-471b25f08db3","old":"なんどき","decision":"change","new":"なんじ","reason":"回想昨夜睡到几点，和前句醒到几点呼应，取なんじ。"}
 {"id":"T01-419f8c3fe3f5","old":"あいだ","decision":"change","new":"ま","reason":"不知不觉进了文学部，間读ま"}
 {"id":"T04-2d0826cfaf74","old":"ひ","decision":"change","new":"び","reason":"稼働日指开工日，日作后缀读び"}
 {"id":"T06-b83be595898e","old":"い","decision":"change","new":"はい","reason":"去泡温泉用温泉に入る，取はい"}
@@ -26,7 +26,7 @@
 {"id":"T03-080c0d9c8479","old":"ぜん","decision":"change","new":"まえ","reason":"この前表示前些天来日本"}
 {"id":"T01-045735ed85e7","old":"かん","decision":"change","new":"あいだ","reason":"其间约三十分钟，間表示一段时间"}
 {"id":"T03-d92dcfc47b7d","old":"なんどき","decision":"change","new":"なんじ","reason":"询问现在几点，末尾拖长じ"}
-{"id":"T06-1fdf28fa47ca","old":"はじ","decision":"unsure","new":"","reason":"弾けたら可能指能弹奏或放得开，需前文"}
+{"id":"T06-1fdf28fa47ca","old":"はじ","decision":"change","new":"ひ","reason":"羡慕能弹奏，弾けたら是弾く的可能形条件式，取ひ。"}
 {"id":"T03-328c33e84dc7","old":"なんどき","decision":"change","new":"なんじ","reason":"睡醒问现在的钟点，读なんじ"}
 {"id":"T01-201a7bf6b821","old":"かん","decision":"change","new":"あいだ","reason":"回忆前阵子按摩的事，このあいだ"}
 {"id":"T07-33ea1078ec46","old":"ふか","decision":"change","new":"ぶか","reason":"執念深い形容记仇，深い在复合词中连浊"}
@@ -43,9 +43,9 @@
 {"id":"T06-200c87cc0cef","old":"はじ","decision":"change","new":"ひ","reason":"ピアノを弾く的可能形是弾ける"}
 {"id":"T01-d34ffa110756","old":"ご","decision":"change","new":"あと","reason":"この後指此后发生的事，读このあと"}
 {"id":"T06-cf5d47273b70","old":"や","decision":"change","new":"と","reason":"止まれ是要求停下的命令形"}
-{"id":"T05-cbe169e65bce","old":"とう","decision":"unsure","new":"","reason":"十日間读とおかかん，须核对日字分界"}
+{"id":"T05-cbe169e65bce","old":"とう","decision":"change","new":"とお","reason":"连续十天读とおかかん，日間已有かかん，长音写お。"}
 {"id":"T02-b3b1caad7567","old":"なん","decision":"change","new":"なに","reason":"何ビビってんだ口语责问为何害怕"}
-{"id":"T03-b409d2c7ef96","old":"しんたい","decision":"unsure","new":"","reason":"身体口语常读からだ，しんたい也通，需听音"}
+{"id":"T03-b409d2c7ef96","old":"しんたい","decision":"change","new":"からだ","reason":"互相洗身体的日常动作，身体取からだ。"}
 {"id":"T01-59e7b817cae6","old":"ま","decision":"change","new":"あいだ","reason":"大家各唱一曲的这段时间内"}
 {"id":"D5-961c50eda58a","old":"いちかい","decision":"change","new":"いっかい","reason":"每年一次，一回在か前发生促音化"}
 {"id":"T07-f349ace8a533","old":"ふか","decision":"change","new":"ぶか","reason":"嫉妬深い表示爱吃醋，深发生连浊"}
@@ -77,7 +77,7 @@
 {"id":"T01-d64faa3e6164","old":"かん","decision":"change","new":"あいだ","reason":"ずっと强调那段时间一直如此"}
 {"id":"T04-874f3f048c5b","old":"なんどき","decision":"change","new":"なんじ","reason":"询问兼职几点结束，用なんじ"}
 {"id":"T03-c57654e1e7b2","old":"あいだ","decision":"change","new":"ま","reason":"未察觉间从背后抱住，間读ま"}
-{"id":"T05-3cfb4f808db3","old":"ふた","decision":"unsure","new":"","reason":"两天没洗澡用ふつか，需确认日的注音"}
+{"id":"T05-3cfb4f808db3","old":"ふた","decision":"change","new":"ふつ","reason":"两天未洗澡读ふつか，后段日已有か。"}
 {"id":"T06-9991054c8a5d","old":"はじ","decision":"change","new":"ひ","reason":"曲目曾经能弹，弾けた读ひけた"}
 {"id":"T01-bfef73a3a05e","old":"ちゅう","decision":"change","new":"じゅう","reason":"掌声遍及全场，中表整个范围"}
 {"id":"T01-b1c479d306e4","old":"かん","decision":"change","new":"あいだ","reason":"その間与ずっと呼应，指整段时间"}
@@ -91,7 +91,7 @@
 {"id":"T03-cc13720004d1","old":"にち","decision":"unsure","new":"","reason":"三月一日读さんがつついたち，需合看１日"}
 {"id":"T03-46c61e32c46e","old":"もと","decision":"change","new":"した","reason":"寒夜天空之下为空间位置，读した"}
 {"id":"T03-357385ebd296","old":"もと","decision":"change","new":"した","reason":"公寓楼下擦肩而过，表示实际位置"}
-{"id":"T03-91738708f3d9","old":"じつ","decision":"change","new":"にち","reason":"数日前表示几天前，数日读すうにち"}
+{"id":"T03-91738708f3d9","old":"じつ","decision":"keep","new":"","reason":"得到独家消息是几天前，数日前读すうじつまえ。"}
 {"id":"T05-091719afffa7","old":"ぶん","decision":"change","new":"ふん","reason":"五分钟读ごふん，分保持清音"}
 {"id":"T05-3b69abf74889","old":"ぽん","decision":"change","new":"ほん","reason":"五本の指指五根手指，本读ほん"}
 {"id":"T02-bf13746ca8c7","old":"た","decision":"change","new":"ほか","reason":"单说其他选择，口语他って读ほかって"}

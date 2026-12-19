@@ -15,7 +15,7 @@
 {"id":"C-735be189d86219b9","old":"ともだち","decision":"keep","new":"","reason":"あたしたち、友達じゃん，友達读ともだち。"}
 {"id":"C-b90bbb3dc971036d","old":"き","decision":"keep","new":"","reason":"こんなにたくさんの人に来てもらえて，来て读きて。"}
 {"id":"C-620142388c9382a0","old":"いや","decision":"keep","new":"","reason":"小木曽…嫌な思いさせちゃって，嫌な读いやな。"}
-{"id":"C-ade0b4433e387c33","old":"いち","decision":"unsure","new":"","reason":"一世一代读いっせいちだい。原标注世和后一个一的边界也需检查，避免重复い。"}
+{"id":"C-ade0b4433e387c33","old":"いち","decision":"change","new":"いっ","reason":"一生一次的多管闲事，一世一代按いっせいちだい联改，首一取いっ。"}
 {"id":"C-355432e601fc3235","old":"ひど","decision":"keep","new":"","reason":"先輩に、たくさんの酷いこと言いました，酷い读ひどい。"}
 {"id":"C-e74d4355a65b963a","old":"きょう","decision":"keep","new":"","reason":"考えてたのは、今日のことじゃなくて，今日读きょう。"}
 {"id":"C-774fe4f310a2ce13","old":"だいがく","decision":"keep","new":"","reason":"できれば都内の大学がいいな，大学读だいがく。"}

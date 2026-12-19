@@ -90,7 +90,7 @@
 {"id":"L-ae18c42a1af7f6f3","old":"けいかく","decision":"keep","new":"","reason":"质疑计划可行性，計画读けいかく"}
 {"id":"L-008d247a03e01546","old":"きょひ","decision":"keep","new":"","reason":"对结伴行动有抵触，拒否读きょひ"}
 {"id":"L-3d2fa4d592a9b8e6","old":"ささい","decision":"keep","new":"","reason":"指微不足道的事，些細读ささい"}
-{"id":"L-08bbd0c0c9c70ba6","old":"がいしゅつ","decision":"unsure","new":"","reason":"出去会冻僵，外出たら是外加出たら，需拆读そと、で"}
+{"id":"L-08bbd0c0c9c70ba6","old":"がいしゅつ","decision":"change","new":"そとで","reason":"指走到外面就会冻僵，外加出たら合读そとでたら，去掉たら。"}
 {"id":"L-dffc9403e9c75885","old":"ひ","decision":"keep","new":"","reason":"太阳西沉，陽が沈む取ひ"}
 {"id":"L-708213a57e614f1b","old":"ちゅうがく","decision":"keep","new":"","reason":"自初中起的交情，中学读ちゅうがく"}
 {"id":"L-18cb7f3b8aadb7df","old":"にぎ","decision":"keep","new":"","reason":"每年都有些热闹，賑わい取にぎ"}

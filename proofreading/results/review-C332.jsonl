@@ -46,7 +46,7 @@
 {"id":"C-5c8e7b758ca16782","old":"つく","decision":"keep","new":"","reason":"思い出作りとか是制造回忆，作读つく正确"}
 {"id":"C-a795b8d4cd3cea16","old":"つめ","decision":"keep","new":"","reason":"その手は冷たくて是冷たい，冷读つめ正确"}
 {"id":"C-e4df14d4c05cb5b8","old":"まえ","decision":"keep","new":"","reason":"お前ら北原甘やかしすぎなんだよ是代称你们，前读まえ"}
-{"id":"C-1698b73dab0c4846","old":"もた","decision":"keep","new":"","reason":"満を持してという感じで是満を持する惯用，持读も"}
+{"id":"C-1698b73dab0c4846","old":"もた","decision":"change","new":"じ","reason":"等到时机成熟，満を持して读まんをじして，して在外。"}
 {"id":"C-452563f5b8320b14","old":"はるき","decision":"keep","new":"","reason":"あたしの春希は、あたしの…是角色名春希，はるき正确"}
 {"id":"C-53773021884759b6","old":"からだ","decision":"keep","new":"","reason":"男と女の身体のつくり是身体，からだ正确"}
 {"id":"C-69d2ec40e05ad64d","old":"さん","decision":"keep","new":"","reason":"三人きりだとホントに仲いいな三人独处，三读さん"}

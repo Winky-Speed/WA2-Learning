@@ -35,7 +35,7 @@
 {"id":"C-e2b59e29b997f9e5","old":"いちど","decision":"keep","new":"","reason":"今まで一度たりとも歳を偽った，一度读いちど。"}
 {"id":"C-f584f96c14eb19f8","old":"で","decision":"keep","new":"","reason":"悪い、出てくよ今すぐ，出る读でて，取で。"}
 {"id":"C-0c8487ca551296f2","old":"なか","decision":"keep","new":"","reason":"三人の中で誰が一番かって，中读なか。"}
-{"id":"C-ca7a15a926f66542","old":"ほ","decision":"unsure","new":"","reason":"十歩读じっぽ或じゅっぽ，歩取ぽ，前面的十需同时改为促音。"}
+{"id":"C-ca7a15a926f66542","old":"ほ","decision":"change","new":"ぽ","reason":"雪菜走开十步，じっぽ和じゅっぽ的歩都读ぽ，十须联查。"}
 {"id":"C-87c16ccfb34eb158","old":"はげ","decision":"keep","new":"","reason":"もっと激しくしたくなる，激しく取はげ。"}
 {"id":"C-2d149b30d5a0b97d","old":"ばか","decision":"keep","new":"","reason":"馬鹿、馬鹿…大馬鹿，馬鹿读ばか。"}
 {"id":"C-e9a6f55654fc8506","old":"はるき","decision":"keep","new":"","reason":"よ～春希～！久しぶり～！，春希读はるき。"}

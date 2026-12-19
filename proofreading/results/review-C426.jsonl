@@ -2,7 +2,7 @@
 {"id":"C-64aa1f51462b4469","old":"あいて","decision":"keep","new":"","reason":"最近常会见的对象，相手读あいて，て在外"}
 {"id":"C-0ac47c6a35afd006","old":"そと","decision":"keep","new":"","reason":"外で食べる表示在外面吃，外读そと"}
 {"id":"C-577c45370bdaa166","old":"だ","decision":"keep","new":"","reason":"表に出す表示公开，读おもてにだす，だ在外"}
-{"id":"C-e78cc6b795cf7cbc","old":"なん","decision":"unsure","new":"","reason":"质问对方话中有话，何よ常读なによ，口语是否说なんよ需核实。"}
+{"id":"C-e78cc6b795cf7cbc","old":"なん","decision":"change","new":"なに","reason":"对有所暗示表示不满，起句何よ取なによ。"}
 {"id":"C-4baf4838094aa543","old":"たかひろ","decision":"keep","new":"","reason":"人名孝宏读たかひろ，四字假名一致"}
 {"id":"C-15c8d8d77d931525","old":"き","decision":"keep","new":"","reason":"聞かず表示不听忠告，聞く读き，かず在外"}
 {"id":"C-baff3308c726494e","old":"か","decision":"keep","new":"","reason":"変えて是変えるて形，读かえて，えて在外"}

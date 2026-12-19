@@ -42,7 +42,7 @@
 {"id":"C-453832596f84cc75","old":"たけや","decision":"keep","new":"","reason":"和依绪一起打来电话，武也读たけや"}
 {"id":"C-8a46ee635809af20","old":"せつな","decision":"keep","new":"","reason":"说雪菜展现真我，人名读せつな"}
 {"id":"C-c41c5eacc9cbdac4","old":"つ","decision":"keep","new":"","reason":"未向家人告知分手，告げる读つげる"}
-{"id":"C-329ca446edd05826","old":"なん","decision":"unsure","new":"","reason":"反问请求内容，何かしら的なに与なん口语难定"}
+{"id":"C-329ca446edd05826","old":"なん","decision":"change","new":"なに","reason":"回应有事相求，何かしら问什么事，读なにかしら。"}
 {"id":"C-c937e643f0fa052c","old":"き","decision":"keep","new":"","reason":"说给对方听，聞かせる读きかせる"}
 {"id":"C-6e2ceb2d9332ea09","old":"ふ","decision":"keep","new":"","reason":"两人彼此接触，触れあう读ふれあう"}
 {"id":"C-d67109509aa079cb","old":"うえ","decision":"keep","new":"","reason":"吉他放在膝上，膝の上读うえ"}

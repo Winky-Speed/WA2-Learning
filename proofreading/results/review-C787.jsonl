@@ -51,7 +51,7 @@
 {"id":"C-da03530881c778b6","old":"ちあき","decision":"keep","new":"","reason":"和泉千晶さん是和泉千晶之名，按词表读ちあき。"}
 {"id":"C-b7d92e7a10e9aeec","old":"だ","decision":"keep","new":"","reason":"もっと大きな声…出して表示再大声点叫出来，出す读だす。"}
 {"id":"C-61e615f28802d303","old":"き","decision":"keep","new":"","reason":"相手に償おうって気も起きる表示也会生出补偿对方的念头，気读き。"}
-{"id":"C-87cd4bc9e38925a3","old":"だい","decision":"unsure","new":"","reason":"祝对方将来当大官，倾向おおやくにん。缺少能排除其他读法的直接证据。"}
+{"id":"C-87cd4bc9e38925a3","old":"だい","decision":"change","new":"おお","reason":"祝愿将来升为大官，役人前的接头词大读おお。"}
 {"id":"C-aff95944d905a41a","old":"なか","decision":"keep","new":"","reason":"お腹すいちゃったな表示肚子饿了呢，腹读なか。"}
 {"id":"C-068fcbb1c46b4e81","old":"たけや","decision":"keep","new":"","reason":"武也是饭塚武也之名，按词表读たけや。"}
 {"id":"C-48e857420f6d812c","old":"こ","decision":"keep","new":"","reason":"葉山の別荘に籠もることが多い表示常闭居在叶山的别墅，籠もる读こもる。"}

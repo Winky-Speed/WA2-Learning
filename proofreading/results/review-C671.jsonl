@@ -40,7 +40,7 @@
 {"id":"C-7d45e8b17422167c","old":"あし","decision":"keep","new":"","reason":"「わたしの足が動かないのは」名词足，读あし。"}
 {"id":"C-cd8b5ed4c6b70a6e","old":"とき","decision":"keep","new":"","reason":"「一年の時、全国コンクールに出場して当然のように」名词時，读とき。"}
 {"id":"C-2ad03e8d60e0f4c2","old":"ひとり","decision":"keep","new":"","reason":"「一人抜いてるのはわざとだよね」一人读ひとり。"}
-{"id":"C-7047f99147978740","old":"ふん","decision":"keep","new":"","reason":"「数十[分]後」时间单位分读ふん。"}
+{"id":"C-7047f99147978740","old":"ふん","decision":"change","new":"ぷん","reason":"睡着后数十分钟，数十与分读すうじゅっぷん等，分取ぷん。"}
 {"id":"C-fa2d9df6d0049e9a","old":"あいて","decision":"keep","new":"","reason":"「相手に対する憤りよりも」名词相手，读あいて。"}
 {"id":"C-4f9e0f69fde8f3e2","old":"だ","decision":"keep","new":"","reason":"「出されたものは残さず食べろって」动词出す，读だされた，取だ。"}
 {"id":"C-83126af90d49629b","old":"くら","decision":"keep","new":"","reason":"「こちらはそれほど重くも暗くもない声」形容词暗い，读くらく，取くら。"}

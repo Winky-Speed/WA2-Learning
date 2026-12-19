@@ -7,7 +7,7 @@
 {"id":"C-f4c871733844ed46","old":"まえ","decision":"keep","new":"","reason":"一時間前のこと表示一小时前的事，前读まえ，原音正确"}
 {"id":"C-00d8c9667c55e9e5","old":"さけ","decision":"keep","new":"","reason":"私が酒を頼まない表示我不点酒，酒读さけ，原音正确"}
 {"id":"C-7f3bc95f6ab7da30","old":"あふれで","decision":"keep","new":"","reason":"溢れ出る俺の精液表示溢出的精液，溢れ出读あふれで，原音正确"}
-{"id":"C-c19941fb9ebc29ea","old":"ゆ","decision":"keep","new":"","reason":"絶対にあいつには言うなよ表示绝对别跟那家伙说，言读ゆ，原音正确"}
+{"id":"C-c19941fb9ebc29ea","old":"ゆ","decision":"change","new":"い","reason":"告诫对方保守秘密，言うな按标准假名取い。"}
 {"id":"C-e488b798e6897375","old":"みせ","decision":"keep","new":"","reason":"みんな春希任せなんだよあの店表示那家店都交给春希，店读みせ，原音正确"}
 {"id":"C-92540df3206fef95","old":"なに","decision":"keep","new":"","reason":"何を心配しろって表示担心什么，何读なに，原音正确"}
 {"id":"C-b8e503b4728347da","old":"にん","decision":"keep","new":"","reason":"三人の聖夜を祝福した表示祝福三人的平安夜，人读にん，原音正确"}

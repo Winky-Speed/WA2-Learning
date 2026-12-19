@@ -11,7 +11,7 @@
 {"id":"C-42f45bb5993f5e1c","old":"はなし","decision":"keep","new":"","reason":"「話を聞いて欲しかった」读はなし。"}
 {"id":"C-85b1b2a7b0a3d37f","old":"あら","decision":"keep","new":"","reason":"「荒い息を吐きつつ」形容词，荒读あら，い在外。"}
 {"id":"C-be7d871163d38def","old":"にっぽん","decision":"keep","new":"","reason":"「日本に戻ったら」读にっぽん可成立。"}
-{"id":"C-be23ab8f1cd98a33","old":"かかん","decision":"unsure","new":"","reason":"十日間读とおかかん，日間对应かかん，前段十还需由とう联改为とお。"}
+{"id":"C-be23ab8f1cd98a33","old":"かかん","decision":"keep","new":"","reason":"连续演奏十天，十另校为とお，后段日間读かかん。"}
 {"id":"C-54f1ff578a4c45e8","old":"うご","decision":"keep","new":"","reason":"「動き出してみると」读うごきだして，動取うご。"}
 {"id":"C-c0a4bd5488db7e33","old":"まえ","decision":"keep","new":"","reason":"「目の前で」读まえ。"}
 {"id":"C-6283eaceae18b9d9","old":"か","decision":"keep","new":"","reason":"「五年間変わらず」为変わる，変读か，わらず在外。"}

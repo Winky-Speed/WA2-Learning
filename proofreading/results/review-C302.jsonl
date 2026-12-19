@@ -77,7 +77,7 @@
 {"id":"C-57733b02f27f76af","old":"やす","decision":"keep","new":"","reason":"お休みの予定のところ表示休息的安排，休读やす"}
 {"id":"C-ea696cbc50d7f85d","old":"たか","decision":"keep","new":"","reason":"高い魅力を備えて表示具备高度魅力，高读たか"}
 {"id":"C-61a16bdb0c072a95","old":"きょう","decision":"keep","new":"","reason":"今日は空気を読んでない表示今天不看气氛，今日读きょう"}
-{"id":"C-09ed3106f3c76b02","old":"ゆ","decision":"keep","new":"","reason":"嬉しそうに言うね表示显得高兴地说，言读ゆ"}
+{"id":"C-09ed3106f3c76b02","old":"ゆ","decision":"change","new":"い","reason":"说得很高兴，言う按いう取い，う在外。"}
 {"id":"C-91b364b333bb9785","old":"い","decision":"keep","new":"","reason":"お風呂行ってる間に表示去浴室之间，行读い"}
 {"id":"C-d5e62b445eb32f4a","old":"きゅう","decision":"keep","new":"","reason":"なんで急に表示突然，急读きゅう"}
 {"id":"C-83eced5f3bd38a46","old":"せかい","decision":"keep","new":"","reason":"世界で一番好きな女の子表示全世界最喜欢，世界读せかい"}

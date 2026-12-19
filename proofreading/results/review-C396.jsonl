@@ -11,7 +11,7 @@
 {"id":"C-4cd8675977201e4c","old":"で","decision":"keep","new":"","reason":"こっちが出たらいきなり切る表示我一接就挂，出读で，原音正确"}
 {"id":"C-8f1359fe702892de","old":"き","decision":"keep","new":"","reason":"まるで聞こえず表示完全听不见，聞读き，原音正确"}
 {"id":"C-80b3d095abf3e1f7","old":"さん","decision":"keep","new":"","reason":"三人をまとめる表示把三个人凝聚起来，三读さん，原音正确"}
-{"id":"C-cf0b204482038090","old":"あいだ","decision":"unsure","new":"","reason":"数秒尴尬停顿、間の悪い間的双关，倾向ま。"}
+{"id":"C-cf0b204482038090","old":"あいだ","decision":"change","new":"ま","reason":"持续几秒的尴尬停顿，独立的間读ま。"}
 {"id":"C-15e3677f1a5c86b3","old":"ともだち","decision":"keep","new":"","reason":"共通の友達の噂話表示共同朋友的八卦，友達读ともだち，原音正确"}
 {"id":"C-396284d5541adf34","old":"おと","decision":"keep","new":"","reason":"初めて聴いたお前の音表示第一次听到你的声音，音读おと，原音正确"}
 {"id":"C-3d8ad98820718cdc","old":"す","decision":"keep","new":"","reason":"誰かを好きになる表示喜欢上某个人，好读す，原音正确"}

@@ -72,7 +72,7 @@
 {"id":"C-87b389986daf926e","old":"の","decision":"keep","new":"","reason":"もっと飲む？，飲む读のむ。"}
 {"id":"C-e3044974f8135bf0","old":"おな","decision":"keep","new":"","reason":"なに同じこと考えてんだよ，同じ读おなじ。"}
 {"id":"C-eb0d53a69f39ea49","old":"はるき","decision":"keep","new":"","reason":"あげくの果てに『春希のケチ』って言ってたくせに，人名读はるき。"}
-{"id":"C-b80a4888bc11c1e2","old":"ねん","decision":"keep","new":"","reason":"年が明けての三が日，年读ねん。"}
+{"id":"C-b80a4888bc11c1e2","old":"ねん","decision":"change","new":"とし","reason":"紧接新年头三天，年が明けて中的年取とし。"}
 {"id":"C-293d908da62251a3","old":"さが","decision":"keep","new":"","reason":"そろそろ探し始めて一時間以上になるし，探す读さがす。"}
 {"id":"C-0b874c5ca3aea448","old":"まえ","decision":"keep","new":"","reason":"お前、『松岡の法則』って知ってるか？，前读まえ。"}
 {"id":"C-f56c17c10de4c842","old":"ひと","decision":"keep","new":"","reason":"地中海風リゾット一つ、ドリンクセット１つ，一つ读ひとつ。"}

@@ -95,6 +95,6 @@
 {"id":"C-951f116def53e52e","old":"ともだち","decision":"keep","new":"","reason":"友達の数と付き合いの深さ即朋友数量和交往深度，友達读ともだち。"}
 {"id":"C-c2b6974e9b620d90","old":"ちあき","decision":"keep","new":"","reason":"人物名和泉千晶，按词表千晶读ちあき。"}
 {"id":"C-137c30cb550ee854","old":"せつな","decision":"keep","new":"","reason":"人物名小木曽雪菜，按词表雪菜读せつな。"}
-{"id":"C-7117a3086c7019ba","old":"あざけわら","decision":"keep","new":"","reason":"俺の文才を嘲笑う即嘲笑我的文才，嘲笑う读あざけわらう。"}
+{"id":"C-7117a3086c7019ba","old":"あざけわら","decision":"change","new":"あざわら","reason":"嘲笑自己的文才，嘲笑う通常读あざわらう，う在外。"}
 {"id":"C-9119fb7094765a46","old":"ゆる","decision":"keep","new":"","reason":"何度も許され即被原谅多次，許す读ゆるす。"}
 {"id":"C-3f3760504b0e5f63","old":"せつな","decision":"keep","new":"","reason":"人物名小木曽雪菜，按词表雪菜读せつな。"}

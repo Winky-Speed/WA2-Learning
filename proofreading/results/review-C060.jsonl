@@ -47,7 +47,7 @@
 {"id":"C-784be5cfea977432","old":"ひ","decision":"keep","new":"","reason":"对往事耿耿于怀用引きずる"}
 {"id":"C-1c57fa45927a13ad","old":"ねん","decision":"keep","new":"","reason":"一年之中的一年读いちねん"}
 {"id":"C-55a17d1797ff0829","old":"まえ","decision":"keep","new":"","reason":"前の指以前的玩具，前读まえ"}
-{"id":"C-e9148a4c9449a48f","old":"じゅうぶん","decision":"unsure","new":"","reason":"三十分为时长，じっぷん和じゅっぷん均可"}
+{"id":"C-e9148a4c9449a48f","old":"じゅうぶん","decision":"change","new":"じゅっぷん","reason":"三十分钟前指时长，三已有さん，后段十分读じゅっぷん。"}
 {"id":"C-ac94cc95811fdba2","old":"まえ","decision":"keep","new":"","reason":"眼前的和纱用目の前のかずさ"}
 {"id":"C-794919fa473c86ed","old":"う","decision":"keep","new":"","reason":"表情浮现用浮かぶ，浮读う"}
 {"id":"C-951aafc48b022a79","old":"おし","decision":"keep","new":"","reason":"希望对方告知用教えて欲しい"}
@@ -73,7 +73,7 @@
 {"id":"C-720ee193089b74ef","old":"こころ","decision":"keep","new":"","reason":"心の底から表示打心底里"}
 {"id":"C-e5eee8c22e37305e","old":"わけ","decision":"keep","new":"","reason":"訳じゃない表示并非如此"}
 {"id":"C-7d42d38c962bdf73","old":"まえ","decision":"keep","new":"","reason":"对话中称对方お前，前读まえ"}
-{"id":"C-4f95241158ae5fd3","old":"と","decision":"unsure","new":"","reason":"一生留める疑指铭记，缺宾语难定と或とど"}
+{"id":"C-4f95241158ae5fd3","old":"と","decision":"change","new":"とど","reason":"希望一辈子铭记这个瞬间，留めて取とどめて。"}
 {"id":"C-11694e27fc8500cf","old":"お","decision":"keep","new":"","reason":"不会马上结束用終わらない"}
 {"id":"C-f29a0486cd4d4ae5","old":"まえ","decision":"keep","new":"","reason":"お前まで指连你也包括在内"}
 {"id":"C-991b7ba2c7e8b930","old":"くち","decision":"keep","new":"","reason":"口にする指说出或入口，口读くち"}

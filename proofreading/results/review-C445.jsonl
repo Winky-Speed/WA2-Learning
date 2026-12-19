@@ -5,7 +5,7 @@
 {"id":"C-ebed2fba588afd08","old":"ぶん","decision":"keep","new":"","reason":"三人分の学割申請から日程表の作成まで表示从三人的学生折扣申请到日程表制作，分读ぶん"}
 {"id":"C-d2e932c2fe0e6bc0","old":"うつく","decision":"keep","new":"","reason":"その美しい毛並みをこすりつける表示把那美丽毛皮蹭上去，美读うつく"}
 {"id":"C-e9819360980d444e","old":"がつ","decision":"keep","new":"","reason":"三月半ば…表示三月中旬，月读がつ"}
-{"id":"C-d8356cbe1f97e51e","old":"はじ","decision":"keep","new":"","reason":"ノーミスで弾けていたのに表示明明无失误弹奏，弾读はじ"}
+{"id":"C-d8356cbe1f97e51e","old":"はじ","decision":"change","new":"ひ","reason":"前句说没有弹错，弾けていた表示能弹奏，取ひ。"}
 {"id":"C-6a700519e4e224a9","old":"そと","decision":"keep","new":"","reason":"ベッドの外の冷たい空気が気持ちよく感じる表示床外冷空气反而舒服，外读そと"}
 {"id":"C-94eef7e3f5a70863","old":"しろ","decision":"keep","new":"","reason":"二十畳くらいの広めの白い部屋があり表示有二十叠大的白色房间，白读しろ"}
 {"id":"C-9e99767d8dc1997d","old":"き","decision":"keep","new":"","reason":"左腕に嵌め、気がつくと右手でさすってた表示戴上后回过神来右手在抚摸，気读き"}

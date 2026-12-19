@@ -21,7 +21,7 @@
 {"id":"C-93d0433618f64a29","old":"だいがく","decision":"keep","new":"","reason":"大学来てない表示没来大学，大学读だいがく正确"}
 {"id":"C-bac7df41625def2c","old":"ただ","decision":"keep","new":"","reason":"正しい人生表示正确的人生，正读ただ，原音合适"}
 {"id":"C-0660e5823f6f41a5","old":"せつな","decision":"keep","new":"","reason":"两处雪菜都是角色名，固定读せつな，原音正确"}
-{"id":"C-89885b6102bfaadc","old":"みのき","decision":"unsure","new":"","reason":"连逛三家店，排除建筑术语みのき。优先复核さんげん。"}
+{"id":"C-89885b6102bfaadc","old":"みのき","decision":"change","new":"さんげん","reason":"连续转场三家店，用量词軒，三家读さんげん。"}
 {"id":"C-68643ab35ec13d93","old":"みせ","decision":"keep","new":"","reason":"店の外表示店外，店读みせ，原音正确"}
 {"id":"C-3adadb48f7e45f18","old":"さき","decision":"keep","new":"","reason":"先に謝る表示先道歉，先读さき，原音正确"}
 {"id":"C-e8ad644d2aecf2e9","old":"しんぱい","decision":"keep","new":"","reason":"心配表示担心，读しんぱい，原音正确"}
@@ -59,7 +59,7 @@
 {"id":"C-4d0989bb936a7f93","old":"ひと","decision":"keep","new":"","reason":"もう一つ表示另一个，一读ひと，原音正确"}
 {"id":"C-6d8518eb2129b916","old":"なに","decision":"keep","new":"","reason":"何を思い出してた表示想起了什么，何读なに，原音正确"}
 {"id":"C-4eaa4526953f7d33","old":"ゆび","decision":"keep","new":"","reason":"指の隙間表示手指缝隙，指读ゆび，原音正确"}
-{"id":"C-9423181b1cef04f7","old":"ふん","decision":"unsure","new":"","reason":"五分五分读ごぶごぶ。前一个分仍为ふん，也须改ぶ。"}
+{"id":"C-9423181b1cef04f7","old":"ふん","decision":"change","new":"ぶ","reason":"判断机会各半，五分五分后一个分与前者同读ぶ。"}
 {"id":"C-31e4eb946b7ed977","old":"いち","decision":"keep","new":"","reason":"たった一日表示仅仅一天，一日读いちにち，一读いち正确"}
 {"id":"C-b3592d608287e27b","old":"さ","decision":"keep","new":"","reason":"避け続けてた表示一直逃避，避读さ，原音正确"}
 {"id":"C-542cd9d9a7eea7f1","old":"いた","decision":"keep","new":"","reason":"痛い動機表示令人心痛的动机，痛读いた，原音正确"}

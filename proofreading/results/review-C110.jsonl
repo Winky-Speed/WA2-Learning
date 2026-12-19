@@ -79,7 +79,7 @@
 {"id":"C-d64c7a72a4a67881","old":"つく","decision":"change","new":"づく","reason":"指锻炼体能，体力作り后项连浊，作读づく"}
 {"id":"C-6fab6588bacac6a9","old":"き","decision":"keep","new":"","reason":"由和纱决定，決める读きめる"}
 {"id":"C-55e64f495c7a315c","old":"ふたり","decision":"keep","new":"","reason":"对你们两个人说，二人读ふたり"}
-{"id":"C-824710439df3ebd1","old":"しんたい","decision":"unsure","new":"","reason":"比喻雪菜身体里的女性一面，からだ或しんたい难断"}
+{"id":"C-824710439df3ebd1","old":"しんたい","decision":"change","new":"からだ","reason":"描述体内的感受，身体の中用からだ。"}
 {"id":"C-91616b1fba16c6fb","old":"いち","decision":"keep","new":"","reason":"入职第一年，一年目读いちねんめ"}
 {"id":"C-b6a1fb10696f2bf9","old":"じつ","decision":"keep","new":"","reason":"怀疑其实无益，実は读じつは"}
 {"id":"C-177c678fec4ad082","old":"ちが","decision":"keep","new":"","reason":"连续否认，違う读ちがう"}

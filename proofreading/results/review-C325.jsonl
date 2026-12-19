@@ -84,7 +84,7 @@
 {"id":"C-af585398f5ac8445","old":"せつな","decision":"keep","new":"","reason":"雪菜がそれを望むなら指只要雪菜希望，雪菜读せつな"}
 {"id":"C-a7b65f6707b41e56","old":"あと","decision":"keep","new":"","reason":"その後も彼女に頼み事をされまくった指之后也一直被她拜托，後读あと"}
 {"id":"C-fe94ab9e8ee4f9e1","old":"て","decision":"keep","new":"","reason":"手の動きが違う指手的动作不同，手读て"}
-{"id":"C-480bbd17857cbeda","old":"い","decision":"keep","new":"","reason":"そんなの違…指才不是那种，違读い"}
+{"id":"C-480bbd17857cbeda","old":"い","decision":"change","new":"ちが","reason":"试图反驳对方，違う止在词干ちが。"}
 {"id":"C-34b674f98b7b385c","old":"たの","decision":"keep","new":"","reason":"言づて頼まれてたのに指托人带话的委托，頼读たの"}
 {"id":"C-551eb7a3d560b46e","old":"にち","decision":"keep","new":"","reason":"今日一日で掃除と洗濯指今天一天打扫洗衣，日读にち"}
 {"id":"C-d4334edd10003f8c","old":"よる","decision":"keep","new":"","reason":"この夜を終わらせる気指结束这夜的心思，夜读よる"}

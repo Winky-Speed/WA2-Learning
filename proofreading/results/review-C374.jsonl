@@ -41,7 +41,7 @@
 {"id":"C-67a32bd349c60fc6","old":"かえ","decision":"keep","new":"","reason":"普通は始発帰りだし，帰读かえ"}
 {"id":"C-0772f62d83abb886","old":"ゆる","decision":"keep","new":"","reason":"自らのずっと信じ続けてきた正義感が、許すはずもなかった，許读ゆる"}
 {"id":"C-162b1a82099074b7","old":"まわ","decision":"keep","new":"","reason":"俺たちの周りには、いつもその単語が，周读まわ"}
-{"id":"C-3371c3f444c6aaf0","old":"とお","decision":"keep","new":"","reason":"まだなんとかダイヤ通りに運行していた，通读とお"}
+{"id":"C-3371c3f444c6aaf0","old":"とお","decision":"change","new":"どお","reason":"按时刻表运行，ダイヤ通り后项どおり，り在外。"}
 {"id":"C-f0a98c422340f97d","old":"いちど","decision":"keep","new":"","reason":"普段ならその程度の疲労なら、一度集中してしまえば，一度读いちど"}
 {"id":"C-25542429d8c71ff7","old":"まえ","decision":"keep","new":"","reason":"この前の北原君の記事，前读まえ"}
 {"id":"C-7e771036c8822be0","old":"かえ","decision":"keep","new":"","reason":"さて、帰るか，帰读かえ"}

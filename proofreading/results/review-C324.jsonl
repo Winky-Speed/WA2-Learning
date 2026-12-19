@@ -20,7 +20,7 @@
 {"id":"C-5fb1abc1f1be24ed","old":"はなし","decision":"keep","new":"","reason":"人の話をあからさまに無視指公然无视别人的话，話读はなし"}
 {"id":"C-62d1f8a497c600f3","old":"すこ","decision":"keep","new":"","reason":"少しの驚き指些许惊讶，少读すこ"}
 {"id":"C-333da5cc467a0800","old":"となり","decision":"keep","new":"","reason":"隣はいいけど指隔壁还好，隣读となり"}
-{"id":"C-d5a1fb200f6b7dcf","old":"なん","decision":"keep","new":"","reason":"何よ？指怎么了，何读なん"}
+{"id":"C-d5a1fb200f6b7dcf","old":"なん","decision":"change","new":"なに","reason":"姐姐反问怎么了，何よ取なによ，よ在外。"}
 {"id":"C-5a794318fe158af3","old":"たけや","decision":"keep","new":"","reason":"武也指饭冢武也，人名读たけや"}
 {"id":"C-6b641beb3e61d823","old":"はな","decision":"keep","new":"","reason":"何か話し始めた指开始说什么，話读はな"}
 {"id":"C-887e6a6931ca94ec","old":"ほう","decision":"keep","new":"","reason":"主張の一連の方指主张的一方，方读ほう"}
@@ -35,7 +35,7 @@
 {"id":"C-4b14b099e06e952a","old":"つら","decision":"keep","new":"","reason":"なおさら辛く指更加难受，辛读つら"}
 {"id":"C-e175acdccc25b6c5","old":"い","decision":"keep","new":"","reason":"会いに行く指去见她，行读い"}
 {"id":"C-e0200b4009b9b783","old":"ゆ","decision":"keep","new":"","reason":"雪菜の揺れ指雪菜的摆动，揺读ゆ"}
-{"id":"C-fccd1862dafd8b51","old":"ゆ","decision":"unsure","new":"","reason":"言う的规范假名是いう，口语可发ゆう，需依据本句实际发音或统一标注标准。"}
+{"id":"C-fccd1862dafd8b51","old":"ゆ","decision":"change","new":"い","reason":"正確に言うと引出准确说法，按いう取い。"}
 {"id":"C-30caac0d2f0c8130","old":"き","decision":"keep","new":"","reason":"来て正解だった指来了是对的，来读き"}
 {"id":"C-0fef0acbb01cce94","old":"なお","decision":"keep","new":"","reason":"直してない指没改正，直读なお"}
 {"id":"C-87ee2ab313ab2e6e","old":"え","decision":"keep","new":"","reason":"自虐の笑み读えみ指自嘲的笑"}
@@ -78,7 +78,7 @@
 {"id":"C-ba1c2cdf2dfb2c56","old":"ちょう","decision":"keep","new":"","reason":"部長かぁ指部长啊，長读ちょう"}
 {"id":"C-82e528bf7c35c391","old":"こえ","decision":"keep","new":"","reason":"明るい声が聞こえた指听到明亮声音，声读こえ"}
 {"id":"C-e46b4830c02b2053","old":"なに","decision":"keep","new":"","reason":"何かありましたら指有什么事的话，何读なに"}
-{"id":"C-81742fc2d915e8de","old":"ふん","decision":"unsure","new":"","reason":"何十分读なんじゅっぷん等，需联查促音及分的半浊音。"}
+{"id":"C-81742fc2d915e8de","old":"ふん","decision":"change","new":"ぷん","reason":"乘车后过去几十分钟，何十须促音，分为ぷん。"}
 {"id":"C-280750961ce651a8","old":"ばか","decision":"keep","new":"","reason":"馬鹿だな俺指我真傻，馬鹿读ばか"}
 {"id":"C-dbf90c4d70b705c4","old":"せつな","decision":"keep","new":"","reason":"久しぶりの雪菜のステージ指久违的雪菜的舞台，雪菜读せつな"}
 {"id":"C-230d4cb3ea341b33","old":"なが","decision":"keep","new":"","reason":"白い景色を後ろに流して指让白色景色向后流去，流读なが"}

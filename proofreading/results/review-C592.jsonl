@@ -25,7 +25,7 @@
 {"id":"C-6d71d3c7abcc31da","old":"こえ","decision":"keep","new":"","reason":"あの時の声で隣に迷惑かけてるかもしれない，声读こえ。"}
 {"id":"C-54dd9442f78df282","old":"つみ","decision":"keep","new":"","reason":"やっと自分の犯した罪も見えてくる，罪读つみ。"}
 {"id":"C-1a20aeed0d08fc21","old":"せつな","decision":"keep","new":"","reason":"人名「雪菜」按表读せつな。"}
-{"id":"C-2f5f3cdea14e4a16","old":"なん","decision":"unsure","new":"","reason":"何か振り切れた可指挣脱了某种束缚，也可能是口语副词，なに与なん待辨。"}
+{"id":"C-2f5f3cdea14e4a16","old":"なん","decision":"change","new":"なに","reason":"旁白指雪菜摆脱了某种束缚，何か作宾语读なにか。"}
 {"id":"C-04f35884b966b319","old":"かみ","decision":"keep","new":"","reason":"俺たちの三年間の証が、上質の紙とインクに詰まっている，紙读かみ。"}
 {"id":"C-1ec0e9a1f3547e76","old":"たか","decision":"keep","new":"","reason":"なんて完成度の高い舞台なんだ，高い读たかい。"}
 {"id":"C-9c4afe8e20005285","old":"せつな","decision":"keep","new":"","reason":"人名「雪菜」按表读せつな。"}

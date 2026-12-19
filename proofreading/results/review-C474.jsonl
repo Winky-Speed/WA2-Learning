@@ -58,7 +58,7 @@
 {"id":"C-f946286b6f8bf7e4","old":"いま","decision":"keep","new":"","reason":"今の、聞こえた？，今读いま"}
 {"id":"C-aea8b9f9170ae3f0","old":"つ","decision":"keep","new":"","reason":"酷い事実を告げられても，告读つ"}
 {"id":"C-67f8438ecf28a0ef","old":"ど","decision":"keep","new":"","reason":"二度と離すんじゃないぞ，度读ど"}
-{"id":"C-bd6625aa90af4a74","old":"なんじゅう","decision":"keep","new":"","reason":"何十分も過ぎた頃，何十读なんじゅう"}
+{"id":"C-bd6625aa90af4a74","old":"なんじゅう","decision":"unsure","new":"","reason":"电车上过了几十分钟，何十末尾じっ或じゅっ需核音，分为ぷん。"}
 {"id":"C-6b9a9baf9d5a1185","old":"いだ","decision":"keep","new":"","reason":"印象ばかりを抱いてた，抱读いだ"}
 {"id":"C-982bf58326efb361","old":"せつな","decision":"keep","new":"","reason":"雪菜のもとに帰れよ，雪菜读せつな"}
 {"id":"C-17e2479d2988197c","old":"かのじょ","decision":"keep","new":"","reason":"彼女呼んできましょうか，彼女读かのじょ"}

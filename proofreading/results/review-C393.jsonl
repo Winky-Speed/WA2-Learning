@@ -19,7 +19,7 @@
 {"id":"C-7198d0e31d3ed1a4","old":"ほう","decision":"keep","new":"","reason":"吐息の方が表示喘息声更大，方读ほう，原音正确"}
 {"id":"C-893f6a3b8f984598","old":"あ","decision":"keep","new":"","reason":"ピッチを上げ始めている表示雨势开始加大，上读あ，原音正确"}
 {"id":"C-08e56639cd02f3eb","old":"あい","decision":"keep","new":"","reason":"愛する娘表示疼爱着的女儿，愛读あい，原音正确"}
-{"id":"C-12704c831c607046","old":"なん","decision":"unsure","new":"","reason":"何よ作感叹常读なによ，需结合语气判断是否使用口语なんよ。"}
+{"id":"C-12704c831c607046","old":"なん","decision":"change","new":"なに","reason":"感叹原来也能做到，句首何よ取なによ。"}
 {"id":"C-6ff3a27b55d6aab3","old":"いろ","decision":"keep","new":"","reason":"目の色表示眼神，色读いろ，原音正确"}
 {"id":"C-b6fd692665ab3399","old":"おも","decision":"keep","new":"","reason":"重いだろ表示我重吧，重读おも，原音正确"}
 {"id":"C-adfc8e1026fbbc5a","old":"いま","decision":"keep","new":"","reason":"今でも表示直到现在，今读いま，原音正确"}

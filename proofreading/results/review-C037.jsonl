@@ -6,7 +6,7 @@
 {"id":"C-22952d733168e198","old":"まえ","decision":"keep","new":"","reason":"目の前の委員長指眼前的委员长"}
 {"id":"C-5bb38f22ec100eb5","old":"くる","decision":"keep","new":"","reason":"苦しめる表示让对方痛苦"}
 {"id":"C-186f8d28c9722c5b","old":"ひと","decision":"keep","new":"","reason":"一つだけ指仅有一件"}
-{"id":"C-931c090c8336466d","old":"じつ","decision":"change","new":"にち","reason":"数日前表示几天前，固定读すうにちまえ"}
+{"id":"C-931c090c8336466d","old":"じつ","decision":"keep","new":"","reason":"指直到几天前，数日前通常读すうじつまえ。"}
 {"id":"C-c2b74da0cf69e630","old":"あつ","decision":"keep","new":"","reason":"熱く語る表示热情地讲述"}
 {"id":"C-cf2d854d78a65954","old":"い","decision":"keep","new":"","reason":"言うこと指他说的话"}
 {"id":"C-32e45b6493c530d8","old":"はげ","decision":"keep","new":"","reason":"激しさ表示激烈程度，取はげ"}

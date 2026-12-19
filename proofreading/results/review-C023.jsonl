@@ -62,7 +62,7 @@
 {"id":"C-6a5672c7e6c3842c","old":"はるき","decision":"keep","new":"","reason":"连声大喊春希，读はるき"}
 {"id":"C-21b4f8fa1543d247","old":"たの","decision":"keep","new":"","reason":"頼む用于反复恳求，取たの"}
 {"id":"C-c7b054009a5d42bf","old":"どお","decision":"keep","new":"","reason":"普段通り表示和平常一样，通连浊"}
-{"id":"C-ac0629de45a9fb16","old":"ふた","decision":"unsure","new":"","reason":"学园祭第二天读ふつかめ，需核对二日整体注音"}
+{"id":"C-ac0629de45a9fb16","old":"ふた","decision":"change","new":"ふつ","reason":"学园祭第二天读ふつかめ，日已标か。"}
 {"id":"C-f4a195673fd5f32a","old":"おぼ","decision":"keep","new":"","reason":"反感を覚える表示产生反感"}
 {"id":"C-77af9b6b0543bd88","old":"ひと","decision":"keep","new":"","reason":"一つ指一个汉堡，读ひとつ"}
 {"id":"C-56d1bd7abb09a4d4","old":"い","decision":"keep","new":"","reason":"何て言う问要说什么，言读い"}

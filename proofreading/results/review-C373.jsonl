@@ -96,5 +96,5 @@
 {"id":"C-9398db1e28e12e21","old":"う","decision":"keep","new":"","reason":"終了時間までぎっしり予約で埋めてあって，埋读う"}
 {"id":"C-d24344ceff4a73da","old":"ひら","decision":"keep","new":"","reason":"鍵は、すぐに開いた，開读ひら"}
 {"id":"C-f3f06f09f7dac6b8","old":"ひ","decision":"keep","new":"","reason":"当日の朝にやっと弾けるようになっていた，弾读ひ"}
-{"id":"C-caacb09a621599e8","old":"とお","decision":"keep","new":"","reason":"雪菜はいつも通り俺の隣に寄り添い，通读とお"}
+{"id":"C-caacb09a621599e8","old":"とお","decision":"change","new":"どお","reason":"雪菜照常靠在旁边，いつも通り的通读どお。"}
 {"id":"C-30f925f60d7e69d1","old":"つ","decision":"keep","new":"","reason":"連れの人にも謝っておいて，連读つ"}

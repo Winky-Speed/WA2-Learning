@@ -90,7 +90,7 @@
 {"id":"C-f221146dc3cdd15e","old":"め","decision":"keep","new":"","reason":"せめて目閉じててくれ，目读め"}
 {"id":"C-078d75e5acb7cb49","old":"め","decision":"keep","new":"","reason":"眼鏡越しの目は大きく見開かれたまま，目读め"}
 {"id":"C-a82e270ee6ab9adc","old":"すう","decision":"keep","new":"","reason":"もう、十数日も会っていないこと，十数日读じゅうすうにち"}
-{"id":"C-f670227ca4a2d2f7","old":"い","decision":"keep","new":"","reason":"行きずりだったことなんかない、遊びで，違う读ちがう"}
+{"id":"C-f670227ca4a2d2f7","old":"い","decision":"change","new":"ちが","reason":"下句解释并非逢场作戏，違う的反驳截取ちが。"}
 {"id":"C-3777996c3b7d7574","old":"いち","decision":"keep","new":"","reason":"美穂子とは一年の時から同じクラスだったんです，一读いち"}
 {"id":"C-10154a8fb275811c","old":"わる","decision":"keep","new":"","reason":"悪いのはこっちなんだから，悪い读わるい"}
 {"id":"C-98b0b202e30ad305","old":"さん","decision":"keep","new":"","reason":"これで三年生も終わりだな，三读さん"}

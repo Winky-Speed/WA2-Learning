@@ -91,7 +91,7 @@
 {"id":"C-670fea1d991e912b","old":"い","decision":"keep","new":"","reason":"嘱咐尽快联络，入れる读いれる"}
 {"id":"C-a2bffe4035a87a47","old":"まえ","decision":"keep","new":"","reason":"向北原说你，お前读おまえ"}
 {"id":"C-7aeebf6ee9bd11fb","old":"せつな","decision":"keep","new":"","reason":"仍在背叛雪菜，名字读せつな"}
-{"id":"C-789016e277d4b73c","old":"よん","decision":"keep","new":"","reason":"升到四年级，四年读よねん或よんねん"}
+{"id":"C-789016e277d4b73c","old":"よん","decision":"change","new":"よ","reason":"升四年级就没空，四年读よねん。"}
 {"id":"C-9f6d02dc96b7d914","old":"いち","decision":"keep","new":"","reason":"与第一部比较，第一部读だいいちぶ"}
 {"id":"C-267f020295acce39","old":"か","decision":"keep","new":"","reason":"换日到三月，変わる读かわる"}
 {"id":"C-1d5fd836d5347bf7","old":"いま","decision":"keep","new":"","reason":"邀现在去喝酒，今から读いまから"}

@@ -94,7 +94,7 @@
 {"id":"C-66b5fed9993d8e64","old":"つ","decision":"keep","new":"","reason":"知り尽くした是尽くす的复合动词，尽读つ"}
 {"id":"C-42ea3b4df74357ed","old":"あいて","decision":"keep","new":"","reason":"相手は俺だとわかってた是谈判对象，あいて正确"}
 {"id":"C-f5bb65d4b6bf41f3","old":"がく","decision":"change","new":"ひたい","reason":"額に触れた指碰到额头，額读ひたい"}
-{"id":"C-36ac1764d2186494","old":"なん","decision":"unsure","new":"","reason":"询问加了什么，标准读法倾向なに，不能仅凭对白排除口语なん。"}
+{"id":"C-36ac1764d2186494","old":"なん","decision":"change","new":"なに","reason":"回答列举罐头食材，问放了什么，何是宾语读なに。"}
 {"id":"C-c0e9c79f55d32fdd","old":"ば","decision":"keep","new":"","reason":"その場を提供する指提供场所，場读ば正确"}
 {"id":"C-db23be3ce3a4a9e8","old":"ぎゃく","decision":"keep","new":"","reason":"逆の意味表示相反意义，逆读ぎゃく正确"}
 {"id":"C-72c973b36e6e9131","old":"せつな","decision":"keep","new":"","reason":"雪菜の視線指雪菜的目光，せつな正确"}

@@ -77,7 +77,7 @@
 {"id":"C-a24ce0fa4efca651","old":"おぎそけ","decision":"keep","new":"","reason":"小木曽家，表小木曽家，读おぎそけ"}
 {"id":"C-8a8728cae23ea7e1","old":"きも","decision":"keep","new":"","reason":"自己中心的すぎる気持ち，気持ち读きもち取きも"}
 {"id":"C-1d4957263f6560b9","old":"いま","decision":"keep","new":"","reason":"今よりもっと辛い思いをして，读いま"}
-{"id":"C-70b2ecaab137cf29","old":"すご","decision":"keep","new":"","reason":"凄ぇ、凄ぇよ，表厉害，读すげえ取すご"}
+{"id":"C-70b2ecaab137cf29","old":"すご","decision":"change","new":"すげ","reason":"后面重复スッゲー，凄ぇ是すげぇ，ぇ在外。"}
 {"id":"C-f4c130d0381ca441","old":"だいがく","decision":"keep","new":"","reason":"大学生活で無為に過ごした，读だいがく"}
 {"id":"C-07babfe616b775f6","old":"さんじゅっぷん","decision":"keep","new":"","reason":"午前０時３０分，读さんじゅっぷん"}
 {"id":"C-e7b06464f0fb2c9d","old":"きょう","decision":"keep","new":"","reason":"今日は何時になるか，读きょう"}

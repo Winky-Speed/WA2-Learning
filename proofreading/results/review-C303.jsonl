@@ -29,7 +29,7 @@
 {"id":"C-826859cdf8cd2933","old":"きず","decision":"keep","new":"","reason":"顔にだけは傷つけないで表示不要伤到脸，傷读きず"}
 {"id":"C-48a1474908747b63","old":"まえ","decision":"keep","new":"","reason":"お前を待つ必要がある表示需要等你，前读まえ"}
 {"id":"C-19b2b029c3e10640","old":"くら","decision":"keep","new":"","reason":"時間と比べて表示与时间相比，比べて读くらべて"}
-{"id":"C-4d16162e42c15d8b","old":"おや","decision":"keep","new":"","reason":"それどういうことだよ親…志表示对父母的称呼，親读おや"}
+{"id":"C-4d16162e42c15d8b","old":"おや","decision":"change","new":"ちか","reason":"叫的是早坂親志，停顿拆开名字，親取ちか，后段志配し。"}
 {"id":"C-28caec753459d8cb","old":"に","decision":"keep","new":"","reason":"風岡二世表示风冈二世，二读に"}
 {"id":"C-581611e0e044fc67","old":"ま","decision":"keep","new":"","reason":"姉ちゃん待てよ表示姐姐等等，待て读まて"}
 {"id":"C-a080883619dbb05a","old":"いま","decision":"keep","new":"","reason":"今のお前はそんなレベルまで表示现在的你，今读いま"}

@@ -94,7 +94,7 @@
 {"id":"C-be00f5be0d2df918","old":"うつ","decision":"keep","new":"","reason":"合照中入镜用映っている"}
 {"id":"C-e139e6599a366f68","old":"はじ","decision":"keep","new":"","reason":"初めて表示第一次，初读はじ"}
 {"id":"C-ec0bc9b7baa1587e","old":"いお","decision":"keep","new":"","reason":"呼唤人物依緒，读いお"}
-{"id":"C-ee705c61c9f46e98","old":"せい","decision":"unsure","new":"","reason":"一世一代常读いっせいちだい，需连同后一核对"}
+{"id":"C-ee705c61c9f46e98","old":"せい","decision":"change","new":"せ","reason":"人生关键时刻，一世一代读いっせいちだい，前后为いっ和いち。"}
 {"id":"C-545aa586d031c384","old":"はなし","decision":"keep","new":"","reason":"長い話指很长的故事"}
 {"id":"C-cd7840fdfab26d8f","old":"すべ","decision":"keep","new":"","reason":"全て概括全部犹豫，读すべて"}
 {"id":"C-9d5c0b7ffb5a3e63","old":"わけ","decision":"keep","new":"","reason":"訳じゃない否定身体不适这一解释"}

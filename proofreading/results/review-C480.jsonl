@@ -56,7 +56,7 @@
 {"id":"C-b946393eaf2cb277","old":"くろ","decision":"keep","new":"","reason":"黒い勝利の雄叫び指黑色胜利的呐喊，黒い读くろい"}
 {"id":"C-adb7cb723bdb646e","old":"さら","decision":"keep","new":"","reason":"更なる疲れ指更进一步的疲惫，更なる读さらなる"}
 {"id":"C-fdebca3310b4380c","old":"じょうし","decision":"keep","new":"","reason":"そんな上司に出会う指这样的上司，上司读じょうし"}
-{"id":"C-11ef7122cfff7c25","old":"ひと","decision":"unsure","new":"","reason":"弹完一曲应读いっきょくひききった，一取いっ。后段曲弾分词有误，联查L061第69行的本处。"}
+{"id":"C-11ef7122cfff7c25","old":"ひと","decision":"change","new":"いっ","reason":"弹完一首曲子，一曲读いっきょく，后段曲弾对应きょくひ。"}
 {"id":"C-218879be51af1678","old":"わる","decision":"keep","new":"","reason":"間の悪い間が数秒間指尴尬的沉默，悪い读わるい"}
 {"id":"C-0487d547e20b024a","old":"じ","decision":"keep","new":"","reason":"二次会カラオケ指二次聚会，二次会读にじかい"}
 {"id":"C-3e6d203bfa79b032","old":"ど","decision":"keep","new":"","reason":"二度と第二音楽室に戻らない即再也不，二度と读にどと"}

@@ -59,7 +59,7 @@
 {"id":"C-b48d087bbeaf0d72","old":"め","decision":"keep","new":"","reason":"どんな目に遭う指有怎样的遭遇"}
 {"id":"C-a9501934e2554a93","old":"たけや","decision":"keep","new":"","reason":"武也から指来自武也，读たけや"}
 {"id":"C-c5d301a58b6a3534","old":"なに","decision":"keep","new":"","reason":"何も考えず指不加思索"}
-{"id":"C-30f17e4b3c3b45f2","old":"なん","decision":"unsure","new":"","reason":"问原因读なんで，问工具也可能なにで，需后文"}
+{"id":"C-30f17e4b3c3b45f2","old":"なん","decision":"keep","new":"","reason":"说话者追问缘由，何で在这里读なんで。"}
 {"id":"C-bc30f1a0642d030f","old":"で","decision":"keep","new":"","reason":"口から出た言葉指说出口的话"}
 {"id":"C-97b63c26158027f7","old":"ひと","decision":"keep","new":"","reason":"一つは列举其中一项，读ひとつ"}
 {"id":"C-e804a05bcefd2edc","old":"おぎそ","decision":"keep","new":"","reason":"ちゃん前的姓氏小木曽读おぎそ"}

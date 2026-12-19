@@ -50,7 +50,7 @@
 {"id":"C-787578ca01959dba","old":"すご","decision":"keep","new":"","reason":"凄いじゃないか、ジェバンニコンクール是厉害啊热瓦尼比赛，凄い读すごい"}
 {"id":"C-b740f49c415261e8","old":"うえ","decision":"keep","new":"","reason":"自分が上だって決めつける是断定自己高人一等，上读うえ"}
 {"id":"C-cb2d797fe7a09104","old":"あす","decision":"keep","new":"","reason":"明日も四人で楽しく過ごせることを是明天四人也能快乐度过，明日读あす"}
-{"id":"C-b4193c7d92959bee","old":"ほ","decision":"unsure","new":"","reason":"第一歩需读だいいっぽ。相邻一仍为いち，应一起改为いっ。"}
+{"id":"C-b4193c7d92959bee","old":"ほ","decision":"change","new":"ぽ","reason":"与雪菜迈出第一步，配套C877的いっ组成いっぽ。"}
 {"id":"C-24488eeda2836cbf","old":"はるき","decision":"keep","new":"","reason":"ギター弾いてる春希、見てみたい是想看弹吉他的春希，春希读はるき"}
 {"id":"C-27671b9987285ffc","old":"ことば","decision":"keep","new":"","reason":"俺の言葉になんて、説得力がない是我的话没有说服力，言葉读ことば"}
 {"id":"C-18d4bd3b284b6cdc","old":"しあわ","decision":"keep","new":"","reason":"生まれてから今までで一番の幸せに浸ってる是沉浸在至极幸福中，幸せ读しあわせ"}

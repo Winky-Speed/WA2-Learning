@@ -29,7 +29,7 @@
 {"id":"C-034a8e6cdd7b5887","old":"たの","decision":"keep","new":"","reason":"重复楽しい表达开心"}
 {"id":"C-321efc82104655f9","old":"いま","decision":"keep","new":"","reason":"今すぐ表示立刻，今读いま"}
 {"id":"C-09d1a303587dad23","old":"まえ","decision":"keep","new":"","reason":"与五年前比较，前读まえ"}
-{"id":"C-faab05541e2dfc5c","old":"した","decision":"unsure","new":"","reason":"鬱陶親しまれて疑有合词戏仿，需核对断词"}
+{"id":"C-faab05541e2dfc5c","old":"した","decision":"keep","new":"","reason":"虽有鬱陶与親しい叠用的文字游戏，親しまれる词干仍取した。"}
 {"id":"C-15b81f6dcc0529e0","old":"だいがく","decision":"keep","new":"","reason":"大学时代用大学時代"}
 {"id":"C-0c948c380ad3e0ba","old":"わか","decision":"keep","new":"","reason":"主动道别用別れを告げる"}
 {"id":"C-8690f3b38c274898","old":"こえ","decision":"keep","new":"","reason":"听来很严肃的声音读こえ"}

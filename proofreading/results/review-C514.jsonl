@@ -44,7 +44,7 @@
 {"id":"C-0304baa914c579b3","old":"ひとつき","decision":"keep","new":"","reason":"その思い込みは、一月前までは，一月读ひとつき。"}
 {"id":"C-12e241ea36bd0f21","old":"なに","decision":"keep","new":"","reason":"こいつの言うこと何も信じるなよ春希，何读なに。"}
 {"id":"C-3be6fdc1288b7aa0","old":"こ","decision":"keep","new":"","reason":"ここに来ようって、思ったの？，来る读こ。"}
-{"id":"C-9d69b79fde7bdd94","old":"ひと","decision":"unsure","new":"","reason":"人情話读にんじょうばなし，人取にん，须同步修正后段情話的分词和读音。"}
+{"id":"C-9d69b79fde7bdd94","old":"ひと","decision":"change","new":"にん","reason":"用人情故事化解局面，人情話首字为にん，后段为じょうばなし。"}
 {"id":"C-7ba8ff41aa988fa1","old":"かお","decision":"keep","new":"","reason":"お前が買ってきたシャンプーの香りなんだから，香り读かおり。"}
 {"id":"C-7dba184bad29ef33","old":"い","decision":"keep","new":"","reason":"お前が生きていくために，生きる读いきる。"}
 {"id":"C-9de931852eb66294","old":"しゃ","decision":"keep","new":"","reason":"演技者としては飛躍的な成長を遂げる，者读しゃ。"}

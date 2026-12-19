@@ -31,7 +31,7 @@
 {"id":"C-5a1402c8da38f101","old":"おと","decision":"keep","new":"","reason":"あなたの携帯から何か音が…是声音，音读おと正确"}
 {"id":"C-a179e1b273f58249","old":"いっき","decision":"keep","new":"","reason":"一気に逆転されるのも男として恥ずかしい是一口气，いっき"}
 {"id":"C-8621d3e9de6d0e08","old":"あと","decision":"keep","new":"","reason":"二度ほど傾くと、後はもう完全に意識を失った是之后，後读あと"}
-{"id":"C-dc73a94cc9c8a5ce","old":"おぎそけ","decision":"keep","new":"","reason":"小木曽家を退去してしまった以上是姓氏家，こぎそけ正确"}
+{"id":"C-dc73a94cc9c8a5ce","old":"おぎそけ","decision":"keep","new":"","reason":"离开雪菜一家，姓小木曽读おぎそ，家取け。"}
 {"id":"C-cc4f2b287e43a2d9","old":"ねつ","decision":"keep","new":"","reason":"昼までぐっすり寝たせいで熱も完全に下がってます是热，熱读ねつ"}
 {"id":"C-ddd8035b31260544","old":"ぶん","decision":"keep","new":"","reason":"俺が北原の分まで一人で頑張ります是北原的那份，分读ぶん"}
 {"id":"C-df9371b243b14c06","old":"めし","decision":"keep","new":"","reason":"飯は試験終わってからに取っとくわ是饭，飯读めし正确"}
@@ -63,7 +63,7 @@
 {"id":"C-b920556159c7cc65","old":"きょう","decision":"keep","new":"","reason":"大丈夫、今日はずっとお前の側にいる是今天，きょう"}
 {"id":"C-5a01f6314afde9a8","old":"お","decision":"keep","new":"","reason":"今にも折れてしまいそうだった是折れる，折读お正确"}
 {"id":"C-fc4b319a9ccc123d","old":"ふか","decision":"keep","new":"","reason":"意識しない深い優しさに是深い，深读ふか正确"}
-{"id":"C-cd86ae65e0736168","old":"かお","decision":"keep","new":"","reason":"恨みがましさの香りがした是气味/感觉，香读か"}
+{"id":"C-cd86ae65e0736168","old":"かお","decision":"keep","new":"","reason":"比喻透出的怨气，香り为かおり，取かお。"}
 {"id":"C-dda27cca85a88a5c","old":"いお","decision":"keep","new":"","reason":"借りていた携帯を差し出しても、依緒は是依緒，いお"}
 {"id":"C-fb5f2d53486026c4","old":"たと","decision":"keep","new":"","reason":"例えばさ…自分が作り上げた嘘のイメージ是例えば，例读たと"}
 {"id":"C-a95bf74289b3019e","old":"しんたい","decision":"keep","new":"","reason":"心も、身体も、一緒にいたいって言ってる是身体，しんたい"}

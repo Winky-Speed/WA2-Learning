@@ -49,7 +49,7 @@
 {"id":"C-6d43bf8ac6abbedc","old":"かあ","decision":"keep","new":"","reason":"お母さん读おかあさん。"}
 {"id":"C-64ac465f90797e60","old":"かか","decision":"keep","new":"","reason":"自分が今抱えている不安定な気持ち，抱えて读かかえて。"}
 {"id":"C-68ee82e3dc211aca","old":"さん","decision":"keep","new":"","reason":"雪菜ちゃんにとっては、三年プラス三年だぞ，三取さん。"}
-{"id":"C-20401813fd74a856","old":"いち","decision":"unsure","new":"","reason":"一本道读いっぽんみち，原相邻本道读ほんどう。必须调整分词，不可只改一。"}
+{"id":"C-20401813fd74a856","old":"いち","decision":"change","new":"いっ","reason":"剩下一条直路，一本道读いっぽんみち，本道在此需取ぽんみち。"}
 {"id":"C-6a3558632f163f1c","old":"いっこだ","decision":"keep","new":"","reason":"母親は現地で新しい一戸建てを探し，一戸建て读いっこだて。"}
 {"id":"C-59a79f3ca9575373","old":"せつな","decision":"keep","new":"","reason":"人名「雪菜」按表读せつな。"}
 {"id":"C-2139f972e5a6fcfb","old":"ひと","decision":"keep","new":"","reason":"いい人なんだけどいい性格をしてる二人，人读ひと。"}
@@ -88,7 +88,7 @@
 {"id":"C-e54e1c133086cbf5","old":"こ","decision":"keep","new":"","reason":"お前はもうここに来なくなるんだな，来なく读こなく。"}
 {"id":"C-d8993d7eec152114","old":"せつな","decision":"keep","new":"","reason":"人名「雪菜」按表读せつな。"}
 {"id":"C-bb1624e2d3c67f53","old":"か","decision":"keep","new":"","reason":"証書の方にはちゃんと書いてあるだろ，書いて读かいて。"}
-{"id":"C-c4b6d23f7c8d913f","old":"ねつ","decision":"keep","new":"","reason":"あ、熱ぅ！　熱っつぅ！？，熱读ねつ。"}
+{"id":"C-c4b6d23f7c8d913f","old":"ねつ","decision":"change","new":"あつ","reason":"被浴水烫到的叫声，熱ぅ取あつ，ぅ在外。"}
 {"id":"C-fb21066a9795192b","old":"かよって","decision":"change","new":"とおって","reason":"新企划在编辑会议上获通过，通って是通る的て形，括号内包括って。"}
 {"id":"C-bda413497a6e0047","old":"ことば","decision":"keep","new":"","reason":"それらの言葉たちは、もう、過去の懐かしい，言葉读ことば。"}
 {"id":"C-d4547c27b5b0eefd","old":"きょう","decision":"keep","new":"","reason":"今日はきっと、夢も見ないほど疲れ果てられ，今日读きょう。"}

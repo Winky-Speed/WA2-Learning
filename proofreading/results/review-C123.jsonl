@@ -40,7 +40,7 @@
 {"id":"C-a82f1c688a330462","old":"さが","decision":"keep","new":"","reason":"众人在努力寻找雪菜，探して取さが"}
 {"id":"C-962b282b684caa53","old":"い","decision":"keep","new":"","reason":"说男生参加受限，行けない取い"}
 {"id":"C-886ce757c677b906","old":"き","decision":"keep","new":"","reason":"形容气氛尴尬，気まずい取き"}
-{"id":"C-7d4d6116eecbb78e","old":"ゆ","decision":"unsure","new":"","reason":"口语转折て言うか，书写いう和口语ゆう难据文字选定"}
+{"id":"C-7d4d6116eecbb78e","old":"ゆ","decision":"change","new":"い","reason":"て言うか引出改口，按标准表记いう取い。"}
 {"id":"C-a10f76da37d4bd8c","old":"で","decision":"keep","new":"","reason":"ぐうの音も出ない表示无话可说，出读で"}
 {"id":"C-ded94f63f9a6e5a0","old":"さん","decision":"keep","new":"","reason":"暖桌三年前就在这里，三年取さん"}
 {"id":"C-af2ad331d37dae14","old":"うれ","decision":"keep","new":"","reason":"听了觉得怀念又高兴，嬉しい取うれ"}

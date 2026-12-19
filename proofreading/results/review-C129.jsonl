@@ -30,7 +30,7 @@
 {"id":"C-40771afdb51b46a4","old":"いま","decision":"keep","new":"","reason":"现在重新看，今さら取いま"}
 {"id":"C-aef21bef27f9b788","old":"なに","decision":"keep","new":"","reason":"什么都不说，何も取なに"}
 {"id":"C-a74f558fd6360f07","old":"ひと","decision":"keep","new":"","reason":"最喜欢的人，人读ひと"}
-{"id":"C-c3021f8fd421e492","old":"ゆ","decision":"unsure","new":"","reason":"劝对方别说刻薄话，言う的标准假名いう与口语ゆう难凭文字区分"}
+{"id":"C-c3021f8fd421e492","old":"ゆ","decision":"change","new":"い","reason":"请求对方别说刻薄话，言うな的言取い。"}
 {"id":"C-3bf79177439f36b2","old":"まえ","decision":"keep","new":"","reason":"在自己眼前笑，目の前取まえ"}
 {"id":"C-20c91b702c010719","old":"まえ","decision":"keep","new":"","reason":"五年前就结束，前读まえ"}
 {"id":"C-02c027f48d97658f","old":"かのじょ","decision":"keep","new":"","reason":"延续上句代指她，彼女读かのじょ"}
@@ -53,8 +53,8 @@
 {"id":"C-c8e3605f5b7d671d","old":"きょう","decision":"keep","new":"","reason":"今天钢琴声响，今日读きょう"}
 {"id":"C-e9b8c3e230a44161","old":"おし","decision":"keep","new":"","reason":"请告知已联系何处，教えて取おし"}
 {"id":"C-0b4b26abc1fc0f16","old":"うし","decision":"keep","new":"","reason":"视线偏向后方，後ろ取うし"}
-{"id":"C-2892c45ac8f569e1","old":"ふた","decision":"keep","new":"","reason":"距那天两日，二日取ふた"}
-{"id":"C-df1078427aa52c63","old":"なん","decision":"unsure","new":"","reason":"惊问这是什么，何单用有なに和なん两读"}
+{"id":"C-2892c45ac8f569e1","old":"ふた","decision":"change","new":"ふつ","reason":"距那天两日，二日後读ふつかご，二取ふつ。"}
+{"id":"C-df1078427aa52c63","old":"なん","decision":"change","new":"なに","reason":"停顿后用これ指代所问之物，何これ取なに。"}
 {"id":"C-df3dd52c531c039d","old":"ねん","decision":"keep","new":"","reason":"第二年开始，二年目取ねん"}
 {"id":"C-3880c66d1ad081ce","old":"まえ","decision":"keep","new":"","reason":"当面替春希庆幸，お前取まえ"}
 {"id":"C-5e462dd7de0db288","old":"なじ","decision":"keep","new":"","reason":"熟悉的面孔，お馴染み取なじ"}

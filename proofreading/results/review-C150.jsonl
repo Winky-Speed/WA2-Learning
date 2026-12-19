@@ -37,7 +37,7 @@
 {"id":"C-879b52a07931a79a","old":"ほう","decision":"keep","new":"","reason":"男女二人中的女方，彼女の方读ほう"}
 {"id":"C-ef49a66d6a564287","old":"で","decision":"keep","new":"","reason":"表示仍然出来，出てくる取で"}
 {"id":"C-ac65c083009d446d","old":"おと","decision":"keep","new":"","reason":"硬物碰撞发出声响，音读おと"}
-{"id":"C-9dffca98bfbda48b","old":"ひら","decision":"unsure","new":"","reason":"水龙头一直开着，開き可读あき或ひらき"}
+{"id":"C-9dffca98bfbda48b","old":"ひら","decision":"change","new":"あ","reason":"水龙头一直开着，開きっぱなし读あきっぱなし。"}
 {"id":"C-c04b15aff4c3d522","old":"はなし","decision":"keep","new":"","reason":"岔开话题，話を逸らす取はなし"}
 {"id":"C-3aaf91d94e0289c5","old":"ねん","decision":"keep","new":"","reason":"再努力一年，一年尾读ねん"}
 {"id":"C-3c0c9b72d088f9c4","old":"わら","decision":"keep","new":"","reason":"看着对方发笑，笑っちゃう取わら"}
@@ -53,7 +53,7 @@
 {"id":"C-8e51d77c1f5b935a","old":"ちあき","decision":"keep","new":"","reason":"回想千晶以往反应，名读ちあき"}
 {"id":"C-a604c7c5623825bb","old":"ことば","decision":"keep","new":"","reason":"指前句幼稚的话，言葉读ことば"}
 {"id":"C-4f7b3dcfd85c09af","old":"さん","decision":"keep","new":"","reason":"指第三首歌，三曲目开头读さん"}
-{"id":"C-f0fb2253add80506","old":"なん","decision":"unsure","new":"","reason":"单独反问什么，口语なに和なん均可能"}
+{"id":"C-f0fb2253add80506","old":"なん","decision":"change","new":"なに","reason":"先独立发问再说なんなの，前句何取なに。"}
 {"id":"C-a11b28e7de6b13f2","old":"さん","decision":"keep","new":"","reason":"自报商学部三年级，三读さん"}
 {"id":"C-c34e7f048abd4b6d","old":"いっしゅうかん","decision":"keep","new":"","reason":"表示至今才一周，一週間促音读いっしゅうかん"}
 {"id":"C-ba3ccf4a136ae8e8","old":"ぶん","decision":"keep","new":"","reason":"走了相当于一站的距离，分表分量读ぶん"}

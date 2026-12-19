@@ -18,7 +18,7 @@
 {"id":"C-6b5b3612b72c8f90","old":"なん","decision":"change","new":"なに","reason":"何それ惊问那是什么，读なにそれ"}
 {"id":"C-20b6000fba2eb30e","old":"はなし","decision":"keep","new":"","reason":"話を持っていく指把话题引向某处"}
 {"id":"C-ddbadc51947c0c4e","old":"なん","decision":"change","new":"なに","reason":"何もない表示什么也没有，读なにも"}
-{"id":"C-a8dee20cdc9cbc3f","old":"からだ","decision":"unsure","new":"","reason":"身体指身子，からだ和しんたい均可能，需核音"}
+{"id":"C-a8dee20cdc9cbc3f","old":"からだ","decision":"keep","new":"","reason":"和纱的身子叠压过来，具体身体取からだ。"}
 {"id":"C-aa4d75082da42585","old":"あた","decision":"keep","new":"","reason":"与えてくれた表示她给予我"}
 {"id":"C-5ee40c1381cb94df","old":"か","decision":"keep","new":"","reason":"書いてなかった指没有写下"}
 {"id":"C-8f875b55c6744a21","old":"い","decision":"keep","new":"","reason":"言われたくない表示不愿被人说"}

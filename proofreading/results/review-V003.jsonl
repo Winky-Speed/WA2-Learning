@@ -1,6 +1,6 @@
 {"id":"T03-f378a3ec9bcf","old":"こん","decision":"change","new":"いま","reason":"今自分にできる指眼下能做到的事"}
 {"id":"T01-3eebb0c8e990","old":"ご","decision":"change","new":"あと","reason":"この後引出接下来的动作"}
-{"id":"T05-20f318a2e13c","old":"なな","decision":"unsure","new":"","reason":"七日間读なのかかん，须核查日的注音分界"}
+{"id":"T05-20f318a2e13c","old":"なな","decision":"change","new":"なの","reason":"前文明确一周，七日間读なのかかん，后段日間已有かかん。"}
 {"id":"T03-ade4385144a4","old":"ぜん","decision":"change","new":"まえ","reason":"この前指上回吃苦头的时候"}
 {"id":"T03-468f09cfaecf","old":"いつ","decision":"change","new":"なんじ","reason":"问知不知道现在几点，读なんじ"}
 {"id":"T03-a73854cc183e","old":"あいだ","decision":"change","new":"ま","reason":"不觉间脸已涨红，いつのまにか"}
@@ -14,7 +14,7 @@
 {"id":"T01-689faae3bfbf","old":"かん","decision":"change","new":"あいだ","reason":"在那段时间走访三国，間读あいだ"}
 {"id":"T01-8a3b50f5d59b","old":"あいだ","decision":"change","new":"ま","reason":"不经意间客人只剩一组，間读ま"}
 {"id":"T05-5cffad65dc6f","old":"ばい","decision":"change","new":"はい","reason":"等第二杯，二杯目读にはいめ"}
-{"id":"T07-1638455b9f66","old":"えん","decision":"unsure","new":"","reason":"远去通常写遠ざかる，原文遠ざって疑缺か，需核原句"}
+{"id":"T07-1638455b9f66","old":"えん","decision":"change","new":"とお","reason":"飞机声逐渐远去，遠取とお，原句疑缺か，不补进目标。"}
 {"id":"T03-745fd6891508","old":"こん","decision":"change","new":"いま","reason":"指眼下正在做的行为，今读いま"}
 {"id":"T05-097fe58a251b","old":"よん","decision":"change","new":"よ","reason":"四年间读よねんかん，年之前用よ"}
 {"id":"T03-849f8605f3d7","old":"よう","decision":"change","new":"さま","reason":"呼唤冬马用姓氏加敬称さま"}
@@ -27,7 +27,7 @@
 {"id":"T03-00b5e9c62c31","old":"ぶつ","decision":"change","new":"もの","reason":"細工物指精巧工艺品，物读もの"}
 {"id":"T02-af73f672eed4","old":"くん","decision":"change","new":"きみ","reason":"君は独立作第二人称代词"}
 {"id":"T01-65b8e06a8733","old":"かん","decision":"change","new":"あいだ","reason":"在作决定期间不离开，間读あいだ"}
-{"id":"T03-9ba187d6dc11","old":"しんたい","decision":"unsure","new":"","reason":"身体有からだ与しんたい两读，需原音确认"}
+{"id":"T03-9ba187d6dc11","old":"しんたい","decision":"change","new":"からだ","reason":"电流般感觉传遍身子，具体躯体取からだ。"}
 {"id":"T01-cc7faad0137e","old":"かん","decision":"change","new":"あいだ","reason":"ついこの間指就在不久前订婚"}
 {"id":"T05-2919c85c1e43","old":"ぽん","decision":"change","new":"ほん","reason":"五根手指，五本读ごほん"}
 {"id":"T06-a6b338f2dd94","old":"はい","decision":"change","new":"い","reason":"悦に入る指沾沾自喜，读えつにいる"}
@@ -40,7 +40,7 @@
 {"id":"T01-583164b4298c","old":"ご","decision":"change","new":"あと","reason":"说接下来去研究室，このあと"}
 {"id":"T03-f7da9ba2bdb9","old":"ぎょう","decision":"change","new":"い","reason":"行与引号后的った合成过去式いった"}
 {"id":"T08-1d1fe2004687","old":"とお","decision":"change","new":"どお","reason":"いつも通りの日常指照常生活，通连浊"}
-{"id":"T04-b5811e2986a6","old":"なんどき","decision":"unsure","new":"","reason":"何時まででも可指到几点或到何时，需听音"}
+{"id":"T04-b5811e2986a6","old":"なんどき","decision":"change","new":"なんじ","reason":"交代关灯锁门，表示留到几点都行，取なんじ。"}
 {"id":"T01-e62677db0905","old":"かた","decision":"change","new":"ほう","reason":"能睡这么久就算好的，いいほう"}
 {"id":"T03-fedef816676b","old":"ひとこと","decision":"change","new":"いちごん","reason":"一言の下に表示一句话就断然否决"}
 {"id":"T05-9cc8828f5efa","old":"ぽん","decision":"change","new":"ほん","reason":"两条手臂用二本，读にほん"}
@@ -57,7 +57,7 @@
 {"id":"T01-4ad72ff122c0","old":"あいだ","decision":"change","new":"ま","reason":"不知何时停下脚步，間读ま"}
 {"id":"T09-ede87b6c7045","old":"はは","decision":"change","new":"かあ","reason":"呼唤母亲用かあさん，さ已在正文"}
 {"id":"T10-4e0e9161b17e","old":"いいつかって","decision":"unsure","new":"","reason":"传话常读ことづかって，亦可能受命いいつかって，需核原音"}
-{"id":"T05-a9df14dd29d7","old":"とう","decision":"unsure","new":"","reason":"十天读とおか，须连同日确认假名边界"}
+{"id":"T05-a9df14dd29d7","old":"とう","decision":"change","new":"とお","reason":"能坚持弹奏十天，日間已有かかん，十取とお。"}
 {"id":"T01-3d66d9fb9edc","old":"かん","decision":"change","new":"あいだ","reason":"指回到原点前毫无进展的阶段"}
 {"id":"T02-4df6a22caa1f","old":"なん","decision":"change","new":"なに","reason":"やめても何も用于反驳对方的说法"}
 {"id":"T04-6b2a6bb87d8d","old":"なんどき","decision":"change","new":"なんじ","reason":"询问当前钟点，今何時读いまなんじ"}
@@ -78,7 +78,7 @@
 {"id":"T07-9319bbae0efe","old":"ほて","decision":"change","new":"あつ","reason":"啜饮后嫌烫，熱っ读あつっ"}
 {"id":"T03-7d4e56f942da","old":"ひょう","decision":"change","new":"おもて","reason":"与裏実行委員相对，指明面上的委员"}
 {"id":"T03-ba2851754d77","old":"なんどき","decision":"change","new":"なんじ","reason":"今何時询问当前钟点，读なんじ"}
-{"id":"T05-e90ff960b79c","old":"とう","decision":"unsure","new":"","reason":"那十天读とおかかん，须检查日的注音"}
+{"id":"T05-e90ff960b79c","old":"とう","decision":"change","new":"とお","reason":"追问那十天的意义，十日間读とおかかん，截取とお。"}
 {"id":"T06-6037799dd809","old":"しりぞ","decision":"unsure","new":"","reason":"退かせる可能为ひかせる或しりぞかせる，需核实反应和原音"}
 {"id":"T01-d3296848fe3c","old":"かん","decision":"change","new":"あいだ","reason":"指自己加工的同时，間读あいだ"}
 {"id":"T03-8cddb20dcc48","old":"しんたい","decision":"change","new":"からだ","reason":"心も身体も成对表达身心，常读からだ"}
@@ -87,7 +87,7 @@
 {"id":"T05-26d6584fb66e","old":"ぽん","decision":"change","new":"ほん","reason":"两支都交给我，二本读にほん"}
 {"id":"T01-b65f2aeaca00","old":"あいだ","decision":"change","new":"ま","reason":"開かずの間指不开的房间，間读ま"}
 {"id":"T04-ed7c1d1f3cd0","old":"じゅうぶん","decision":"change","new":"じゅっぷん","reason":"二十分钟表示时长，十分部分读じゅっぷん"}
-{"id":"T06-ecf150bc8b7e","old":"はじ","decision":"unsure","new":"","reason":"弾けて可指能弹奏或玩得开，需前文明确对象"}
+{"id":"T06-ecf150bc8b7e","old":"はじ","decision":"change","new":"ひ","reason":"练习两年后能弹到这种程度，弾けても取ひ。"}
 {"id":"T01-0d7dbf39a098","old":"あいだ","decision":"change","new":"ま","reason":"不知不觉出现在眼前，間读ま"}
 {"id":"T05-204b50f8a43f","old":"よん","decision":"change","new":"よ","reason":"第四年读よねんめ，四在年前读よ"}
 {"id":"T01-d60491ac2188","old":"あいだ","decision":"change","new":"ま","reason":"手不知何时到了脸颊，間读ま"}
@@ -95,6 +95,6 @@
 {"id":"D3-d8e4aa9d45e9","old":"いん","decision":"change","new":"の","reason":"飲もう口语省略う，飲む词干读の"}
 {"id":"D1-3bf628c1cece","old":"ちゅう","decision":"change","new":"じゅう","reason":"全班陷入寂静，中表示整个班级"}
 {"id":"T01-abed085646ba","old":"かん","decision":"change","new":"あいだ","reason":"在别人说话的期间，杉浦未开口"}
-{"id":"T05-eb53fb6328da","old":"ふた","decision":"unsure","new":"","reason":"两天前读ふつかまえ，需核对日的读音和边界"}
+{"id":"T05-eb53fb6328da","old":"ふた","decision":"change","new":"ふつ","reason":"追溯到两天前读ふつかまえ，日已标か。"}
 {"id":"T01-4e8926350bdd","old":"ご","decision":"change","new":"あと","reason":"この後指接下来去同学家"}
 {"id":"T01-cda25e6eb465","old":"あいだ","decision":"change","new":"ま","reason":"不知不觉手臂用力，間读ま"}

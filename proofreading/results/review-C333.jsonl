@@ -78,7 +78,7 @@
 {"id":"C-b15461bdafbba0b1","old":"なが","decision":"keep","new":"","reason":"その後の長すぎる冷却期間是太漫长，長读なが"}
 {"id":"C-ef16536eac03e4a9","old":"ご","decision":"keep","new":"","reason":"五年前も、一昨日も是五年前，五读ご正确"}
 {"id":"C-f6420f6b65eb1db4","old":"ことば","decision":"keep","new":"","reason":"千晶の、本当の言葉を引き出す是真心话，ことば"}
-{"id":"C-11e751e7c246ed7c","old":"すうじゅう","decision":"keep","new":"","reason":"全四楽章、数十曲を一気に是几十，数十读すうじゅう"}
+{"id":"C-11e751e7c246ed7c","old":"すうじゅう","decision":"unsure","new":"","reason":"曲长数十分钟，前段须促音，すうじゅっ或すうじっ需辨，分为ぷん。"}
 {"id":"C-8318806973739214","old":"ひとな","decision":"keep","new":"","reason":"これでも親友の心配は人並みにしてる是常人一样，人並读ひとな"}
 {"id":"C-0f21944423f03237","old":"おんな","decision":"keep","new":"","reason":"バンドメンバー全員を手玉に取っちゃう女ボーカル是女主唱，女读おんな"}
 {"id":"C-846565baa9059e34","old":"とう","decision":"keep","new":"","reason":"引き受ける前に父さんと母さんに相談是父亲，父さん读とう"}

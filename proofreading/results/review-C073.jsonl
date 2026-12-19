@@ -39,7 +39,7 @@
 {"id":"C-9ef62f3701533c71","old":"まえ","decision":"keep","new":"","reason":"お前に言われる指被你说"}
 {"id":"C-70332117f31b6e40","old":"ば","decision":"keep","new":"","reason":"この場指这个场合，場读ば"}
 {"id":"C-623e8da49af26382","old":"あいて","decision":"keep","new":"","reason":"能沟通的对象读あいて"}
-{"id":"C-3004f72db1ca1bd6","old":"はなし","decision":"unsure","new":"","reason":"話しよう可能是話をしよう省略或动词口语，需定界"}
+{"id":"C-3004f72db1ca1bd6","old":"はなし","decision":"keep","new":"","reason":"约回来好好谈，話しよう中是話をしよう省を，話す意志形应为話そう。"}
 {"id":"C-63fdafb3b55ef713","old":"き","decision":"keep","new":"","reason":"気づいてる表示已经意识到"}
 {"id":"C-337a1d8c636be6de","old":"あと","decision":"keep","new":"","reason":"祭りの後指节庆结束后"}
 {"id":"C-38921083b6dfe932","old":"き","decision":"keep","new":"","reason":"听不到用聞こえない"}

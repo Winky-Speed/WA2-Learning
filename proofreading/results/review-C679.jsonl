@@ -30,7 +30,7 @@
 {"id":"C-20ca783c1aa3558f","old":"いちばん","decision":"keep","new":"","reason":"「一番の幸せ」读いちばん。"}
 {"id":"C-752df00ba921aba8","old":"だ","decision":"keep","new":"","reason":"「指示を出していた」读だして，出取だ。"}
 {"id":"C-d8547a06fa62b5f4","old":"ぬけだ","decision":"keep","new":"","reason":"「抜け出した」读ぬけだした，抜け出取ぬけだ。"}
-{"id":"C-a5aecdfcf2efec24","old":"かかん","decision":"unsure","new":"","reason":"十日間读とおかかん，日間对应かかん，前段十还需由とう联改为とお。"}
+{"id":"C-a5aecdfcf2efec24","old":"かかん","decision":"keep","new":"","reason":"持续十天为とおかかん，十另校为とお，日間取かかん。"}
 {"id":"C-23dd1f13d1d05027","old":"みず","decision":"keep","new":"","reason":"「水を差した」惯用，水读みず。"}
 {"id":"C-073866af69ce6994","old":"いっぱん","decision":"keep","new":"","reason":"「一般の来場者」读いっぱん。"}
 {"id":"C-70eecf4644de41b5","old":"はなし","decision":"change","new":"ばなし","reason":"复合词「打ち明け話」发生连浊，读うちあけばなし。"}

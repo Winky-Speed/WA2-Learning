@@ -58,7 +58,7 @@
 {"id":"C-d0049ef2749258af","old":"て","decision":"keep","new":"","reason":"手の空いた人から指手头空闲的人，手读て"}
 {"id":"C-b578815c8bde4901","old":"まえ","decision":"keep","new":"","reason":"お前、予定がないと指你，前读まえ"}
 {"id":"C-c7375d369cc6f77e","old":"せつな","decision":"keep","new":"","reason":"雪菜に劇的な変化指雪菜发生剧变，读せつな"}
-{"id":"C-8bd41e8b70a94d21","old":"なん","decision":"unsure","new":"","reason":"何、的书面读法倾向なに，仍需结合口语判断有无缩约成なん。"}
+{"id":"C-8bd41e8b70a94d21","old":"なん","decision":"change","new":"なに","reason":"下一句回答月亮，何是見る的宾语，读なに。"}
 {"id":"C-260145547868efa5","old":"はるき","decision":"keep","new":"","reason":"北原春希是角色名，春希读はるき"}
 {"id":"C-9e287c8448ebcf96","old":"き","decision":"keep","new":"","reason":"言葉を身体が聞いてくれず指身体不听使唤，聞读き"}
 {"id":"C-47345d45f67611b1","old":"いちばん","decision":"keep","new":"","reason":"一番最初に指最先，一番读いちばん"}

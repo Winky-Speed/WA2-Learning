@@ -81,7 +81,7 @@
 {"id":"C-d927e986e6822e6c","old":"きょう","decision":"keep","new":"","reason":"今日が終わっても，今日读きょう。"}
 {"id":"C-438591c45e135128","old":"きょう","decision":"keep","new":"","reason":"それじゃ、今日は俺、この辺で失礼します，今日读きょう。"}
 {"id":"C-09d7a24910b3c508","old":"たの","decision":"keep","new":"","reason":"頼む、もうちょい，頼む读たのむ。"}
-{"id":"C-e6f520c01baf4a02","old":"ば","decision":"keep","new":"","reason":"強めの張りが戻っていく，張り读ばり。"}
+{"id":"C-e6f520c01baf4a02","old":"ば","decision":"change","new":"は","reason":"声音恢复力度，声の張り用はり，取は。"}
 {"id":"C-cf0cf372bb51d260","old":"おぎそ","decision":"keep","new":"","reason":"それでいいのか小木曽と問い質したく，小木曽按词表读おぎそ。"}
 {"id":"C-3748a4f6568d19a2","old":"むずか","decision":"keep","new":"","reason":"難しいんじゃないかな，難しい读むずかしい。"}
 {"id":"C-90713a6d36d51a3a","old":"にが","decision":"keep","new":"","reason":"強烈な苦さもな，苦さ读にがさ。"}

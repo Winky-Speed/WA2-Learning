@@ -32,7 +32,7 @@
 {"id":"C-369cb45cc87e67a7","old":"まつ","decision":"keep","new":"","reason":"与三月初发售对应，二月底的末读まつ"}
 {"id":"C-c8b09cac7cd9bd0a","old":"ふたり","decision":"keep","new":"","reason":"朝我们两人笑，二人读ふたり"}
 {"id":"C-5a9f9d87bc46a7fe","old":"わる","decision":"keep","new":"","reason":"不善交际，人付き合いが悪い读わるい"}
-{"id":"C-2a544ee7eba8460c","old":"ゆ","decision":"unsure","new":"","reason":"旁白用と言うか斟酌措辞，いう与ゆう难定"}
+{"id":"C-2a544ee7eba8460c","old":"ゆ","decision":"change","new":"い","reason":"と言うか用于补充说法，按いう表记，仅取い。"}
 {"id":"C-f2752b9c146da442","old":"たの","decision":"keep","new":"","reason":"形容声音欢快，楽しげ读たのしげ"}
 {"id":"C-b2b8c209cf006808","old":"えら","decision":"keep","new":"","reason":"雪菜选择的道路，選んだ读えらんだ"}
 {"id":"C-3074243427539d31","old":"まえ","decision":"keep","new":"","reason":"像过去的你，お前读おまえ"}

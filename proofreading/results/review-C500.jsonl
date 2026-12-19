@@ -54,7 +54,7 @@
 {"id":"C-4eda16d2a3dee569","old":"うご","decision":"keep","new":"","reason":"最初は全然拙かった動きも表最初很笨拙的动作，動き读うごき取うご"}
 {"id":"C-a6395e020727410b","old":"ゆ","decision":"change","new":"い","reason":"反问是否叫自己别说，言うな按いうな标，言取い。"}
 {"id":"C-93423af54059baa3","old":"せかい","decision":"keep","new":"","reason":"世界規模での演奏活動表世界规模的演奏活动，世界读せかい"}
-{"id":"C-5084ab382b4fa604","old":"つう","decision":"keep","new":"","reason":"足痛ぇ表脚疼，痛ぇ读つう"}
+{"id":"C-5084ab382b4fa604","old":"つう","decision":"change","new":"いて","reason":"抱怨脚疼，痛ぇ是いたい的口语变形いてぇ，ぇ在外。"}
 {"id":"C-b0b7ed2e11741283","old":"まえ","decision":"keep","new":"","reason":"三年前に一度会ったきりだし表三年前见过一次而已，前读まえ"}
 {"id":"C-7439a0dabe197eb0","old":"がつ","decision":"keep","new":"","reason":"３月の１日には戻ります表三月一号回来，月读がつ"}
 {"id":"C-11ebf7ba34d64e5f","old":"い","decision":"keep","new":"","reason":"パリに行かないものだと思ってた表以为你不去巴黎，行く读いく取い"}

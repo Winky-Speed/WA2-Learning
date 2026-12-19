@@ -23,7 +23,7 @@
 {"id":"C-1ee42b356b5a32aa","old":"いま","decision":"keep","new":"","reason":"未だ读いまだ，书面语表示仍然，だ在外。"}
 {"id":"C-e4be1a29f21ec1ed","old":"ど","decision":"keep","new":"","reason":"二度、三度、四度、五度と押す表示按两次三次，度读ど。"}
 {"id":"C-b42d2ed054636f0c","old":"さまよ","decision":"keep","new":"","reason":"店内を彷徨い表示在店内徘徊，彷徨う读さまよう。"}
-{"id":"C-87a40414c67a3e74","old":"ごじゅう","decision":"keep","new":"","reason":"八時五十分表示八点五十分，五十读ごじゅう。"}
+{"id":"C-87a40414c67a3e74","old":"ごじゅう","decision":"unsure","new":"","reason":"报时八点五十分，五十末尾じっ或じゅっ需核音，分为ぷん。"}
 {"id":"C-1c64210b737dc297","old":"さけ","decision":"keep","new":"","reason":"俺の名を叫んでた表示在叫我的名字，叫ぶ读さけぶ。"}
 {"id":"C-189401d09d8e5a25","old":"じつ","decision":"keep","new":"","reason":"数日前、冬馬曜子オフィスは電撃発表表示几天前冬马曜子事务所发布，日读じつ。"}
 {"id":"C-5382009d8a3f0b6c","old":"まれ","decision":"keep","new":"","reason":"類稀なる才能表示稀有的才能，類稀読るいまれ。"}

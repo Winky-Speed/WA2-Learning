@@ -47,7 +47,7 @@
 {"id":"C-0c2d06b75443247c","old":"しあわ","decision":"keep","new":"","reason":"幸せの基準さえも何もかもが違う是幸福，幸读しあわ"}
 {"id":"C-8dd62be4d7be11f9","old":"す","decision":"keep","new":"","reason":"そいつが好きになってくれるわけない是好き，好读す"}
 {"id":"C-07fa5a38a6765b3a","old":"さい","decision":"keep","new":"","reason":"再結成して一月も経ってない同好会是再次组成，再读さい"}
-{"id":"C-b0c51ed5300ca1f9","old":"ゆ","decision":"keep","new":"","reason":"エッジと言うか、俺が思いつかないことは言う，言读ゆ"}
+{"id":"C-b0c51ed5300ca1f9","old":"ゆ","decision":"change","new":"い","reason":"と言うか引出补充解释，按标准假名いう取い。"}
 {"id":"C-ef2b82fdb20cc8f5","old":"から","decision":"keep","new":"","reason":"とうとう絡めた指先だけになってしまった是絡める，絡读から"}
 {"id":"C-aa4dd90ed048e5ba","old":"いっしょう","decision":"keep","new":"","reason":"ここで聴かせなければどうせ一生後悔する是终生，いっしょう"}
 {"id":"C-a98b5dc9bb9b2a8c","old":"たの","decision":"keep","new":"","reason":"来月の三が日頼みますね是拜托，頼み读たの"}

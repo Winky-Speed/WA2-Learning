@@ -25,7 +25,7 @@
 {"id":"C-93a603f971789811","old":"はるき","decision":"keep","new":"","reason":"与和纱成为恋人的春希，名字读はるき"}
 {"id":"C-687771a7c198d657","old":"かる","decision":"keep","new":"","reason":"假装喝酒后嘴不严，口が軽い读かるい"}
 {"id":"C-571dd6d379a24e47","old":"すご","decision":"keep","new":"","reason":"想让全校知道对方的厉害，凄さ读すごさ"}
-{"id":"C-4136dff15bce7a58","old":"なん","decision":"unsure","new":"","reason":"斥责对方胡思乱想，口语何可读なに或なん"}
+{"id":"C-4136dff15bce7a58","old":"なん","decision":"change","new":"なに","reason":"质问在胡说什么，何省略格助词，口语用なに。"}
 {"id":"C-735d658b82e6aae9","old":"はこ","decision":"keep","new":"","reason":"要求睡着后搬回房间，運んで来自はこぶ"}
 {"id":"C-fea7ea9150da7c49","old":"やさ","decision":"keep","new":"","reason":"重复形容吻很温柔，優しい读やさしい"}
 {"id":"C-adc856b0b131e0a1","old":"まえ","decision":"keep","new":"","reason":"对眼前人说陪到你睡着，お前读おまえ"}
@@ -46,7 +46,7 @@
 {"id":"C-51921d18cc019437","old":"べつ","decision":"keep","new":"","reason":"向另一个人报恩，別の表示另一位"}
 {"id":"C-1502c88a5af2a00a","old":"つよ","decision":"keep","new":"","reason":"试探着评价对方坚强，強い读つよい"}
 {"id":"C-82ff3d85801f2110","old":"い","decision":"keep","new":"","reason":"抱怨说法太过分，言いよう读いいよう"}
-{"id":"C-045b1857f23e6c0b","old":"ゆ","decision":"keep","new":"","reason":"答应会说出来，言う在口语中常发ゆう"}
+{"id":"C-045b1857f23e6c0b","old":"ゆ","decision":"change","new":"い","reason":"答应会说，言うよ按学习用假名いう取い，う在外。"}
 {"id":"C-6ab85b00aaf8ff17","old":"ひと","decision":"keep","new":"","reason":"问有无喜欢的人，好きな人读ひと"}
 {"id":"C-12b338aec8898e17","old":"ほか","decision":"keep","new":"","reason":"质疑谈起别的女孩，他の读ほかの"}
 {"id":"C-b90c9f38aa4e3f39","old":"ひと","decision":"keep","new":"","reason":"反省自己做人有问题，人として读ひととして"}

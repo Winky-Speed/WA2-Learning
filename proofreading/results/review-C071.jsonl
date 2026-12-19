@@ -4,7 +4,7 @@
 {"id":"C-8ca2dd797d31a0c8","old":"の","decision":"keep","new":"","reason":"开始喝用飲み始める"}
 {"id":"C-bbb9b3c9f1512854","old":"はるき","decision":"keep","new":"","reason":"急切呼唤春希，读はるき"}
 {"id":"C-ea8c6eab424d8a20","old":"かのじょ","decision":"keep","new":"","reason":"彼女の最優秀賞指她的奖项"}
-{"id":"C-1e7364c76d646276","old":"かた","decision":"unsure","new":"","reason":"来る方可能比较举动或指来者，需辨ほう与かた"}
+{"id":"C-1e7364c76d646276","old":"かた","decision":"change","new":"ほう","reason":"评价特意来探病反而奇怪，比较行为用ほう。"}
 {"id":"C-a4dbf29362baa2f3","old":"なか","decision":"keep","new":"","reason":"俺の瞳の中指我的眼中"}
 {"id":"C-7eccde597d43f02b","old":"すう","decision":"keep","new":"","reason":"几分钟内用数分で，数读すう"}
 {"id":"C-faa862df88ce7021","old":"うえ","decision":"keep","new":"","reason":"机の上指桌面，读うえ"}

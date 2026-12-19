@@ -1,7 +1,7 @@
 {"id":"C-deea4a05195fd22e","old":"はい","decision":"keep","new":"","reason":"内容已全记在脑里，入ってる读はいってる"}
 {"id":"C-d528b5ff4e1ed78c","old":"おそ","decision":"keep","new":"","reason":"比平时晚五分钟，遅い读おそい"}
 {"id":"C-9d729d6d0491d964","old":"なか","decision":"keep","new":"","reason":"看见映在眼睛里的自己，瞳の中读なか"}
-{"id":"C-fe763ea2936980f6","old":"なん","decision":"unsure","new":"","reason":"吐槽周末经历，何よ可说なによ或なんよ"}
+{"id":"C-fe763ea2936980f6","old":"なん","decision":"change","new":"なに","reason":"用何よ吐槽对方的周末，独立疑问词接よ取なに。"}
 {"id":"C-7a6cb9bd93f7d1d4","old":"はい","decision":"keep","new":"","reason":"看不到周围情侣，目に入らない读はいらない"}
 {"id":"C-a9c9af2bd784628a","old":"かあ","decision":"keep","new":"","reason":"谈妈妈无暇相助，母さん读かあさん"}
 {"id":"C-aad230228625fe8b","old":"まり","decision":"keep","new":"","reason":"穿西装的麻理登场，姓名读まり"}
@@ -48,7 +48,7 @@
 {"id":"C-3be880f1796dddfc","old":"やす","decision":"keep","new":"","reason":"感到舒适安宁，安らぎ读やすらぎ"}
 {"id":"C-b259dc4b5c3d87e2","old":"よん","decision":"keep","new":"","reason":"第四节课刚结束，四コマ读よんコマ"}
 {"id":"C-f93e6986a716200b","old":"あたら","decision":"keep","new":"","reason":"说要吸引新粉丝，新しい读あたらしい"}
-{"id":"C-f58db04eb32a520d","old":"ゆ","decision":"unsure","new":"","reason":"可称作人生目标，言う有标记いう与发音ゆう之别"}
+{"id":"C-f58db04eb32a520d","old":"ゆ","decision":"change","new":"い","reason":"称得上人生目标，言う按标准假名いう，う在外。"}
 {"id":"C-a3dc09315a2208df","old":"そと","decision":"keep","new":"","reason":"从窗户看外面的运动部，窓の外读そと"}
 {"id":"C-d1d2310380b97eb7","old":"こえ","decision":"keep","new":"","reason":"指拖长的说话声，声读こえ"}
 {"id":"C-38b1a71be8120578","old":"あたた","decision":"keep","new":"","reason":"与冰冷并列的温暖，温かさ读あたたかさ"}

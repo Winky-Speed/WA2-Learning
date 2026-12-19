@@ -97,4 +97,4 @@
 {"id":"C-24c50af132862c1e","old":"ひと","decision":"keep","new":"","reason":"「たくさんの人を幸せに」指人，ひと，を在外"}
 {"id":"C-3c8ecad315f798c4","old":"ぶん","decision":"keep","new":"","reason":"「五人分作っておけば」表份额，ぶん"}
 {"id":"C-ca954ea9528960d5","old":"いた","decision":"keep","new":"","reason":"「痛いところを突く」表痛处，いたい取いた"}
-{"id":"C-e27506ecbd826174","old":"すうじゅう","decision":"keep","new":"","reason":"今の数十分指刚才几十分钟，括号包含数十，取すうじゅう。"}
+{"id":"C-e27506ecbd826174","old":"すうじゅう","decision":"unsure","new":"","reason":"指刚才数十分钟，分为ぷん，数十末尾じっ或じゅっ需核音。"}

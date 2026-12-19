@@ -17,7 +17,7 @@
 {"id":"C-d2d27ca5d6c12cce","old":"いま","decision":"keep","new":"","reason":"那人目前的财产，今取いま"}
 {"id":"C-400e43c4031f5bc6","old":"ゆが","decision":"keep","new":"","reason":"情绪令表情扭曲，歪んだ取ゆが"}
 {"id":"C-9b09b1bf79eddf99","old":"せつな","decision":"keep","new":"","reason":"讨论雪菜的性格，名字读せつな"}
-{"id":"C-3ec80e9c006ef4cd","old":"なん","decision":"unsure","new":"","reason":"单独反问这是什么，何可读なに或なん"}
+{"id":"C-3ec80e9c006ef4cd","old":"なん","decision":"change","new":"なに","reason":"指眼前的东西问是什么，倒装何これ用なに。"}
 {"id":"C-765a20e37109128d","old":"まえ","decision":"keep","new":"","reason":"责备对方一伙，お前ら取まえ"}
 {"id":"C-6cded3cc44d38f5f","old":"あ","decision":"keep","new":"","reason":"校庆气氛热烈，盛り上がり取あ"}
 {"id":"C-f0b68f4bdfdb61cb","old":"あす","decision":"unsure","new":"","reason":"道晚安约明日联络，あす和あした均可"}

@@ -35,7 +35,7 @@
 {"id":"C-84dd5b5e562db0e1","old":"せつな","decision":"keep","new":"","reason":"雪菜の口の中の唾液表示雪菜口中的唾液，雪菜读せつな，原音正确"}
 {"id":"C-f2162f59ef523cca","old":"き","decision":"keep","new":"","reason":"わざわざ来てくれて表示特意来一趟，来读き，原音正确"}
 {"id":"C-626c5f09c977403e","old":"なん","decision":"keep","new":"","reason":"何の根拠もない表示毫无根据，何读なん，原音正确"}
-{"id":"C-a12324729701a5ae","old":"ねつ","decision":"keep","new":"","reason":"春希くんのも熱っ表示春希的也热，熱读ねつ，原音正确"}
+{"id":"C-a12324729701a5ae","old":"ねつ","decision":"change","new":"あつ","reason":"热的感叹在促音前中断，熱い词干取あつ。"}
 {"id":"C-80c270224512b8f5","old":"まえ","decision":"keep","new":"","reason":"お前らどうなってたか表示你们会怎样，前读まえ，原音正确"}
 {"id":"C-893674b423e5180c","old":"おもいだ","decision":"keep","new":"","reason":"過去を思い出したら表示回想起过去，思い出读おもいだ，原音正确"}
 {"id":"C-3f75b72cbd5a30e0","old":"よん","decision":"keep","new":"","reason":"四枚の千円札表示四张千元钞票，四读よん，原音正确"}

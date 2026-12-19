@@ -39,7 +39,7 @@
 {"id":"C-210353f410f517e0","old":"あいて","decision":"keep","new":"","reason":"初めて好きになった相手即初恋对象，相手读あいて。"}
 {"id":"C-759661e6f38f55b2","old":"せつな","decision":"keep","new":"","reason":"人物名小木曽雪菜，按词表雪菜读せつな。"}
 {"id":"C-3d7db5a838601067","old":"きょう","decision":"keep","new":"","reason":"今日も優先度の高い即今天也是优先度高的事，今日读きょう。"}
-{"id":"C-2e4f6a04eb479906","old":"い","decision":"unsure","new":"","reason":"否认的话在違处中断，倾向違う的ちが，缺少语音无法确定实际截断位置。"}
+{"id":"C-2e4f6a04eb479906","old":"い","decision":"change","new":"ちが","reason":"急着辩解交通灯是绿灯，違う说到词干ちが。"}
 {"id":"C-3b54f3788152b3f8","old":"まえ","decision":"keep","new":"","reason":"帰る前に即回去之前，前读まえ。"}
 {"id":"C-46544179590c892c","old":"まえ","decision":"keep","new":"","reason":"一月前に知り合ったばかり即一个月前刚认识，前读まえ。"}
 {"id":"C-3ec8c33289a63542","old":"き","decision":"keep","new":"","reason":"街から陽が消え即太阳从街上消失，消える读きえる。"}

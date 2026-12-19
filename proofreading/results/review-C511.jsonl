@@ -39,7 +39,7 @@
 {"id":"C-561e75fbcf19db21","old":"わる","decision":"keep","new":"","reason":"悪いかよ，悪い读わるい。"}
 {"id":"C-278c3c0bc8498585","old":"ねん","decision":"keep","new":"","reason":"あの三年のことを，三年读さんねん。"}
 {"id":"C-f02f4956cf3fb9b4","old":"なか","decision":"keep","new":"","reason":"簡素な中に、いつもの優しさと，中读なか。"}
-{"id":"C-b5b1d51c5332e1e8","old":"ねん","decision":"keep","new":"","reason":"年が明けたらさ，年读ねん。"}
+{"id":"C-b5b1d51c5332e1e8","old":"ねん","decision":"change","new":"とし","reason":"年が明ける指迎来新年，独立的年取とし。"}
 {"id":"C-f5068ed7a4712cb8","old":"たけや","decision":"keep","new":"","reason":"武也君から聞いたよ？，按词表读たけや。"}
 {"id":"C-b0a7cace89ef71bc","old":"わら","decision":"keep","new":"","reason":"雪菜は、笑えてた，笑える读わらえる。"}
 {"id":"C-565c2f46bef4f55a","old":"くさ","decision":"keep","new":"","reason":"よくこんな臭くて汚い俺に，臭い读くさい。"}

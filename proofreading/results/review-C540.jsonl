@@ -72,7 +72,7 @@
 {"id":"C-5cc3180d6cada725","old":"さ","decision":"keep","new":"","reason":"気温の方は、肌を刺すまでに下がっていた，刺す读さす。"}
 {"id":"C-54a77bdd4b06d4b8","old":"くる","decision":"keep","new":"","reason":"だからずっと…春希くんを苦しめてるんだよ、わたし，苦しめてる读くるしめてる。"}
 {"id":"C-708e35231994ba7c","old":"めし","decision":"keep","new":"","reason":"ここで飯を作ってるって言うのに，飯读めし。"}
-{"id":"C-0038e12e9e96c537","old":"ねつ","decision":"keep","new":"","reason":"あ…っ！？熱…う、あ、あ…，熱读ねつ。"}
+{"id":"C-0038e12e9e96c537","old":"ねつ","decision":"change","new":"あつ","reason":"突然感到热的短促呼声，形容词词干取あつ。"}
 {"id":"C-3a2e2f9a2efb5ccd","old":"なが","decision":"keep","new":"","reason":"どうやらアルバムの企画はお流れらしいぞ，流れ读ながれ。"}
 {"id":"C-2e7d54ef88b56e84","old":"せつな","decision":"keep","new":"","reason":"ズボンが床に落ち、雪菜が顔を上げた瞬間，雪菜按词表读せつな。"}
 {"id":"C-1cfccb73e724aa28","old":"いっしゅうかん","decision":"keep","new":"","reason":"たった一週間前のことのはずなのに，一週間读いっしゅうかん。"}

@@ -77,7 +77,7 @@
 {"id":"C-0dce2c2aecbd4178","old":"ひら","decision":"keep","new":"","reason":"二度と開きそうにない＝似乎再也不会睁开。"}
 {"id":"C-075f84865967e148","old":"さら","decision":"keep","new":"","reason":"更なる活気が出てきた＝涌现出更大的活力。"}
 {"id":"C-d96e7d2b07af7c43","old":"た","decision":"keep","new":"","reason":"食べたとしても＝就算吃了。"}
-{"id":"C-c8e04faeb0afb898","old":"いち","decision":"unsure","new":"","reason":"一分一秒首一取いっ，邻段分仍标ぶん，需联改ぷん。可与C670-74对照。"}
+{"id":"C-c8e04faeb0afb898","old":"いち","decision":"change","new":"いっ","reason":"一分一秒都不能浪费，首段一取いっ，与分的ぷん相接。"}
 {"id":"C-4c807cc33023990e","old":"う","decision":"keep","new":"","reason":"実力差を埋めるため＝为了填补实力差距。"}
 {"id":"C-8afbbbeb185e1d33","old":"わけ","decision":"keep","new":"","reason":"感銘を与えた訳だからな＝因为打动了大家。"}
 {"id":"C-d489be26d063a58d","old":"なに","decision":"keep","new":"","reason":"何も関係なんかない＝毫无关系。"}

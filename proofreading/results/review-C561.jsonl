@@ -10,7 +10,7 @@
 {"id":"C-1095eec6813f25d9","old":"はや","decision":"keep","new":"","reason":"さっさと足を速める，读はやめる。"}
 {"id":"C-e891c2117a8150a3","old":"き","decision":"keep","new":"","reason":"雪菜じゃなくても仕掛けに気づくわ，读きづく。"}
 {"id":"C-a41c27783c4639be","old":"きゅう","decision":"keep","new":"","reason":"口に含んでいた酒が急に苦くなった，读きゅうに。"}
-{"id":"C-133f622304dbab12","old":"い","decision":"unsure","new":"","reason":"否认的话在違处中断，倾向違う的ちが，缺少语音无法确定实际截断位置。"}
+{"id":"C-133f622304dbab12","old":"い","decision":"change","new":"ちが","reason":"断续否认的话停在違う词干，取ちが。"}
 {"id":"C-41f5bc82e40dfc76","old":"う","decision":"keep","new":"","reason":"気持ちだけでは埋められない高い壁，读うめられない。"}
 {"id":"C-a028746fd06b8b23","old":"は","decision":"keep","new":"","reason":"水を張り、材料を入れて，读はり。"}
 {"id":"C-32909cbdb4fbd68f","old":"かのじょ","decision":"keep","new":"","reason":"彼女の本当の気持ちをあんたに伝えて，读かのじょ。"}
@@ -40,7 +40,7 @@
 {"id":"C-5e36de1ec225bcaa","old":"へん","decision":"keep","new":"","reason":"シンプルとファンシーが変な具合に融合した，读へん。"}
 {"id":"C-07107592c00e67a1","old":"ゆび","decision":"keep","new":"","reason":"少しずつ指の動きを速くして，读ゆび。"}
 {"id":"C-dd0c329c509ef791","old":"いっこく","decision":"keep","new":"","reason":"一刻を争うんだ，读いっこく。"}
-{"id":"C-fd696c87482370b8","old":"しろ","decision":"keep","new":"","reason":"さっき、白雅温泉駅あったもんね，白雅读しろが。"}
+{"id":"C-fd696c87482370b8","old":"しろ","decision":"unsure","new":"","reason":"白雅温泉站为作品地名，缺少白雅整体的官方读法。"}
 {"id":"C-824953bb43857eee","old":"い","decision":"keep","new":"","reason":"結局、行けなくなっちゃったけどね，读いけなく。"}
 {"id":"C-d96c59a202ed7dd2","old":"なか","decision":"keep","new":"","reason":"頭の中で作られた思考の迷宮，读なか。"}
 {"id":"C-9a965645588a9739","old":"ゆが","decision":"keep","new":"","reason":"こんな歪んだ征服欲をぶつけたんだ，读ゆがんだ。"}

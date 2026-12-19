@@ -40,7 +40,7 @@
 {"id":"C-c7ea30b6abba29ec","old":"あと","decision":"keep","new":"","reason":"その後で励ましてくれた人たちのお陰ですよ指多亏后来鼓励我的人们，後读あと"}
 {"id":"C-d2fc8ad00e94a5cc","old":"あす","decision":"keep","new":"","reason":"明日会社に行ったら何もかも解決してたりとか指明天去公司一切就解决了，明日读あす"}
 {"id":"C-0bed167b1d369769","old":"こえ","decision":"keep","new":"","reason":"今の台詞は声を潜めて欲しかった指刚才那句台词希望小声说，声读こえ"}
-{"id":"C-c8a9d125e953d4ab","old":"いち","decision":"unsure","new":"","reason":"第一歩读だいいっぽ，联改一与歩。"}
+{"id":"C-c8a9d125e953d4ab","old":"いち","decision":"change","new":"いっ","reason":"荣耀的第一步为だいいっぽ，末尾歩联改ぽ。"}
 {"id":"C-7399f78e802f43a8","old":"ひかり","decision":"keep","new":"","reason":"こんなに複雑な光をたたえているんだろう指眼里含着如此复杂的光芒，光读ひかり"}
 {"id":"C-8cde655426fcb520","old":"おんな","decision":"keep","new":"","reason":"相変わらず春希は、女に冷たい男だね指春希你对女人真冷淡，女读おんな"}
 {"id":"C-b5e2db8f5d7d7211","old":"いっしん","decision":"keep","new":"","reason":"彼が腰掛け、一心不乱に両手の指を動かしている指他坐着全神贯注动双手，一心不乱读いっしん"}
@@ -85,7 +85,7 @@
 {"id":"C-0e1d44f1735a0747","old":"にんき","decision":"keep","new":"","reason":"ますます神がかってきたよな、雪菜の人気指雪菜的人气越来越神，人気读にんき"}
 {"id":"C-d876eb918e105506","old":"はなし","decision":"keep","new":"","reason":"近所の世話焼きで話好きなおばさんそのもの指爱说话的大婶，話好き读はなし"}
 {"id":"C-bb57630d9cd10933","old":"なん","decision":"keep","new":"","reason":"何か変ですか？是问有什么奇怪吗，何读なん"}
-{"id":"C-f987eb2d39f630d7","old":"ゆ","decision":"keep","new":"","reason":"『眠ってるときは可愛いのに』と言うには指要说是，言读ゆ"}
+{"id":"C-f987eb2d39f630d7","old":"ゆ","decision":"change","new":"い","reason":"引用睡着时可爱的说法，と言うには取い。"}
 {"id":"C-502db5ab25b392e3","old":"つら","decision":"keep","new":"","reason":"朝はまだ少し辛いけれど指早上还有些难受，辛读つら"}
 {"id":"C-af1387ddd15c71f3","old":"せつな","decision":"keep","new":"","reason":"あたしじゃなくて、雪菜でも指不是我是雪菜也行，读せつな"}
 {"id":"C-833a2937182b11ff","old":"に","decision":"keep","new":"","reason":"それに逃げてない。逃げてなんかないよ指而且没逃，逃げる读にਤ"}

@@ -30,7 +30,7 @@
 {"id":"C-966ae845e08591d7","old":"せつな","decision":"keep","new":"","reason":"与对方并列的人名雪菜读せつな"}
 {"id":"C-3f9915ddd7bc50f0","old":"まえ","decision":"keep","new":"","reason":"眼前的舞台用目の前の舞台"}
 {"id":"C-beec5b555e36615e","old":"いや","decision":"keep","new":"","reason":"嫌になる表示感到厌烦"}
-{"id":"C-095f42d1347c8020","old":"と","decision":"unsure","new":"","reason":"解ける可指解题或解开，缺主语难定"}
+{"id":"C-095f42d1347c8020","old":"と","decision":"keep","new":"","reason":"指解得出题目，解く的可能形解ける取と。"}
 {"id":"C-5a73022d93f8f998","old":"さん","decision":"keep","new":"","reason":"三年表示时间或年级，三读さん"}
 {"id":"C-996c24d5ea0e8c09","old":"き","decision":"keep","new":"","reason":"気にくわない表示看不惯"}
 {"id":"C-9f03d4fd6f7f0d61","old":"いちぶ","decision":"keep","new":"","reason":"一部マスコミ指部分媒体"}

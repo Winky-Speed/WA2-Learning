@@ -72,7 +72,7 @@
 {"id":"C-231fe9bac4dd7c37","old":"ゆる","decision":"keep","new":"","reason":"仕事に逃げる奴が許せない表示不能饶恕逃避工作的人，許せる读ゆるせる。"}
 {"id":"C-d09fdadb963e1bb4","old":"き","decision":"keep","new":"","reason":"日本に戻って来てから数日表示回到日本后几天，来て读きて。"}
 {"id":"C-33265c527f383377","old":"かるがる","decision":"keep","new":"","reason":"軽々しく好きって言わない表示不轻率说喜欢，読かるがるしく。"}
-{"id":"C-15f63367c65b7d25","old":"きょう","decision":"unsure","new":"","reason":"強…接对方立即回答，或为感叹强势，倾向つよ。保留存疑，不凭此片段补成完整词。"}
+{"id":"C-15f63367c65b7d25","old":"きょう","decision":"change","new":"つよ","reason":"因小春立刻回答而感叹强势，独立強取つよ。"}
 {"id":"C-0e7e637b6f244a63","old":"よろこ","decision":"keep","new":"","reason":"雪菜ちゃん絶対喜ぶから表示雪菜一定高兴，喜ぶ读よろこぶ。"}
 {"id":"C-f55ba6eeed8321b3","old":"いお","decision":"keep","new":"","reason":"依緒是水沢依緒之名，按词表读いお。"}
 {"id":"C-742fdc9ce4324aed","old":"がつ","decision":"keep","new":"","reason":"十一月の下旬表示十一月下旬，月读がつ。"}

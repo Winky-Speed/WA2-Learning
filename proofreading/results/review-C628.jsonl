@@ -7,7 +7,7 @@
 {"id":"C-2771ad268bbd9571","old":"よじかん","decision":"keep","new":"","reason":"四時間读よじかん，四读よ。"}
 {"id":"C-8238dca939505f8d","old":"かんき","decision":"change","new":"さむけ","reason":"寒気がしちゃった表示身体发冷打寒战，读さむけ而非かんき。"}
 {"id":"C-00b2925e7f657708","old":"に","decision":"keep","new":"","reason":"この二週間，二读に。"}
-{"id":"C-d6b1840372d86ec1","old":"れい","decision":"unsure","new":"","reason":"感叹冷的短句，可能是つめてぇ或つめて的截断，冷えて应另有え。保留存疑，需听音。"}
+{"id":"C-d6b1840372d86ec1","old":"れい","decision":"change","new":"つめ","reason":"感叹冰冷，冷たい的口语缩略仍保留词干つめ，て在外。"}
 {"id":"C-2f38b55cea40b536","old":"あ","decision":"keep","new":"","reason":"ギターと合ってるよ，合ってる读あってる。"}
 {"id":"C-309caacc05b892cf","old":"まえ","decision":"keep","new":"","reason":"前から知り合い，前读まえ。"}
 {"id":"C-0f46409caa891db5","old":"いま","decision":"keep","new":"","reason":"今にも白い涙，今读いま。"}

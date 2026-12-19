@@ -26,7 +26,7 @@
 {"id":"C-a06cd0d8b099b831","old":"と","decision":"keep","new":"","reason":"問いかけ指问话，問读と"}
 {"id":"C-ae50844eadb8787f","old":"せつな","decision":"keep","new":"","reason":"雪菜のは指雪菜的事物"}
 {"id":"C-abe4194d11e3b730","old":"なが","decision":"keep","new":"","reason":"長い間表示长时间以来"}
-{"id":"C-0c841407c6a9632b","old":"ふた","decision":"unsure","new":"","reason":"相识第二天读ふつかめ，需同日合核"}
+{"id":"C-0c841407c6a9632b","old":"ふた","decision":"change","new":"ふつ","reason":"相识第二天为ふつかめ，日已标か。"}
 {"id":"C-be5eb9e1cc522d21","old":"おお","decision":"keep","new":"","reason":"大幅上下起伏用大きく"}
 {"id":"C-81203c5415dc6ba9","old":"きょう","decision":"keep","new":"","reason":"今日一日だけ指仅今天一天"}
 {"id":"C-f36a4e802f04aa9d","old":"い","decision":"keep","new":"","reason":"被人说这么多用言われる"}
@@ -51,7 +51,7 @@
 {"id":"C-49f7e80c48916edb","old":"き","decision":"keep","new":"","reason":"被问及某事用聞かれる"}
 {"id":"C-7e88b2bd0c1f85ec","old":"まえ","decision":"keep","new":"","reason":"在众人眼前用目の前で"}
 {"id":"C-2ea19cbde4e03e5f","old":"に","decision":"keep","new":"","reason":"二代钢琴家用二世，二读に"}
-{"id":"C-919f23b95bb82b9e","old":"ふた","decision":"unsure","new":"","reason":"二日後读ふつかご，需合看日的标注"}
+{"id":"C-919f23b95bb82b9e","old":"ふた","decision":"change","new":"ふつ","reason":"两天后的周四读ふつかご，日已标か。"}
 {"id":"C-734139a3dc16aa2d","old":"まえ","decision":"keep","new":"","reason":"句末直指对方用お前"}
 {"id":"C-bbe1104c22040d7f","old":"はるき","decision":"keep","new":"","reason":"让春希别说话，读はるき"}
 {"id":"C-185d6fcac1b8bbcd","old":"はなし","decision":"keep","new":"","reason":"話がまとまる指事情谈妥"}

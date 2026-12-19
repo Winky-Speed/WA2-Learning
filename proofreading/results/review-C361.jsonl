@@ -94,7 +94,7 @@
 {"id":"C-e8a90aacede7465b","old":"いま","decision":"keep","new":"","reason":"今のかずさにはなんの意味もなかった，今读いま"}
 {"id":"C-1d0a13442485cb26","old":"さむ","decision":"keep","new":"","reason":"寒い夜空の下、やっと座れる場所を見つけ，寒い读さむい"}
 {"id":"C-e48464e29b44ba41","old":"いっぽ","decision":"keep","new":"","reason":"一歩、また一歩、ひと休みしてもう一歩と，一歩读いっぽ"}
-{"id":"C-01d65d14c92b4e8f","old":"ねつ","decision":"keep","new":"","reason":"あ、熱…北原…ぁ、お前…熱い，熱读ねつ"}
+{"id":"C-01d65d14c92b4e8f","old":"ねつ","decision":"change","new":"あつ","reason":"后文重说熱い，前次感叹在词干あつ处中断。"}
 {"id":"C-cb749ffb58694d69","old":"ひと","decision":"keep","new":"","reason":"頑張った人が報われるって信じたいんです，人读ひと"}
 {"id":"C-7a2a10fd55103506","old":"に","decision":"keep","new":"","reason":"わたしの方も、二月に入れば自主登校だから，二读に"}
 {"id":"C-b8869718b0da2298","old":"せつな","decision":"keep","new":"","reason":"甘い香りと雪菜の喘ぎで堪えがたい快感，雪菜读せつな"}

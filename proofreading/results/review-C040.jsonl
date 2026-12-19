@@ -19,7 +19,7 @@
 {"id":"C-76d64864655a1f07","old":"ま","decision":"keep","new":"","reason":"待ってる表示等到最后一刻"}
 {"id":"C-e20b5b9b0ec5ca5f","old":"ふりかえ","decision":"keep","new":"","reason":"振り返る表示回头，り已写出"}
 {"id":"C-33749aef93df4322","old":"こころ","decision":"keep","new":"","reason":"あなたの心表示你的内心"}
-{"id":"C-fffa880b5c86d6da","old":"じつ","decision":"change","new":"にち","reason":"ここ数日指最近几天，数日读すうにち"}
+{"id":"C-fffa880b5c86d6da","old":"じつ","decision":"keep","new":"","reason":"ここ数日指近几天，数日取すうじつ。"}
 {"id":"C-c680333b0742c39b","old":"い","decision":"keep","new":"","reason":"何言ってんの问在说什么"}
 {"id":"C-bf913d4251744a01","old":"きら","decision":"keep","new":"","reason":"嫌い表示讨厌对方，取きら"}
 {"id":"C-fc7ca255eae4e44d","old":"ひ","decision":"keep","new":"","reason":"あの日以降表示自那天以后"}

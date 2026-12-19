@@ -84,7 +84,7 @@
 {"id":"C-d9a5c1a573c99b49","old":"せつな","decision":"keep","new":"","reason":"人物小木曽雪菜，名读せつな。"}
 {"id":"C-7a0050f8110b569d","old":"あつ","decision":"keep","new":"","reason":"そっか、熱いんだ…春希は表示发烫，熱い读あつい。"}
 {"id":"C-b177c6dd16890566","old":"きょう","decision":"keep","new":"","reason":"今日は、最後まで、行けるだろうか表示今天，今日读きょう。"}
-{"id":"C-cb9dc580f67465c5","old":"ほ","decision":"unsure","new":"","reason":"第一歩读だいいっぽ，歩取ぽ，前面的一个一需同步改为いっ。"}
+{"id":"C-cb9dc580f67465c5","old":"ほ","decision":"change","new":"ぽ","reason":"荣耀的第一步，第一歩与前段いっ联读いっぽ。"}
 {"id":"C-0b204c2554c107db","old":"かのじょ","decision":"keep","new":"","reason":"俺を必要としないはずの彼女是代词，读かのじょ。"}
 {"id":"C-b5d93e3280689417","old":"に","decision":"keep","new":"","reason":"二月のゼミ合宿读にがつ，二读に。"}
 {"id":"C-a99383c95e6aab09","old":"わか","decision":"keep","new":"","reason":"友との別れを惜しみ表示与朋友离别，別れ读わかれ。"}

@@ -71,7 +71,7 @@
 {"id":"C-534e85a43cb699af","old":"の","decision":"keep","new":"","reason":"最近、飲んでばっかり，飲むて形音便读のんで，取の。"}
 {"id":"C-d66dc5688821e226","old":"うご","decision":"keep","new":"","reason":"唯一動いている部分，動く读うごく，取うご。"}
 {"id":"C-ea08f4f8ca23aa16","old":"きも","decision":"keep","new":"","reason":"気持ちの整理，気持ち读きもち，取きも。"}
-{"id":"C-d564573d5c0a5d5d","old":"ねつ","decision":"keep","new":"","reason":"春希…熱……，热读熟ねつ。"}
+{"id":"C-d564573d5c0a5d5d","old":"ねつ","decision":"change","new":"あつ","reason":"后面接同样断开的形容词，熱是熱い词干あつ。"}
 {"id":"C-099cdcd10b83d421","old":"ふたり","decision":"keep","new":"","reason":"残ったのはギターが二人，二人读ふたり。"}
 {"id":"C-c8d3dcb4b7e14826","old":"いっしょ","decision":"keep","new":"","reason":"一緒に高めあい，一緒读いっしょ。"}
 {"id":"C-2494f83e2ca4861f","old":"う","decision":"keep","new":"","reason":"生まれつき，生まれ读うまれ，取う。"}
