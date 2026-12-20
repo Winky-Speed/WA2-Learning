@@ -1,0 +1,46 @@
+"""Progress generation must not overwrite editorial decisions."""
+from collections import Counter
+import unittest
+
+import progress as ci
+
+
+class ProgressTests(unittest.TestCase):
+    def test_section_idempotent(self):
+        template = f'before\n{ci.START}\nold\n{ci.END}\nafter'
+        result = ci.replace_section(template, 'new')
+        self.assertEqual(result, template.replace('old', 'new'))
+        self.assertEqual(ci.replace_section(result, 'new'), result)
+        for bad in ('', template * 2, ci.END + ci.START):
+            with self.assertRaises(ValueError):
+                ci.replace_section(bad, 'test')
+
+    def test_ledger_and_names(self):
+        names = ci.glossary('| 小木曽 | おぎそ | 雪菜 | せつな | link |\n| 峰城 | ほうじょう | 校名 |')
+        self.assertEqual(names['雪菜'], 'せつな')
+        self.assertEqual(names['峰城'], 'ほうじょう')
+        items = {'1': ({'target': '小木曽', 'count': 2}, None),
+                 '2': ({'target': '雪菜', 'count': 3}, None)}
+        results = {'1': dict(old='おぎそ', new='こぎそ', decision='change'),
+                   '2': dict(old='ゆきな', new='', decision='unsure')}
+        stats, warnings = ci.measure(items, results, names)
+        self.assertEqual(warnings, [1])
+        self.assertEqual(stats, Counter(change=1, unsure=1, groups=1, positions=2))
+        row = {'状态': '已预留', '备注': '手工核对', '复核方': '甲', '结果或归档提交': '', '位置核验': ''}
+        ci.apply_counts(row, stats, ('abcdef0', '2026-12-20'))
+        self.assertEqual([row[c] for c in ci.COLUMNS], ['0', '1', '1'])
+        self.assertEqual(row['状态'], '已合入')
+        self.assertEqual(row['待核位置'], '2')
+        row.update(位置核验='部分核验', 待核位置='1', 记录日期='2026-12-21')
+        original = row.copy()
+        ci.apply_counts(row, stats, ('abcdef0', '2026-12-20'))
+        self.assertEqual(row, original)
+        self.assertEqual((row['备注'], row['复核方']), ('手工核对', '甲'))
+
+    def test_only_present_results_count(self):
+        rows = {'C001': {'条数': '2', '初审方或拟初审方': '甲'},
+                'K001': {'条数': '2', '初审方或拟初审方': '乙', '状态': '归档'}}
+        body = ci.report(rows, {'C001': Counter(keep=1, change=1)})
+        self.assertIn('50.00%', body)
+        self.assertIn('| 甲 | 2 | 1 | 1 | 0 |', body)
+        self.assertNotIn('乙', body)

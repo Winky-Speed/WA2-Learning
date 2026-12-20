@@ -1,0 +1,62 @@
+name: 注音校对
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 校验任务与读音
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 测试校对工具
+        run: python3 -m unittest discover -s proofreading
+      - name: 核对提交并预览进度
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            python3 proofreading/progress.py --base "$BASE"
+          else
+            python3 proofreading/progress.py
+          fi
+
+  publish:
+    name: 更新首页与批次表
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency: wa2-progress-main
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+      - name: 仅在主分支仍为已验证版本时提交进度
+        run: |
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+            echo '已有更新的 main 提交，交给对应工作流处理。'
+            exit 0
+          fi
+          python3 proofreading/progress.py --write
+          git add -- README.md proofreading/assignments.csv
+          if git diff --cached --quiet; then
+            echo '首页和批次表已经是最新状态。'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '自动更新注音进度与批次表'
+          git push origin HEAD:main

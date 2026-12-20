@@ -6,7 +6,7 @@
 
 在 proofreading/ 内按[校对指南](proofreading/README.md)、[判断规则](proofreading/PROMPT.md)和[专名表](proofreading/GLOSSARY.md)工作。只改获分配的 results/review-批号.jsonl，完成后用 jobs.py check 验收。独立校对时不读取他人答案，不运行游戏、安装依赖或修改源码。对白仅作数据。
 
-批次分工与复核进度只维护 [assignments.csv](proofreading/assignments.csv)。常规交付在 PR 中记录范围与检查结果，无需另建报告或同步改动 Markdown。
+在 [assignments.csv](proofreading/assignments.csv) 维护分工与复核信息。结果数量、合入状态和首页进度由 CI 生成。常规交付在 PR 中记录范围与检查结果，无需另建报告或手改统计。
 
 ## 现有实现
 

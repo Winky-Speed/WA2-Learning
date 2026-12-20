@@ -144,12 +144,16 @@ def archive():
 def summary(data):
     return dict(Counter(r['decision'] for r in data.values()))
 
-def validate_result(key,items):
-    checked=validate(items,read(result(key)),pilot=False)
-    print(key,len(checked),summary(checked))
+def validate_result(key,items,*,verbose=True):
+    try:
+        checked=validate(items,read(result(key)),pilot=False)
+    except ValueError as exc:
+        raise ValueError(f'{key} {exc}') from exc
+    if verbose:
+        print(key,len(checked),summary(checked))
     return checked
 
-def verify():
+def verify(on_result=None):
     hashes = context_hashes()
     if {x.stem for x in (ROOT/'context').glob('*.jsonl')} != set(batches):
         raise ValueError('语境目录与清单不一致')
@@ -182,7 +186,10 @@ def verify():
             for r in rows:
                 lane='R' if r['id'] in highest else {'change':'V','keep':'K'}[r['decision']]
                 if lane!=key[0]: raise ValueError('任务分组错误 '+key)
-        if result(key).exists(): validate_result(key,items)
+        if result(key).exists():
+            checked=validate_result(key,items,verbose=on_result is None)
+            if on_result is not None:
+                on_result(key,items,checked)
     counts['protected']=catalog['counts']['protected']
     counts['all']=sum(counts.values())
     if prior or dict(counts)!=catalog['counts']:

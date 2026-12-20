@@ -2,6 +2,9 @@
 
 在原对话框和滚轮历史记录中切换中文、日文与注音。**参与校对请直接看[校对指南](proofreading/README.md)和[批次表](proofreading/assignments.csv)**，无需安装游戏或编译。开发者可查阅[工程入口与验收要求](AGENTS.md)。
 
+<!-- wa2-progress:start -->
+<!-- wa2-progress:end -->
+
 ## 快捷键
 
 | 键 | 效果 |
