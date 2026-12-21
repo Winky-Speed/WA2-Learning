@@ -52,7 +52,7 @@
 {"id": "C-6d2fffe77224b4be", "old": "はるき", "decision": "keep", "new": "", "reason": "直呼北原春希说他不懂旅行"}
 {"id": "C-e16a35608896f356", "old": "きょく", "decision": "keep", "new": "", "reason": "我的曲子用曲读きょく"}
 {"id": "C-0875580db48d8d96", "old": "いま", "decision": "keep", "new": "", "reason": "目前还剩十五分钟用今は"}
-{"id": "C-3e91656f78ef2a54", "old": "ゆ", "decision": "unsure", "new": "", "reason": "旁白言う表说话表记いう与口语ゆう难分"}
+{"id":"C-3e91656f78ef2a54","old":"ゆ","decision":"change","new":"い","reason":"旁白引出他人会说的话，言う按书面假名取い。"}
 {"id": "C-b83dce523a0f1502", "old": "まわ", "decision": "keep", "new": "", "reason": "周围的人用周りの奴ら"}
 {"id": "C-619746e1d653b6dc", "old": "へん", "decision": "keep", "new": "", "reason": "关于那方面用その辺"}
 {"id": "C-7cc8df1f564fc7f6", "old": "かた", "decision": "keep", "new": "", "reason": "被称呼的方式用呼ばれ方"}

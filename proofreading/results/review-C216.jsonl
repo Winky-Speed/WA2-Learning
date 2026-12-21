@@ -22,7 +22,7 @@
 {"id": "C-d76c2b2b2ad63a4a", "old": "さむ", "decision": "keep", "new": "", "reason": "外边看起来冷用寒そう"}
 {"id": "C-0cef8a65bf010030", "old": "かかん", "decision": "keep", "new": "", "reason": "三天都上班读みっかかん联查三为みっ"}
 {"id": "C-171fd26b76463091", "old": "たい", "decision": "keep", "new": "", "reason": "比分三比三用対读たい"}
-{"id": "C-1df4218dca0aaf5b", "old": "じゅうぶん", "decision": "unsure", "new": "", "reason": "爬楼耗时十分钟可读じっぷん或じゅっぷん"}
+{"id":"C-1df4218dca0aaf5b","old":"じゅうぶん","decision":"change","new":"じゅっぷん","reason":"不到五十级台阶走了近十分钟，时长按じゅっぷん标注，亦可读じっぷん。"}
 {"id": "C-5570d03469be3032", "old": "こ", "decision": "keep", "new": "", "reason": "还没来联络用来ない读こない"}
 {"id": "C-35a961c5427ce002", "old": "あいだ", "decision": "keep", "new": "", "reason": "短短三分钟之内用間に"}
 {"id": "C-682be6f69f639c76", "old": "で", "decision": "keep", "new": "", "reason": "一次就获得同意用ＯＫが出た"}

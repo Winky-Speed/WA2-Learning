@@ -59,7 +59,7 @@
 {"id": "C-af395f1423e2924a", "old": "した", "decision": "keep", "new": "", "reason": "伸舌舔舐用舌を這わせる"}
 {"id": "C-87b8ac5f92343ff3", "old": "いっき", "decision": "keep", "new": "", "reason": "一口气发生用一気に含促音"}
 {"id": "C-99bc04aa1db3dea9", "old": "じょせい", "decision": "keep", "new": "", "reason": "病床上的女性指冬馬曜子"}
-{"id": "C-d40312081a0beee5", "old": "ゆ", "decision": "unsure", "new": "", "reason": "顶嘴惯用语言う有表记いう及口语ゆう"}
+{"id":"C-d40312081a0beee5","old":"ゆ","decision":"change","new":"い","reason":"表示顶嘴的ああ言えばこう言う，后一处言仍按书面假名取い。"}
 {"id": "C-6480becbe49a3012", "old": "か", "decision": "keep", "new": "", "reason": "交往第三天读みっかめ联查三为みっ"}
 {"id": "C-70ebfaac459b5093", "old": "おぎそ", "decision": "keep", "new": "", "reason": "询问小木曽是否高兴按姓おぎそ"}
 {"id": "C-42cab40a0101e602", "old": "かのうせい", "decision": "keep", "new": "", "reason": "增任务的可能性读かのうせい"}

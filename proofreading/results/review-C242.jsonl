@@ -47,7 +47,7 @@
 {"id":"C-05858573b22d7875","old":"いか","decision":"keep","new":"","reason":"与悲伤并举的愤怒，怒り取いか"}
 {"id":"C-51845c3d162a35a9","old":"おぎそ","decision":"keep","new":"","reason":"报幕介绍小木曽雪菜，姓氏读おぎそ"}
 {"id":"C-4378d06ea0574da9","old":"た","decision":"keep","new":"","reason":"抱怨持续不断，絶えない取た"}
-{"id":"C-da8510e85cb56233","old":"じゅうぶん","decision":"unsure","new":"","reason":"步行十分钟以上，旧音是充分，じっぷん与じゅっぷん均通"}
+{"id":"C-da8510e85cb56233","old":"じゅうぶん","decision":"change","new":"じゅっぷん","reason":"两地步行至少十分钟，表示时长，按じゅっぷん标注，亦可读じっぷん。"}
 {"id":"C-ff71b40a5b52f20b","old":"ふたかた","decision":"keep","new":"","reason":"敬称面前两位，お二方去前缀读ふたかた"}
 {"id":"C-adcc8f13de0cb5e7","old":"ゆび","decision":"keep","new":"","reason":"逐根交缠的是手指，按身体名词读"}
 {"id":"C-826ad16bb88d603b","old":"よ","decision":"keep","new":"","reason":"想利用人图方便，都合良く末段取よ"}

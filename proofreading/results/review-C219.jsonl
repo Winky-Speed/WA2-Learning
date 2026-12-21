@@ -83,7 +83,7 @@
 {"id": "C-e9ef6e8114e8a8d8", "old": "いちばん", "decision": "keep", "new": "", "reason": "停留时间最长用一番長い"}
 {"id": "C-a77c7c8fc822fec0", "old": "こえ", "decision": "keep", "new": "", "reason": "雪菜发出不安的声音用声"}
 {"id": "C-20aa8263cfd0f6ec", "old": "しんぱい", "decision": "keep", "new": "", "reason": "通话后不再担心用心配"}
-{"id": "C-9ec8584eb655b7d4", "old": "ゆ", "decision": "unsure", "new": "", "reason": "该说的话中言う可按表记いう或口语ゆう"}
+{"id":"C-9ec8584eb655b7d4","old":"ゆ","decision":"change","new":"い","reason":"该说的话就说，言うべき按书面假名いう取い，う在外。"}
 {"id": "C-64f10e63507242c4", "old": "ぬけだ", "decision": "keep", "new": "", "reason": "借送人离开聚会用抜け出しちゃう"}
 {"id": "C-b0f216f85022b682", "old": "ちが", "decision": "keep", "new": "", "reason": "断定是轮班日用に違いない"}
 {"id": "C-21f25ed07d440241", "old": "ふたり", "decision": "keep", "new": "", "reason": "遇到那两人用二人读ふたり"}

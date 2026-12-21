@@ -56,7 +56,7 @@
 {"id":"C-c4239e99215652e6","old":"おこ","decision":"keep","new":"","reason":"被北原严厉斥责，怒られる取おこ"}
 {"id":"C-fab1d34910c39860","old":"くろ","decision":"keep","new":"","reason":"与那时一样的黑色，黒独立作颜色名"}
 {"id":"C-b89196a7a468f62b","old":"せつな","decision":"keep","new":"","reason":"引用没有雪菜就活不下去，按人名读"}
-{"id":"C-29c01e5891871ccb","old":"ゆ","decision":"change","new":"い","reason":"反问松本人竟说这话，言う取标准假名い"}
+{"id":"C-29c01e5891871ccb","old":"ゆ","decision":"change","new":"い","reason":"反问松っちゃん怎么会说这话，言う按书面假名取い。"}
 {"id":"C-23f117bb460f897a","old":"いま","decision":"keep","new":"","reason":"此刻对我的印象，今指当前"}
 {"id":"C-dc711e7bcd85c644","old":"きょう","decision":"keep","new":"","reason":"杉浦同意今天加入，今日指当天"}
 {"id":"C-9f8b57c40f05ae58","old":"つ","decision":"keep","new":"","reason":"要求带有骨气的人来，連れてくる取つ"}
