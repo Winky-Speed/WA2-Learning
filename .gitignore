@@ -21,11 +21,11 @@ stage1-review.json
 *.jsonl
 !/proofreading/tasks/A.jsonl
 !/proofreading/tasks/B.jsonl
-!/proofreading/results/review-*.jsonl
+!/proofreading/round1/results/review-*.jsonl
 !/proofreading/round2/results/review-*.jsonl
 !/proofreading/queue/*.jsonl
 !/proofreading/context/*.jsonl
-!/proofreading/deepseek/*.jsonl
+!/proofreading/round1/archive/*.jsonl
 /engine/
 /WA2-Native/
 /WA2-Review/

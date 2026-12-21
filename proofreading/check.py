@@ -68,7 +68,7 @@ def check_batch(key, digest, status):
     items = {t['id']:(t,None) for t in records}
     if not items or len(items)!=len(records):
         raise ValueError('任务为空或有重复编号')
-    source = (ROOT/'results'/f'review-{key}.jsonl').read_text(encoding='utf-8-sig')
+    source = (ROOT/'round1/results'/f'review-{key}.jsonl').read_text(encoding='utf-8-sig')
     checked = validate(items, source, allow_pending=status)
     count = Counter(row['decision'] for row in checked.values())
     print(f"{key} 已填 {len(items)-count['pending']}/{len(items)}  "

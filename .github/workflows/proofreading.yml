@@ -51,7 +51,7 @@ jobs:
             exit 0
           fi
           python3 proofreading/progress.py --write
-          git add -- README.md proofreading/assignments.csv proofreading/round2/assignments.csv
+          git add -- README.md proofreading/round1/assignments.csv proofreading/round2/assignments.csv
           if git diff --cached --quiet; then
             echo '首页和批次表已经是最新状态。'
             exit 0

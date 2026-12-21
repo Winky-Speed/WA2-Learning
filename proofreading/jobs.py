@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import argparse, hashlib, json, sys
+from functools import lru_cache
 from check import ROOT, unique, validate, check_batch
 
 def read(p):
@@ -13,8 +14,54 @@ def records(path):
 catalog=json.loads(read(ROOT/'catalog.json'))
 batches=catalog['batches']
 
+@lru_cache(maxsize=1)
+def ruby_index():
+    data=json.loads(read(ROOT/'ruby.json'),object_pairs_hook=unique)
+    entries=data['entries']
+    if (data['baseline']!=catalog['baseline'] or len(entries)!=220
+            or sum(e['protected'] for e in entries.values())!=catalog['counts']['protected']
+            or len(data['links'])!=623):
+        raise ValueError('原作标注索引与校对基线不一致')
+    for uid,e in entries.items():
+        if (not e['text'] or not e['ruby'] or '【'+e['text']+'】' not in e['excerpt']
+                or e['kind']!=('数字' if e['ruby'].isnumeric() else '原作读音')):
+            raise ValueError('原作标注记录异常 '+uid)
+    return data
+
+
+def ruby_marks(task):
+    """Position-specific only. Never infer a reading by searching for the same word."""
+    index=ruby_index()
+    marks=[]
+    for field, start, ref, offset, size in index['links'].get(task['id'], ()):
+        entry=index['entries'][ref]
+        fragment=entry['text'][offset:offset+size]
+        if (field not in ('prev','context','next') or min(start,offset)<0 or size<1
+                or len(fragment)!=size or task[field][start:start+size]!=fragment):
+            raise ValueError('原作标注位置不符 '+task['id'])
+        if field=='context':
+            left=task[field].index('【'+task['target']+'】')
+            if start < left+len(task['target'])+2 and start+size > left:
+                raise ValueError('目标与原作标注重叠 '+task['id'])
+        marks.append(dict(ref=ref,field=field,start=start,visible=fragment,
+                          text=entry['text'],ruby=entry['ruby'],kind=entry['kind']))
+    return marks
+
+
+def display_task(task):
+    row=dict(task)
+    row['original_ruby']=ruby_marks(task)
+    for mark in reversed(row['original_ruby']):
+        field=mark['field']
+        end=mark['start']+len(mark['visible'])
+        label='原作数字' if mark['kind']=='数字' else '原作'
+        prefix=mark['text']+'＝' if mark['visible']!=mark['text'] else ''
+        row[field]=row[field][:end]+'《'+label+'·'+prefix+mark['ruby']+'》'+row[field][end:]
+    return row
+
+
 def result(key):
-    return ROOT/'results'/f'review-{key}.jsonl'
+    return ROOT/'round1/results'/f'review-{key}.jsonl'
 
 def tasks(key):
     if key not in batches:
@@ -95,7 +142,7 @@ def review_page(key, items):
     for uid in pending[:20]:
         t = items[uid][0]
         row = {k: t[k] for k in ('id','target','old','prev','context','next','count')}
-        print(json.dumps(row, ensure_ascii=False, separators=(',', ':')))
+        print(json.dumps(display_task(row), ensure_ascii=False, separators=(',', ':')))
     return True
 
 def run_assignment(action, specs):
@@ -126,7 +173,7 @@ def show_context(specs, unsure, uid):
                 continue
             if unsure and checked[rid]['decision'] != 'unsure':
                 continue
-            print(json.dumps(dict(batch=key, **t), ensure_ascii=False))
+            print(json.dumps(dict(batch=key, **display_task(t)), ensure_ascii=False))
             found += 1
     if uid and not found:
         raise ValueError('指定批次中没有编号 ' + uid)
@@ -135,7 +182,7 @@ def show_context(specs, unsure, uid):
 def archive():
     ds={}
     for name,expected in [('DS500',500),('DS10000',10000)]:
-        rows=records(ROOT/'deepseek'/(name+'.jsonl'))
+        rows=records(ROOT/'round1/archive'/(name+'.jsonl'))
         if len(rows)!=expected: raise ValueError(name+' 数量有误')
         for r in rows:
             if r['id'] in ds: raise ValueError('重复编号 '+r['id'])
@@ -160,7 +207,7 @@ def verify(on_result=None, on_archive=None):
         raise ValueError('语境目录与清单不一致')
     neighbors = 0
     prior=archive()
-    flags=records(ROOT/'deepseek/flags.jsonl')
+    flags=records(ROOT/'round1/archive/flags.jsonl')
     highest={r['id'] for r in flags}
     if len(flags)!=len(highest) or not highest<=prior.keys():
         raise ValueError('优先复核表异常')
@@ -170,13 +217,15 @@ def verify(on_result=None, on_archive=None):
         check_batch(key,digest,False)
         ts=records(ROOT/'tasks'/(key+'.jsonl'))
         items={t['id']:(t,None) for t in ts}
-        validate(items,read(ROOT/'deepseek'/f'pilot-{key}.jsonl'))
+        validate(items,read(ROOT/'round1/archive'/f'pilot-{key}.jsonl'))
         seen.update(items)
         counts['pilot']+=len(items)
     if {x.stem for x in (ROOT/'queue').glob('*.jsonl')}!=set(batches):
         raise ValueError('目录与清单不一致')
     for key in batches:
         items=review_items(key, hashes)
+        for uid in ruby_index()['links'].keys() & items.keys():
+            ruby_marks(items[uid][0])
         neighbors += sum(bool(t['prev'] and t['next']) for t,_ in items.values())
         if seen.intersection(items): raise ValueError('重复派发 '+key)
         seen.update(items)
@@ -195,9 +244,11 @@ def verify(on_result=None, on_archive=None):
             on_archive(key,items,archived)
     counts['protected']=catalog['counts']['protected']
     counts['all']=sum(counts.values())
+    if not ruby_index()['links'].keys() <= seen:
+        raise ValueError('原作标注索引中存在未知任务')
     if prior or dict(counts)!=catalog['counts']:
         raise ValueError('覆盖范围有差异')
-    for path in (ROOT/'results').glob('review-*.jsonl'):
+    for path in (ROOT/'round1/results').glob('review-*.jsonl'):
         if path.stem[7:] not in {*batches,'A','B'}:raise ValueError('未知结果文件 '+path.name)
     print('OK',len(batches),'batches',len(seen)-counts['pilot'],'tasks with context,',
           neighbors,'with both neighbors',counts)

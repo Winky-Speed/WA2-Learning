@@ -23,9 +23,9 @@ def main(work):
         for m in mark.finditer(row.split('\t')[-1]):
             variants[m[1]].add(m[3])
     prior={}
-    flags={r['id'] for r in lines(PF/'deepseek/flags.jsonl')}
+    flags={r['id'] for r in lines(PF/'round1/archive/flags.jsonl')}
     for k in ['A','B','DS500','DS10000']:
-        path=PF/(f'results/review-{k}.jsonl' if len(k)==1 else f'deepseek/{k}.jsonl')
+        path=PF/(f'round1/results/review-{k}.jsonl' if len(k)==1 else f'round1/archive/{k}.jsonl')
         for r in lines(path):
             key=r['id'].split('-')[-1]
             assert key not in prior

@@ -14,14 +14,14 @@ class ReviewFlow(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         source = Path(__file__).resolve().parent
-        for d in ('queue', 'context', 'results'):
-            (self.root/d).mkdir()
-        for name in ('check.py', 'jobs.py', 'catalog.json', 'context/sha256.json'):
+        for d in ('queue', 'context', 'round1/results'):
+            (self.root/d).mkdir(parents=True)
+        for name in ('check.py', 'jobs.py', 'catalog.json', 'ruby.json', 'context/sha256.json'):
             shutil.copy(source/name, self.root/name)
         for key in ('C930', 'C931'):
             for d in ('queue', 'context'):
                 shutil.copy(source/d/(key+'.jsonl'), self.root/d)
-        self.path = self.root/'results/review-C930.jsonl'
+        self.path = self.root/'round1/results/review-C930.jsonl'
 
     def cli(self, *args, ok=True):
         proc = subprocess.run([sys.executable, '-B', '-X', 'utf8', 'jobs.py', *args],
@@ -68,7 +68,7 @@ class ReviewFlow(unittest.TestCase):
             self.assertIn(rows[0]['id'], self.cli('next','C930',ok=False))
         (self.root/'context/C931.jsonl').write_text('', encoding='utf8')
         self.assertIn('语境文件已改变', self.cli('next','C931',ok=False))
-        self.assertFalse((self.root/'results/review-C931.jsonl').exists())
+        self.assertFalse((self.root/'round1/results/review-C931.jsonl').exists())
 
 
 if __name__ == '__main__':

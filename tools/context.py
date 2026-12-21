@@ -25,11 +25,12 @@ import jobs
 MARK = re.compile(r'\[([^|]+)\|([^/]+)/([^\]]+)\]')
 
 
-def pages(work):
+def pages(work, *, raw=None):
     data = gzip.decompress((work / 'stage1.gz').read_bytes())
     if hashlib.sha256(data).hexdigest() != jobs.catalog['baseline']:
         raise ValueError('stage1.gz 与任务基线不符')
-    raw = json.loads((work / 'raw.json').read_text('utf8'))
+    if raw is None:
+        raw = json.loads((work / 'raw.json').read_text('utf8'))
     records, texts = {}, []
     for line, (chapter, seq, mode, _, _) in zip(data.decode().splitlines(), raw, strict=True):
         ch, n, _, value = line.split('\t')

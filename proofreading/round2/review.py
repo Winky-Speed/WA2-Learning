@@ -1,4 +1,4 @@
-"""Independent second pass. Only the explicit compare command opens first-pass answers."""
+"""Second pass over first-pass readings, using the original text and its authored ruby."""
 import argparse
 from collections import Counter
 import json
@@ -81,38 +81,61 @@ def category(first, second):
     return '一致' if (first['new'] or first['old']) == (second['new'] or second['old']) else '分歧'
 
 
-def compare(key, items, checked, archive):
+def first_pass(key, items, archive):
     if jobs.result(key).is_file():
-        first = jobs.validate(items, jobs.read(jobs.result(key)), pilot=False)
-    elif key.startswith('K'):
-        first = jobs.validate(items, '\n'.join(json.dumps(archive[uid]) for uid in items), pilot=False)
-    else:
-        raise ValueError('缺少第一轮结果 ' + key)
+        return jobs.validate(items, jobs.read(jobs.result(key)), pilot=False)
+    if key.startswith('K'):
+        return jobs.validate(items, '\n'.join(json.dumps(archive[uid]) for uid in items), pilot=False)
+    raise ValueError('缺少第一轮结果 ' + key)
+
+
+def candidates(items, first):
+    # Round two compares against the proposed reading. A previous unsure has
+    # no approved reading, so show the original candidate explicitly as unconfirmed.
+    return {uid: (dict(task, old=first[uid]['new'] or first[uid]['old']), loc)
+            for uid, (task, loc) in items.items()}
+
+
+def question(key, i, task, prior):
+    first = {k: prior[k] for k in ('id','old','decision','new','reason')}
+    return dict(pos=f'{key}-{i}', **jobs.display_task(task), first=first)
+
+
+def compare(key, items, checked, first):
     for i, (uid, second) in enumerate(checked.items(), 1):
         state = category(first[uid], second)
         if state != '一致':
-            fields = ('decision', 'new', 'reason')
-            print(json.dumps(dict(pos=f'{key}-{i}', state=state, **items[uid][0],
-                                  first={k: first[uid][k] for k in fields},
+            fields = ('old', 'decision', 'new', 'reason')
+            print(json.dumps(dict(**question(key, i, items[uid][0], first[uid]), state=state,
                                   second={k: second[k] for k in fields}), ensure_ascii=False))
 
 
 def main():
-    parser = argparse.ArgumentParser(description='第二轮独立校对')
-    parser.add_argument('action', choices=['next', 'save', 'check', 'compare'])
-    parser.add_argument('batch', nargs='+')
+    parser = argparse.ArgumentParser(description='按原文和第一轮完整判断进行第二轮复核')
+    parser.add_argument('action', choices=['next', 'save', 'check', 'compare', 'ruby'])
+    parser.add_argument('batch', nargs='*')
     args = parser.parse_args()
+    if args.action == 'ruby':
+        if args.batch:
+            parser.error('ruby 显示全部原作标注，不需批号')
+        for ref, entry in jobs.ruby_index()['entries'].items():
+            print(json.dumps(dict(ref=ref, **entry), ensure_ascii=False))
+        return
+    if not args.batch:
+        parser.error('请指定批次')
     keys = jobs.select_batches(args.batch)
     hashes = jobs.context_hashes()
     if args.action == 'save':
         if len(keys) != 1:
             parser.error('save 只接受一个批号')
-        key = next(iter(keys))
-        save(key, jobs.review_items(key, hashes), sys.stdin.read().splitlines())
     total = Counter()
-    archive = jobs.archive() if args.action == 'compare' and any(k.startswith('K') for k in keys) else {}
+    archive = jobs.archive() if any(k.startswith('K') for k in keys) else {}
     for key in keys:
-        items = jobs.review_items(key, hashes)
+        original = jobs.review_items(key, hashes)
+        first = first_pass(key, original, archive)
+        items = candidates(original, first)
+        if args.action == 'save':
+            save(key, items, sys.stdin.read().splitlines())
         if args.action in ('next', 'save'):
             todo = page(key, items)
             if not todo:
@@ -120,12 +143,12 @@ def main():
             print(f'{key} 本页 {len(todo)} 条，写入 round2/results/{result(key).name}', file=sys.stderr)
             for i, uid in todo:
                 task = items[uid][0]
-                print(json.dumps(dict(pos=f'{key}-{i}', **task), ensure_ascii=False, separators=(',', ':')))
+                print(json.dumps(question(key, i, task, first[uid]), ensure_ascii=False, separators=(',', ':')))
             return
         checked = read_batch(key, items)
         total.update(row['decision'] for row in checked.values())
         if args.action == 'compare':
-            compare(key, items, checked, archive)
+            compare(key, items, checked, first)
     if args.action in ('next', 'save'):
         print('指定批次均已完成，请运行 review.py check。', file=sys.stderr)
     else:

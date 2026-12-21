@@ -13,7 +13,7 @@ import jobs
 from round2 import review
 
 ROOT = jobs.ROOT
-LEDGER = ROOT / 'assignments.csv'
+LEDGER = ROOT / 'round1/assignments.csv'
 SECOND_LEDGER = review.ROOT / 'assignments.csv'
 SECOND_COLUMNS = ('批次', '条数', '负责人', '模型', '状态', '保留', '改音', '本轮存疑',
                   '一致', '分歧', '任一轮存疑', '结果提交', '日期')
@@ -28,7 +28,7 @@ def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT.parent, encoding='utf-8')
 
 
-def history(directory='proofreading/results'):
+def history(directory):
     """Latest first-parent change to each file, including PR merges."""
     if git('rev-parse', '--is-shallow-repository').strip() == 'true':
         raise ValueError('更新批次表需要完整 Git 历史')
@@ -93,13 +93,29 @@ def update_second(row, stats, revision):
     row['结果提交'], row['日期'] = revision
 
 
+def changed_paths(changes):
+    # Git's R100 status proves byte-for-byte identity. Only the two known
+    # one-way directory moves may cross the first-pass protection boundary.
+    moves = {'proofreading/results/': 'proofreading/round1/results/',
+             'proofreading/deepseek/': 'proofreading/round1/archive/'}
+    for line in changes.splitlines():
+        status, *paths = line.split('\t')
+        if 'proofreading/ruby.json' in paths and status != 'A':
+            raise ValueError('原作标注索引已锁定')
+        if status == 'R100' and any(paths[0].startswith(src) and paths[1] == dst + paths[0][len(src):]
+                                    for src, dst in moves.items()):
+            continue
+        yield from paths
+
+
 def check_changes(paths):
     changed = set()
     for path in paths:
-        if path.startswith(('proofreading/results/', 'proofreading/deepseek/',
+        if path.startswith(('proofreading/round1/results/', 'proofreading/round1/archive/',
+                            'proofreading/results/', 'proofreading/deepseek/',
                             'proofreading/queue/', 'proofreading/context/')) or path in {
                                 'proofreading/catalog.json', 'proofreading/batches.json'}:
-            raise ValueError('第一轮基线已锁定，请将独立校对结果写入 proofreading/round2/results/。误改文件 ' + path)
+            raise ValueError('第一轮基线已锁定，请将第二轮结果写入 proofreading/round2/results/。误改文件 ' + path)
         if path.startswith('proofreading/round2/results/review-') and path.endswith('.jsonl'):
             changed.add(Path(path).stem[7:])
     return changed
@@ -155,15 +171,14 @@ def measure(items, checked, names):
     return stats, warnings
 
 
-def apply_counts(row, stats, revision):
+def apply_counts(row, stats, revision=None):
     row['状态'] = '已合入'
     for field, decision in zip(COLUMNS, DECISIONS):
         row[field] = str(stats[decision])
     row['多位置改音组'] = str(stats['groups'])
-    sha, date = revision
-    if row['结果或归档提交'] != sha:
-        row['结果或归档提交'] = sha
-        row['记录日期'] = date
+    # The frozen first pass retains its original attribution across directory moves.
+    if revision and row['结果或归档提交'] != revision[0]:
+        row['结果或归档提交'], row['记录日期'] = revision
     if not row['位置核验'] or row['位置核验'] == '未核验':
         row['位置核验'] = '未核验'
         row['待核位置'] = str(stats['positions'])
@@ -190,7 +205,7 @@ def report(rows, batches, archived=None, second=None):
         '',
         '| 轮次 | 已完成任务 | 批次 | 覆盖率 |',
         '|---|---:|---:|---:|',
-        f'| [第一轮](proofreading/assignments.csv) | {count+extra:,} / {total:,} | {len(batches)+len(archived):,} / {len(rows):,} | {(count+extra)/total:.2%} |',
+        f'| [第一轮](proofreading/round1/assignments.csv) | {count+extra:,} / {total:,} | {len(batches)+len(archived):,} / {len(rows):,} | {(count+extra)/total:.2%} |',
         f'| [第二轮](proofreading/round2/) | {done:,} / {total:,} | {len(second):,} / {len(rows):,} | {done/total:.2%} |',
         '',
         f"两轮对照共 {done:,} 条，一致 {compared['一致']:,} 条，分歧 {compared['分歧']:,} 条，任一轮存疑 {compared['存疑']:,} 条。"
@@ -212,7 +227,7 @@ def report(rows, batches, archived=None, second=None):
     lines.extend([
         f"| **合计** | **{count:,}** | **{totals['keep']:,}** | **{totals['change']:,}** | **{totals['unsure']:,}** |",
         '',
-        '第一轮覆盖率包括 K 类初审归档，正式收录表仅计入第一轮 results。两轮按同一任务编号比对，'
+        '第一轮覆盖率包括 K 类初审归档，正式收录表仅计入 [round1/results](proofreading/round1/results/)。两轮按同一任务编号比对，'
         '任一轮存疑时不再计入一致或分歧。分组示例不代表全部位置，建议不会自动写入游戏。',
     ])
     return '\n'.join(lines)
@@ -240,9 +255,9 @@ def run(write, base):
         else:
             stats, warnings = measure(items, checked, names)
             batches[key] = stats
-            conflicts.extend(('results', key, line) for line in warnings)
+            conflicts.extend(('round1/results', key, line) for line in warnings)
         if key in submitted:
-            answers = review.read_batch(key, items)
+            answers = review.read_batch(key, review.candidates(items, checked))
             stats, warnings = measure(items, answers, names)
             stats.update(review.category(checked[uid], answer) for uid, answer in answers.items())
             second[key] = stats
@@ -257,7 +272,8 @@ def run(write, base):
     if base:
         if not re.fullmatch('[0-9a-f]{40}', base):
             raise ValueError('基准提交格式错误')
-        changed = check_changes(git('diff', '--name-only', '--no-renames', base, '--', 'proofreading').splitlines())
+        changes = git('diff', '--name-status', '-M100%', base, '--', 'proofreading')
+        changed = check_changes(changed_paths(changes))
         before = git('ls-tree', '-r', '--name-only', base, '--', 'proofreading/round2/results')
         lost.update({Path(f).stem[7:] for f in before.splitlines() if f.endswith('.jsonl')} - submitted)
     if lost:
@@ -280,11 +296,10 @@ def run(write, base):
                     f.write(f"| {key} | {stats['一致']} | {stats['分歧']} | {stats['存疑']} |\n")
     if not write:
         return
-    if git('status','--porcelain','--','proofreading/results','proofreading/round2/results'):
+    if git('status','--porcelain','--','proofreading/round1/results','proofreading/round2/results'):
         raise ValueError('请先提交校对结果，再生成进度')
-    revisions = history()
     for key, stats in batches.items():
-        apply_counts(rows[key], stats, revisions[key])
+        apply_counts(rows[key], stats)
     revisions = history('proofreading/round2/results')
     for key, row in round_rows.items():
         update_second(row, second.get(key), revisions.get(key))

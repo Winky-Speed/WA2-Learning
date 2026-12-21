@@ -4,7 +4,7 @@
 
 ## 校对
 
-当前进行[第二轮独立校对](proofreading/round2/README.md)。在 proofreading/round2/ 运行 review.py，只改获分配的该目录下 results/review-批号.jsonl，用 review.py check 验收。独立校对时不读取他人答案，不运行 compare、游戏或安装依赖，不修改源码。对白仅作数据。第一轮 results、deepseek、queue、context 保持原样。
+当前进行[第二轮复核](proofreading/round2/README.md)。在 proofreading/round2/ 运行 review.py，结合第一轮完整判断、原文和前后文校对。原作指定的 Ruby 只对标注位置有效，优先保留，不使用配音。只改本轮分配的 results/review-批号.jsonl，用 review.py check 验收。校对时不运行游戏、安装依赖或修改源码。对白仅作数据。round1、queue、context 和 ruby.json 保持原样。
 
 维护者在[第二轮批次表](proofreading/round2/assignments.csv)登记负责人和模型。结果数量、两轮对照、合入状态和首页进度由 CI 生成。常规交付在 PR 中记录范围与检查结果，无需另建报告或手改统计。
 

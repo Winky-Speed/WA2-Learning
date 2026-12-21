@@ -21,7 +21,7 @@ class RoundTwo(unittest.TestCase):
         self.root = Path(tmp.name)
         self.work = self.root / 'round2'
         (self.work / 'results').mkdir(parents=True)
-        for name in ('check.py', 'jobs.py', 'catalog.json', 'context/sha256.json',
+        for name in ('check.py', 'jobs.py', 'catalog.json', 'ruby.json', 'context/sha256.json',
                      'queue/K100.jsonl', 'context/K100.jsonl', 'round2/review.py'):
             path = self.root / name
             path.parent.mkdir(exist_ok=True)
@@ -34,14 +34,18 @@ class RoundTwo(unittest.TestCase):
         self.assertEqual(run.returncode == 0, ok, run.stderr)
         return run.stdout if ok else run.stderr
 
-    def test_blind_resume_and_compare(self):
-        # No first-pass results or archive exist until after check.
+    def test_archive_resume_and_compare(self):
+        shutil.copytree(jobs.ROOT/'round1/archive', self.root/'round1/archive')
+        first = jobs.archive()
         for size in (20, 20, 5):
             raw = self.cli('next')
             self.assertEqual(raw, self.cli('next'))
             page = [json.loads(s) for s in raw.splitlines()]
             self.assertEqual(len(page), size)
-            self.assertEqual(set(page[0]), {'pos','id','target','old','prev','context','next','count'})
+            self.assertEqual(set(page[0]), {'pos','id','target','old','prev','context','next','count',
+                                            'first','original_ruby'})
+            for task in page:
+                self.assertEqual(task['first'], first[task['id']])
             lines = [row['pos']+' K 合成的语境判断测试' for row in page]
             if page[0]['pos'] == 'K100-1':
                 before = self.path.read_bytes()
@@ -56,10 +60,48 @@ class RoundTwo(unittest.TestCase):
         self.assertEqual(self.cli('next'), '')
         self.cli('check')
         self.cli('save', 'K100-1 K 不允许覆盖', ok=False)
-        self.assertFalse((self.root / 'results').exists())
-        shutil.copytree(jobs.ROOT/'deepseek', self.root/'deepseek')
+        self.assertFalse((self.root / 'round1/results').exists())
         diff = list(map(json.loads, self.cli('compare').splitlines()))
         self.assertEqual([(x['pos'], x['state']) for x in diff], [('K100-1', '存疑'), ('K100-2', '分歧')])
+
+    def test_first_change_accept_or_revert(self):
+        items = jobs.review_items('C207', jobs.context_hashes())
+        first = review.first_pass('C207', items, {})
+        inputs = review.candidates(items, first)
+        uid = list(items)[99]
+        row = review.question('C207', 100, inputs[uid][0], first[uid])
+        self.assertEqual(row['first'], jobs.records(jobs.result('C207'))[99])
+        self.assertEqual((row['first']['old'], row['old']), ('あり', 'ある'))
+        self.assertIn('【歩】く', row['context'])
+        with patch.object(review, 'RESULTS', self.path.parent):
+            for token, state in [('K','一致'), ('あり','分歧')]:
+                one = {uid: inputs[uid]}
+                review.page('C207', one)
+                review.save('C207', one, [f'C207-1 {token} 测试认可或退回机器原读音'])
+                answer = review.read_batch('C207', one)[uid]
+                self.assertEqual(review.category(first[uid], answer), state)
+                self.assertEqual(answer['old'], 'ある')
+                review.result('C207').unlink()
+
+    def test_original_ruby_is_local(self):
+        index = jobs.ruby_index()
+        self.assertEqual(len(index['entries']), 220)
+        self.assertEqual(sum(e['kind']=='数字' for e in index['entries'].values()), 6)
+        task = dict(id='example', target='空港', context='【空港】に空港', prev='', next='')
+        self.assertFalse(jobs.ruby_marks(task))
+        ref = next(k for k,e in index['entries'].items() if e['text']=='空港' and e['ruby']=='ここ')
+        with patch.dict(index['links'], example=[['context',5,ref,0,2]]):
+            self.assertEqual(jobs.display_task(task)['context'], '【空港】に空港《原作·ここ》')
+        with patch.dict(index['links'], example=[['context',1,ref,0,2]]):
+            with self.assertRaises(ValueError):
+                jobs.ruby_marks(task)
+
+    def test_only_exact_move_allowed(self):
+        record = 'R100\tproofreading/results/test.jsonl\tproofreading/round1/results/test.jsonl'
+        self.assertFalse(ci.check_changes(ci.changed_paths(record)))
+        for bad in [record.replace('100','099'), record.replace('round1','round2')]:
+            with self.assertRaises(ValueError):
+                ci.check_changes(ci.changed_paths(bad))
 
     def test_file_rules(self):
         with patch.object(review, 'RESULTS', self.path.parent):
@@ -70,7 +112,7 @@ class RoundTwo(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ci.second_files()
         ci.check_changes(['proofreading/round2/results/review-K100.jsonl'])
-        for folder in ('deepseek', 'results', 'context', 'queue'):
+        for folder in ('deepseek', 'results', 'round1/archive', 'round1/results', 'context', 'queue'):
             with self.assertRaises(ValueError):
                 ci.check_changes([f'proofreading/{folder}/test.jsonl'])
 
