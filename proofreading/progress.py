@@ -10,9 +10,13 @@ import subprocess
 import sys
 
 import jobs
+from round2 import review
 
 ROOT = jobs.ROOT
 LEDGER = ROOT / 'assignments.csv'
+SECOND_LEDGER = review.ROOT / 'assignments.csv'
+SECOND_COLUMNS = ('批次', '条数', '负责人', '模型', '状态', '保留', '改音', '本轮存疑',
+                  '一致', '分歧', '任一轮存疑', '结果提交', '日期')
 README = ROOT.parent / 'README.md'
 START = '<!-- wa2-progress:start -->'
 END = '<!-- wa2-progress:end -->'
@@ -24,17 +28,17 @@ def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT.parent, encoding='utf-8')
 
 
-def history():
+def history(directory='proofreading/results'):
     """Latest first-parent change to each file, including PR merges."""
     if git('rev-parse', '--is-shallow-repository').strip() == 'true':
         raise ValueError('更新批次表需要完整 Git 历史')
     log = git('log', '--first-parent', '--diff-merges=first-parent', '--no-renames',
-              '--format=@%H %cs', '--name-only', '--', 'proofreading/results')
+              '--format=@%H %cs', '--name-only', '--', directory)
     commits = {}
     for line in log.splitlines():
         if line.startswith('@'):
             sha, date = line[1:].split()
-        elif line.startswith('proofreading/results/review-'):
+        elif line.startswith(directory + '/review-'):
             commits.setdefault(Path(line).stem[7:], (sha[:7], date))
     return commits
 
@@ -58,6 +62,62 @@ def read_ledger():
     if by_key.keys() != jobs.batches.keys():
         raise ValueError('批次表缺少 ' + ', '.join(sorted(jobs.batches.keys() - by_key.keys())))
     return by_key
+
+
+def second_ledger():
+    with SECOND_LEDGER.open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != list(SECOND_COLUMNS):
+            raise ValueError('第二轮批次表列名异常')
+        rows = {}
+        for row in reader:
+            key = row['批次']
+            if (key not in jobs.batches or key in rows or None in row or None in row.values()
+                    or row['条数'] != str(jobs.batches[key][0])):
+                raise ValueError('第二轮批次或条数异常 ' + str(key))
+            rows[key] = row
+    if rows.keys() != jobs.batches.keys():
+        raise ValueError('第二轮批次表缺少批号')
+    return rows
+
+
+def update_second(row, stats, revision):
+    if stats is None:
+        row['状态'] = '已分配' if row['负责人'].strip() else '待分配'
+        for col in SECOND_COLUMNS[5:]:
+            row[col] = ''
+        return
+    row['状态'] = '已合入'
+    for col, metric in zip(SECOND_COLUMNS[5:11], (*DECISIONS, '一致', '分歧', '存疑')):
+        row[col] = str(stats[metric])
+    row['结果提交'], row['日期'] = revision
+
+
+def check_changes(paths):
+    changed = set()
+    for path in paths:
+        if path.startswith(('proofreading/results/', 'proofreading/deepseek/',
+                            'proofreading/queue/', 'proofreading/context/')) or path in {
+                                'proofreading/catalog.json', 'proofreading/batches.json'}:
+            raise ValueError('第一轮基线已锁定，请将独立校对结果写入 proofreading/round2/results/。误改文件 ' + path)
+        if path.startswith('proofreading/round2/results/review-') and path.endswith('.jsonl'):
+            changed.add(Path(path).stem[7:])
+    return changed
+
+
+def second_files():
+    keys = set()
+    if review.RESULTS.is_symlink():
+        raise ValueError('第二轮结果目录不能是符号链接')
+    for path in review.RESULTS.iterdir():
+        if path.name == '.gitkeep':
+            continue
+        key = path.stem[7:]
+        if (key not in jobs.batches or path != review.result(key)
+                or path.is_symlink() or not path.is_file()):
+            raise ValueError('第二轮结果文件名或类型无效 ' + path.name)
+        keys.add(key)
+    return keys
 
 
 def glossary(text):
@@ -109,7 +169,9 @@ def apply_counts(row, stats, revision):
         row['待核位置'] = str(stats['positions'])
 
 
-def report(rows, batches):
+def report(rows, batches, archived=None, second=None):
+    archived = archived or {}
+    second = second or {}
     totals = Counter()
     owners = defaultdict(Counter)
     for key, stats in batches.items():
@@ -120,10 +182,23 @@ def report(rows, batches):
     total = sum(int(row['条数']) for row in rows.values())
     filled = min(19, round(20 * count / total)) if count < total else 20
     bar = '█' * filled + '░' * (20 - filled)
+    extra = sum(archived.values())
+    compared = sum(second.values(), Counter())
+    done = sum(compared[d] for d in DECISIONS)
     lines = [
         '## 注音校对进度',
         '',
-        f'`{bar}` **{count / total:.2%}** · {count:,} / {total:,} 条 · {len(batches):,} / {len(rows):,} 批',
+        '| 轮次 | 已完成任务 | 批次 | 覆盖率 |',
+        '|---|---:|---:|---:|',
+        f'| [第一轮](proofreading/assignments.csv) | {count+extra:,} / {total:,} | {len(batches)+len(archived):,} / {len(rows):,} | {(count+extra)/total:.2%} |',
+        f'| [第二轮](proofreading/round2/) | {done:,} / {total:,} | {len(second):,} / {len(rows):,} | {done/total:.2%} |',
+        '',
+        f"两轮对照共 {done:,} 条，一致 {compared['一致']:,} 条，分歧 {compared['分歧']:,} 条，任一轮存疑 {compared['存疑']:,} 条。"
+        ' [第二轮批次表](proofreading/round2/assignments.csv)',
+        '',
+        '### 第一轮正式收录',
+        '',
+        f'`{bar}` **{count / total:.2%}** · {count:,} / {total:,} 条 · 另有 {extra:,} 条仅归档',
         '',
         '| 初审归属 | 已收录 | 保留 | 建议改音 | 存疑 |',
         '|---|---:|---:|---:|---:|',
@@ -137,8 +212,8 @@ def report(rows, batches):
     lines.extend([
         f"| **合计** | **{count:,}** | **{totals['keep']:,}** | **{totals['change']:,}** | **{totals['unsure']:,}** |",
         '',
-        '按已收录的正式校对结果统计，初审归属来自批次表。试校和仅归档的记录不计入。'
-        '收录后仍需按语境复核，改音建议不会自动写入游戏。',
+        '第一轮覆盖率包括 K 类初审归档，正式收录表仅计入第一轮 results。两轮按同一任务编号比对，'
+        '任一轮存疑时不再计入一致或分歧。分组示例不代表全部位置，建议不会自动写入游戏。',
     ])
     return '\n'.join(lines)
 
@@ -152,47 +227,79 @@ def replace_section(text, body):
 def run(write, base):
     rows = read_ledger()
     names = glossary(jobs.read(ROOT/'GLOSSARY.md'))
+    round_rows = second_ledger()
+    submitted = second_files()
+    archived = {}
+    second = {}
     batches = {}
     conflicts = []
 
-    def collect(key, items, checked):
-        stats, warnings = measure(items, checked, names)
-        batches[key] = stats
-        conflicts.extend((key, line) for line in warnings)
+    def collect(key, items, checked, *, archive=False):
+        if archive:
+            archived[key] = len(checked)
+        else:
+            stats, warnings = measure(items, checked, names)
+            batches[key] = stats
+            conflicts.extend(('results', key, line) for line in warnings)
+        if key in submitted:
+            answers = review.read_batch(key, items)
+            stats, warnings = measure(items, answers, names)
+            stats.update(review.category(checked[uid], answer) for uid, answer in answers.items())
+            second[key] = stats
+            conflicts.extend(('round2/results', key, line) for line in warnings)
 
-    jobs.verify(on_result=collect)
+    jobs.verify(on_result=collect, on_archive=lambda *args: collect(*args, archive=True))
+    if batches.keys() | archived.keys() != jobs.batches.keys():
+        raise ValueError('第一轮基线不完整')
+    lost = {k for k, row in round_rows.items() if row['状态'] == '已合入'} - submitted
     missing = {k for k, row in rows.items() if row['状态'] == '已合入'} - batches.keys()
+    changed = set()
     if base:
         if not re.fullmatch('[0-9a-f]{40}', base):
             raise ValueError('基准提交格式错误')
-        before = git('ls-tree', '-r', '--name-only', base, '--', 'proofreading/results')
-        previous = {Path(f).stem[7:] for f in before.splitlines() if f.endswith('.jsonl')}
-        missing.update(previous - batches.keys() - {'A', 'B'})
+        changed = check_changes(git('diff', '--name-only', '--no-renames', base, '--', 'proofreading').splitlines())
+        before = git('ls-tree', '-r', '--name-only', base, '--', 'proofreading/round2/results')
+        lost.update({Path(f).stem[7:] for f in before.splitlines() if f.endswith('.jsonl')} - submitted)
+    if lost:
+        raise ValueError('第二轮已收录结果缺失 ' + ', '.join(sorted(lost)))
     if missing:
         raise ValueError('已收录结果缺失 ' + ', '.join(sorted(missing)))
-    for key, line in conflicts[:25]:
-        print(f'::warning file=proofreading/results/review-{key}.jsonl,line={line}::专名表读音不同，请核实指代和语境')
-    body = report(rows, batches)
+    for folder, key, line in conflicts[:25]:
+        print(f'::warning file=proofreading/{folder}/review-{key}.jsonl,line={line}::专名表读音不同，请核实指代和语境')
+    body = report(rows, batches, archived, second)
     new_readme = replace_section(README.read_text(encoding='utf-8'), body)
     print(body)
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
             title = '合并预览' if os.getenv('GITHUB_EVENT_NAME') == 'pull_request' else '当前版本'
             f.write(f'{title} · 专名读音待核对 {len(conflicts)} 处\n\n{body}\n')
+            if changed:
+                f.write('\n### 本次提交的第二轮结果\n\n| 批次 | 一致 | 分歧 | 任一轮存疑 |\n|---|---:|---:|---:|\n')
+                for key in sorted(changed & second.keys()):
+                    stats = second[key]
+                    f.write(f"| {key} | {stats['一致']} | {stats['分歧']} | {stats['存疑']} |\n")
     if not write:
         return
-    if git('status','--porcelain','--','proofreading/results'):
+    if git('status','--porcelain','--','proofreading/results','proofreading/round2/results'):
         raise ValueError('请先提交校对结果，再生成进度')
     revisions = history()
     for key, stats in batches.items():
         apply_counts(rows[key], stats, revisions[key])
+    revisions = history('proofreading/round2/results')
+    for key, row in round_rows.items():
+        update_second(row, second.get(key), revisions.get(key))
+    for path, data in [(README, new_readme.encode()), (LEDGER, csv_bytes(rows)),
+                       (SECOND_LEDGER, csv_bytes(round_rows))]:
+        if data != path.read_bytes():
+            path.write_bytes(data)
+
+
+def csv_bytes(rows):
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(next(iter(rows.values()))), lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows.values())
-    for path, data in [(README, new_readme.encode()), (LEDGER, buf.getvalue().encode('utf-8-sig'))]:
-        if data != path.read_bytes():
-            path.write_bytes(data)
+    return buf.getvalue().encode('utf-8-sig')
 
 
 if __name__ == '__main__':

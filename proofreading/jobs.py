@@ -76,8 +76,9 @@ def review_items(key, hashes):
         task.update(row)
     return items
 
-def init_result(key, items):
-    with result(key).open('x', encoding='utf8', newline='\n') as f:
+def init_result(key, items, *, destination=None):
+    path = result(key) if destination is None else destination
+    with path.open('x', encoding='utf8', newline='\n') as f:
         for uid, (t, _) in items.items():
             row = dict(id=uid, old=t['old'], decision='pending', new='', reason='')
             f.write(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -153,7 +154,7 @@ def validate_result(key,items,*,verbose=True):
         print(key,len(checked),summary(checked))
     return checked
 
-def verify(on_result=None):
+def verify(on_result=None, on_archive=None):
     hashes = context_hashes()
     if {x.stem for x in (ROOT/'context').glob('*.jsonl')} != set(batches):
         raise ValueError('语境目录与清单不一致')
@@ -182,7 +183,7 @@ def verify(on_result=None):
         counts[key[0]]+=sum(t['count'] for t,_ in items.values())
         if key[0] in 'RVK':
             rows=[prior.pop(uid) for uid in items]
-            validate(items,'\n'.join(json.dumps(r) for r in rows),pilot=False)
+            archived=validate(items,'\n'.join(json.dumps(r) for r in rows),pilot=False)
             for r in rows:
                 lane='R' if r['id'] in highest else {'change':'V','keep':'K'}[r['decision']]
                 if lane!=key[0]: raise ValueError('任务分组错误 '+key)
@@ -190,6 +191,8 @@ def verify(on_result=None):
             checked=validate_result(key,items,verbose=on_result is None)
             if on_result is not None:
                 on_result(key,items,checked)
+        elif key.startswith('K') and on_archive is not None:
+            on_archive(key,items,archived)
     counts['protected']=catalog['counts']['protected']
     counts['all']=sum(counts.values())
     if prior or dict(counts)!=catalog['counts']:

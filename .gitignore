@@ -22,6 +22,7 @@ stage1-review.json
 !/proofreading/tasks/A.jsonl
 !/proofreading/tasks/B.jsonl
 !/proofreading/results/review-*.jsonl
+!/proofreading/round2/results/review-*.jsonl
 !/proofreading/queue/*.jsonl
 !/proofreading/context/*.jsonl
 !/proofreading/deepseek/*.jsonl

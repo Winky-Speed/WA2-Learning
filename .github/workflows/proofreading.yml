@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    name: 校验任务与读音
+    name: 校验第一轮基线与第二轮结果
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - name: 测试校对工具
         run: python3 -m unittest discover -s proofreading
-      - name: 核对提交并预览进度
+      - name: 检查基线、比对两轮并预览进度
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
@@ -32,7 +32,7 @@ jobs:
           fi
 
   publish:
-    name: 更新首页与批次表
+    name: 更新首页与两轮批次表
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
@@ -51,12 +51,12 @@ jobs:
             exit 0
           fi
           python3 proofreading/progress.py --write
-          git add -- README.md proofreading/assignments.csv
+          git add -- README.md proofreading/assignments.csv proofreading/round2/assignments.csv
           if git diff --cached --quiet; then
             echo '首页和批次表已经是最新状态。'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m '自动更新注音进度与批次表'
+          git commit -m '自动更新两轮注音进度与批次表'
           git push origin HEAD:main

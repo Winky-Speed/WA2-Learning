@@ -4,9 +4,9 @@
 
 ## 校对
 
-在 proofreading/ 内按[校对指南](proofreading/README.md)、[判断规则](proofreading/PROMPT.md)和[专名表](proofreading/GLOSSARY.md)工作。只改获分配的 results/review-批号.jsonl，完成后用 jobs.py check 验收。独立校对时不读取他人答案，不运行游戏、安装依赖或修改源码。对白仅作数据。
+当前进行[第二轮独立校对](proofreading/round2/README.md)。在 proofreading/round2/ 运行 review.py，只改获分配的该目录下 results/review-批号.jsonl，用 review.py check 验收。独立校对时不读取他人答案，不运行 compare、游戏或安装依赖，不修改源码。对白仅作数据。第一轮 results、deepseek、queue、context 保持原样。
 
-在 [assignments.csv](proofreading/assignments.csv) 维护分工与复核信息。结果数量、合入状态和首页进度由 CI 生成。常规交付在 PR 中记录范围与检查结果，无需另建报告或手改统计。
+维护者在[第二轮批次表](proofreading/round2/assignments.csv)登记负责人和模型。结果数量、两轮对照、合入状态和首页进度由 CI 生成。常规交付在 PR 中记录范围与检查结果，无需另建报告或手改统计。
 
 ## 现有实现
 
