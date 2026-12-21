@@ -103,6 +103,47 @@ class RoundTwo(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ci.check_changes(ci.changed_paths(bad))
 
+    def test_locked_index(self):
+        path = self.root / 'ruby.json'
+        original = jobs.read(path)
+        ref = '1001/2/1'
+        uid = 'C-78e76022b7ff9bc8'
+        with patch.object(ci, 'ROOT', self.root), patch.object(ci, 'git', return_value=original):
+            ci.guard_ruby()
+            for edit in ('reading', 'remove', 'map', 'number'):
+                data = json.loads(original)
+                message = '空港.*ここ.*原作给定注音，不可修改.*1001/2/1'
+                if edit == 'reading':
+                    data['entries'][ref]['ruby'] = 'くうこう'
+                elif edit == 'remove':
+                    del data['entries'][ref]
+                elif edit == 'map':
+                    del data['links'][uid]
+                    message += '.*' + uid
+                else:
+                    data['entries']['3011/230/1']['ruby'] = 'きゅう'
+                    message = '苦.*９.*原作给定标记，不可修改'
+                path.write_text(json.dumps(data), encoding='utf8')
+                with self.assertRaisesRegex(jobs.OriginalRubyError, message):
+                    ci.guard_ruby()
+            path.unlink()
+            with self.assertRaises(jobs.OriginalRubyError):
+                ci.guard_ruby()
+
+    def test_nearby_target_stays_editable(self):
+        uid = 'C-78e76022b7ff9bc8'
+        items = jobs.review_items('C140', jobs.context_hashes())
+        self.assertEqual(items[uid][0]['target'], '着')
+        self.assertEqual(jobs.ruby_marks(items[uid][0])[0]['text'], '空港')
+        with patch.object(review, 'RESULTS', self.path.parent):
+            row = dict(id=uid, old='つ', decision='change', new='き', reason='仅测试相邻目标可编辑')
+            self.path.write_text(json.dumps(row), encoding='utf8')
+            self.assertEqual(review.read_batch('K100', {uid:items[uid]})[uid]['new'], 'き')
+            row['id'] = '1001/2/1'
+            self.path.write_text(json.dumps(row), encoding='utf8')
+            with self.assertRaisesRegex(jobs.OriginalRubyError, '空港.*ここ.*不可修改'):
+                review.read_batch('K100', {uid:items[uid]})
+
     def test_file_rules(self):
         with patch.object(review, 'RESULTS', self.path.parent):
             self.assertFalse(ci.second_files())

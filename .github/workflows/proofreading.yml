@@ -19,9 +19,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: 测试校对工具
-        run: python3 -m unittest discover -s proofreading
-      - name: 检查基线、比对两轮并预览进度
+      - name: 保护原作注音、检查基线并比对两轮结果
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
@@ -30,6 +28,8 @@ jobs:
           else
             python3 proofreading/progress.py
           fi
+      - name: 测试校对工具
+        run: python3 -m unittest discover -s proofreading
 
   publish:
     name: 更新首页与两轮批次表

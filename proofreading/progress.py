@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 import io
+import json
 import os
 from pathlib import Path
 import re
@@ -22,10 +23,43 @@ START = '<!-- wa2-progress:start -->'
 END = '<!-- wa2-progress:end -->'
 DECISIONS = ('keep', 'change', 'unsure')
 COLUMNS = ('最新保留', '最新改音', '最新存疑')
+# Original index imported from the local game scripts in cf8ac72. Read this
+# Git object even on manual runs, rather than trusting the file under review.
+RUBY_BLOB = 'b43ca16ad3861563f23592505f563718a203e63c'
 
 
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT.parent, encoding='utf-8')
+
+
+def guard_ruby():
+    original = git('cat-file', 'blob', RUBY_BLOB)
+    path = ROOT / 'ruby.json'
+    if path.is_symlink() or not path.is_file():
+        raise jobs.OriginalRubyError('原作标注索引 ruby.json 不可删除或替换，请恢复原文件。')
+    current = path.read_text(encoding='utf8')
+    if original == current:
+        return
+    trusted = json.loads(original)
+    try:
+        data = json.loads(current, object_pairs_hook=jobs.unique)
+    except ValueError as exc:
+        raise jobs.OriginalRubyError('原作标注索引不可修改，请恢复 ruby.json。') from exc
+    if isinstance(data, dict):
+        entries = data.get('entries')
+        links = data.get('links')
+        if isinstance(entries, dict):
+            for ref, entry in trusted['entries'].items():
+                if entries.get(ref) != entry:
+                    raise jobs.locked_ruby(ref, entry)
+        if isinstance(links, dict):
+            for uid, spans in trusted['links'].items():
+                if links.get(uid) != spans:
+                    for span in spans:
+                        if not isinstance(links.get(uid), list) or span not in links[uid]:
+                            ref = span[2]
+                            raise jobs.locked_ruby(ref, trusted['entries'][ref], uid)
+    raise jobs.OriginalRubyError('原作标注索引及位置映射不可修改，请恢复 ruby.json。')
 
 
 def history(directory):
@@ -100,8 +134,6 @@ def changed_paths(changes):
              'proofreading/deepseek/': 'proofreading/round1/archive/'}
     for line in changes.splitlines():
         status, *paths = line.split('\t')
-        if 'proofreading/ruby.json' in paths and status != 'A':
-            raise ValueError('原作标注索引已锁定')
         if status == 'R100' and any(paths[0].startswith(src) and paths[1] == dst + paths[0][len(src):]
                                     for src, dst in moves.items()):
             continue
@@ -240,6 +272,7 @@ def replace_section(text, body):
 
 
 def run(write, base):
+    guard_ruby()
     rows = read_ledger()
     names = glossary(jobs.read(ROOT/'GLOSSARY.md'))
     round_rows = second_ledger()
@@ -325,5 +358,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         run(args.write, args.base)
+    except jobs.OriginalRubyError as error:
+        print('::error title=原作注音保护::' + str(error).replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+        sys.exit(1)
     except (OSError, ValueError, KeyError, TypeError) as error:
         sys.exit(str(error))

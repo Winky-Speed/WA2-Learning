@@ -29,6 +29,18 @@ def ruby_index():
     return data
 
 
+class OriginalRubyError(ValueError):
+    """A protected annotation was changed or submitted as a review target."""
+
+
+def locked_ruby(ref, entry, uid=None):
+    kind = '标记' if entry['kind'] == '数字' else '注音'
+    location = f'原作位置 {ref}' + (f'，关联任务 {uid}' if uid else '')
+    return OriginalRubyError(
+        f"「{entry['text']}」的「{entry['ruby']}」是原作给定{kind}，不可修改（{location}）。"
+        "请保留该处原文和标注，只校对【】内未受保护的目标。")
+
+
 def ruby_marks(task):
     """Position-specific only. Never infer a reading by searching for the same word."""
     index=ruby_index()
@@ -38,11 +50,11 @@ def ruby_marks(task):
         fragment=entry['text'][offset:offset+size]
         if (field not in ('prev','context','next') or min(start,offset)<0 or size<1
                 or len(fragment)!=size or task[field][start:start+size]!=fragment):
-            raise ValueError('原作标注位置不符 '+task['id'])
+            raise locked_ruby(ref,entry,task['id'])
         if field=='context':
             left=task[field].index('【'+task['target']+'】')
             if start < left+len(task['target'])+2 and start+size > left:
-                raise ValueError('目标与原作标注重叠 '+task['id'])
+                raise locked_ruby(ref,entry,task['id'])
         marks.append(dict(ref=ref,field=field,start=start,visible=fragment,
                           text=entry['text'],ruby=entry['ruby'],kind=entry['kind']))
     return marks
@@ -100,9 +112,14 @@ def context_hashes():
 
 def contexts(key, items, hashes):
     text = read(ROOT/'context'/(key+'.jsonl'))
-    if hashlib.sha256(text.encode()).hexdigest() != hashes[key]:
-        raise ValueError('语境文件已改变 ' + key)
     rows = [json.loads(line, object_pairs_hook=unique) for line in text.splitlines()]
+    if hashlib.sha256(text.encode()).hexdigest() != hashes[key]:
+        # Diagnose affected original spans before the generic checksum error.
+        for row in rows:
+            uid = row['id']
+            if uid in items and uid in ruby_index()['links']:
+                ruby_marks({**items[uid][0], **row})
+        raise ValueError('语境文件已改变 ' + key)
     if [r['id'] for r in rows] != list(items):
         raise ValueError('语境编号或行序不匹配 ' + key)
     for row in rows:

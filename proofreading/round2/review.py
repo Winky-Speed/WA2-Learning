@@ -25,12 +25,22 @@ def read_batch(key, items, *, pending=False):
     path = result(key)
     if path.is_symlink():
         raise ValueError('结果不能是符号链接 ' + key)
+    text = jobs.read(path)
     try:
-        text = jobs.read(path)
         if len(text.splitlines()) != len(items):
             raise ValueError('每个目标须占一行，不得留空行')
         return jobs.validate(items, text, pilot=False, allow_pending=pending)
     except ValueError as exc:
+        # Protected source locations have no editable task ID.
+        entries = jobs.ruby_index()['entries']
+        for line in text.splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            ref = row.get('id') if isinstance(row, dict) else None
+            if isinstance(ref, str) and ref in entries:
+                raise jobs.locked_ruby(ref, entries[ref]) from exc
         raise ValueError(f'{key} {exc}') from exc
 
 
