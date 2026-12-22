@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT/'.local'
 WORK = OUT/'work'
 HASHES = json.loads((ROOT/'hashes.json').read_text('utf8'))
+ROUND1_SHA = 'd9fcc79351005a5061fbcf0b79bcb8f9dd8f7745c31ddbe6f31ddd7bfd45c25c'
 
 def sha(path):
     with path.open('rb') as stream:
@@ -27,7 +28,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('game',type=Path,help='WA2.exe or its folder')
     parser.add_argument('--check',action='store_true',help='only verify local input files')
-    parser.add_argument('--baseline',action='store_true',help='require original stage 1 annotation digest')
+    parser.add_argument('--baseline',action='store_true',help='build the original stage 1 data without AI corrections')
     parser.add_argument('--pilot',action='store_true',help='also create private A/B assignments')
     args=parser.parse_args()
     g=args.game.resolve()
@@ -54,14 +55,19 @@ def main():
         if file.suffix in {'.py','.cs','.c','.inc'}:
             shutil.copyfile(file,WORK/file.name)
     shutil.copyfile(ROOT/'proofreading/check.py',WORK/'proof_check.py')
+    if not args.baseline:
+        shutil.copyfile(ROOT/'src/round1.csv',WORK/'round1.csv')
     for step in ('latin.py','extract.py','dual.py','prepare.py','verify_script.py'):
         print('Running',step,flush=True)
-        python(step)
+        if args.baseline and step == 'prepare.py':
+            python(step, '--baseline')
+        else:
+            python(step)
     digest=sha(WORK/'build/WA2Text.dat')
-    if digest!=HASHES['WA2Text.dat']:
-        print('Annotation data differs from stage 1:',digest,flush=True)
-        if args.baseline: sys.exit('Baseline verification failed.')
-    else: print('Stage 1 annotation data identical.',flush=True)
+    edition = '第一阶段基线' if args.baseline else '第一轮 AI 精校'
+    if digest != (HASHES['WA2Text.dat'] if args.baseline else ROUND1_SHA):
+        sys.exit(f'{edition} 注音数据库校验失败，实际 SHA-256 为 {digest}')
+    print(edition, '注音数据库校验通过', digest, flush=True)
     cc=[str(zig),'cc','-target','x86-windows-gnu','-O2','-s','-fno-strict-aliasing']
     run(*cc,'-shared','text.c','-luser32','-o','build/WA2Text.dll')
     run(*cc,'layout_test.c','-luser32','-o','layout_test.exe')

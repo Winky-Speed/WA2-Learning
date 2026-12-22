@@ -16,6 +16,7 @@
 | src/pak.py / extract.py | 读取本地脚本，按章节和序号匹配中日文本 |
 | src/dual.py | Sudachi 分词、角色名、平假名与罗马音初稿 |
 | src/phase1.py | 第一阶段读音规则，保留作者指定的 ruby，处理跨记录续页 |
+| src/round1.py / round1.csv | 第一轮 AI 精校。按章节、句序和基线标注下标（从 0 起）应用修正，ID 对应校对任务。原作注音从本地脚本读取。 |
 | src/prepare.py / verify_script.py | 生成私有学习副本与字幕数据，独立按脚本逐条核对中日字节 |
 | src/text.c / backlog.inc / latin.inc / latin.py | 快捷键、原生绘制、历史回看、字形生成和排版 |
 | src/layout_test.c | 离线检查状态切换、分段、历史映射和排版 |

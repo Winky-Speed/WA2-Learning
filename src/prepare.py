@@ -47,7 +47,7 @@ def exe():
  assert [i.name for i in mod.DIRECTORY_ENTRY_IMPORT[-1].imports]==names
  (out/'WA2-Learn.exe').write_bytes(b)
  for f in ('d3d9.dll','d3dx9_43.dll'):shutil.copyfile(g/f,out/f)
-def lines():
+def lines(baseline=False):
  blob=bytearray()
  idx=[]
  rawiter=iter(json.loads((old/'raw.json').read_text('utf8')))
@@ -59,6 +59,10 @@ def lines():
   subprocess.run([sys.executable,'-X','utf8',str(base/'dual.py')],check=True)
  from phase1 import main as calibrate
  calibrate()
+ review=None
+ if not baseline:
+  from round1 import Round1
+  review=Round1(base)
  for line in gzip.open(base/'stage1.gz','rt',encoding='utf8'):
   s,i,c,t=line.rstrip('\n').split('\t')
   cn=bytes.fromhex(c)
@@ -87,6 +91,7 @@ def lines():
   right=len(visible)-len(visible.rstrip('\u3000'))
   t='\u3000'*left+t+'\u3000'*right
   assert re.sub(r'\[([^|]+)\|[^]]+\]',r'\1',t).replace('\x01','').rstrip('\n')==visible.rstrip('\n'),(last_key,repr(t[:30]),repr(visible[:30]))
+  if review: t=review.apply(last_key,t,source)
   jp=t.encode('cp932')
   ruby+=source.count('<R')
   body=source.encode('cp932')
@@ -94,11 +99,12 @@ def lines():
   assert len(s)<16 and len(jp)<4096 and len(cn)<1024
   idx.append((s.encode(),int(i),len(blob)))
   blob+=cn+b'\0'+jp+b'\0'+body+b'\0'
+ if review: review.verify()
  print('native readings',ruby,'Japanese controls',totals)
  data=struct.pack('<II',len(idx),len(blob))+b''.join(struct.pack('<16sII',*row) for row in sorted(idx))+blob
  (out/'WA2Text.dat').write_bytes(data)
  print('messages',len(idx),'size',len(data))
 if __name__=='__main__':
  exe()
- lines()
+ lines('--baseline' in sys.argv)
  print(out)

@@ -1,11 +1,19 @@
 """Progress generation must not overwrite editorial decisions."""
 from collections import Counter
+import hashlib
 import unittest
 
 import progress as ci
 
 
 class ProgressTests(unittest.TestCase):
+    def test_published_round1_positions(self):
+        # CI has no game files. Pin the exact table that passed the local build.
+        table = ci.ROOT.parent / 'src/round1.csv'
+        digest = hashlib.sha256(table.read_bytes()).hexdigest()
+        self.assertEqual(digest, 'c4fbb5bf6396f50e404264f0832138c6cbb457f7e789db68c0f628e56016d7db',
+                         '第一轮 AI 精校位置表已变更，请核实原作注音并重新验证本地构建')
+
     def test_section_idempotent(self):
         template = f'before\n{ci.START}\nold\n{ci.END}\nafter'
         result = ci.replace_section(template, 'new')
@@ -42,5 +50,6 @@ class ProgressTests(unittest.TestCase):
                 'K001': {'条数': '2', '初审方或拟初审方': '乙', '状态': '归档'}}
         body = ci.report(rows, {'C001': Counter(keep=1, change=1)})
         self.assertIn('50.00%', body)
+        self.assertIn('第一轮 AI 精校', body)
         self.assertIn('| 甲 | 2 | 1 | 1 | 0 |', body)
         self.assertNotIn('乙', body)
