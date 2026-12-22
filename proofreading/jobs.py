@@ -292,11 +292,21 @@ def main():
     if a.action=='verify': return verify()
     if a.action=='status':
         hashes = context_hashes()
+        prior = archive()
         for lane in 'RVCLK':
             keys=[k for k in batches if k.startswith(lane)]
-            done=[k for k in keys if result(k).exists()]
-            for k in done:validate(review_items(k,hashes),read(result(k)),pilot=False,allow_pending=True)
-            print(lane,'已创建结果文件',len(done),'/',len(keys),'下一份未创建',next((k for k in keys if k not in done),'无'))
+            done = archived = 0
+            for k in keys:
+                if result(k).exists():
+                    rows = validate(review_items(k,hashes),read(result(k)),pilot=False,allow_pending=True)
+                elif lane == 'K':
+                    items = review_items(k, hashes)
+                    rows = validate(items, '\n'.join(json.dumps(prior[uid]) for uid in items), pilot=False)
+                    archived += 1
+                else:
+                    continue
+                done += all(r['decision'] != 'pending' for r in rows.values())
+            print(lane, '第一轮已完成批次', done, '/', len(keys), '其中取自归档', archived)
         return
     if not key:p.error('需要提供批次编号，如 R001')
     items=review_items(key, context_hashes())

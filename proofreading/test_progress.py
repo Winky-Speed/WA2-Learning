@@ -34,12 +34,14 @@ class ProgressTests(unittest.TestCase):
         stats, warnings = ci.measure(items, results, names)
         self.assertEqual(warnings, [1])
         self.assertEqual(stats, Counter(change=1, unsure=1, groups=1, positions=2))
-        row = {'状态': '已预留', '备注': '手工核对', '复核方': '甲', '结果或归档提交': '', '位置核验': ''}
+        row = {'状态': '已预留', '备注': '手工核对', '复核方': '甲', '结果或归档提交': ''}
+        stats['applied'] = 1
         ci.apply_counts(row, stats, ('abcdef0', '2026-12-20'))
         self.assertEqual([row[c] for c in ci.COLUMNS], ['0', '1', '1'])
         self.assertEqual(row['状态'], '已合入')
-        self.assertEqual(row['待核位置'], '2')
-        row.update(位置核验='部分核验', 待核位置='1', 记录日期='2026-12-21')
+        self.assertEqual(row['多位置组涉及位置'], '2')
+        self.assertEqual(row['本版修正位置'], '1')
+        row.update(记录日期='2026-12-21')
         original = row.copy()
         ci.apply_counts(row, stats, ('abcdef0', '2026-12-20'))
         self.assertEqual(row, original)
@@ -53,3 +55,18 @@ class ProgressTests(unittest.TestCase):
         self.assertIn('第一轮 AI 精校', body)
         self.assertIn('| 甲 | 2 | 1 | 1 | 0 |', body)
         self.assertNotIn('乙', body)
+
+    def test_archive_included_once_in_progress_and_owner_totals(self):
+        rows = {'C001': {'条数': '2', '初审方或拟初审方': '甲'},
+                'K001': {'条数': '1', '初审方或拟初审方': '甲', '备注': '已抽查'}}
+        official = {'C001': Counter(change=1, unsure=1)}
+        archive = {'K001': Counter(keep=1)}
+        ci.apply_counts(rows['K001'], archive['K001'], archive=True)
+        self.assertEqual(rows['K001']['备注'], '已抽查')
+        self.assertEqual([rows['K001'][k] for k in ci.COLUMNS], ['1', '0', '0'])
+        body = ci.report(rows, official, archive)
+        self.assertIn('3 / 3 | 2 / 2 | `' + '█'*20 + '` **100.00%**', body)
+        self.assertIn('| 甲 | 3 | 1 | 1 | 1 |', body)
+        self.assertNotIn('66.67%', body)
+        with self.assertRaises(ValueError):
+            ci.report(rows, official, official)

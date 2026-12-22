@@ -81,8 +81,8 @@ def read_ledger():
     with LEDGER.open(encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
         rows = list(reader)
-    required = {'批次', '条数', '状态', '初审方或拟初审方', '多位置改音组', '待核位置',
-                '位置核验', '结果或归档提交', '记录日期', *COLUMNS}
+    required = {'批次', '条数', '状态', '初审方或拟初审方', '多位置改音组', '多位置组涉及位置',
+                '本版修正位置', '结果或归档提交', '记录日期', *COLUMNS}
     if not required <= set(reader.fieldnames) or len(set(reader.fieldnames)) != len(reader.fieldnames):
         raise ValueError('批次表缺列或列名重复')
     by_key = {}
@@ -203,17 +203,21 @@ def measure(items, checked, names):
     return stats, warnings
 
 
-def apply_counts(row, stats, revision=None):
-    row['状态'] = '已合入'
+def apply_counts(row, stats, revision=None, *, archive=False):
+    row['状态'] = '已完成（归档）' if archive else '已合入'
     for field, decision in zip(COLUMNS, DECISIONS):
         row[field] = str(stats[decision])
     row['多位置改音组'] = str(stats['groups'])
     # The frozen first pass retains its original attribution across directory moves.
     if revision and row['结果或归档提交'] != revision[0]:
         row['结果或归档提交'], row['记录日期'] = revision
-    if not row['位置核验'] or row['位置核验'] == '未核验':
-        row['位置核验'] = '未核验'
-        row['待核位置'] = str(stats['positions'])
+    row['多位置组涉及位置'] = str(stats['positions'])
+    row['本版修正位置'] = str(stats['applied'])
+
+
+def progress_bar(done, total):
+    filled = min(19, round(20 * done / total)) if done < total else 20
+    return '`' + '█' * filled + '░' * (20 - filled) + f'` **{done/total:.2%}**'
 
 
 def report(rows, batches, archived=None, second=None):
@@ -221,33 +225,35 @@ def report(rows, batches, archived=None, second=None):
     second = second or {}
     totals = Counter()
     owners = defaultdict(Counter)
-    for key, stats in batches.items():
+    if batches.keys() & archived.keys():
+        raise ValueError('同一批次不能同时按正式结果和归档计数')
+    first = batches | archived
+    for key, stats in first.items():
         totals.update(stats)
-        owner = rows[key]['初审方或拟初审方'] or '未登记'
+        owner = rows[key].get('初审方或拟初审方') or '未登记'
         owners[owner].update(stats)
     count = sum(totals[d] for d in DECISIONS)
     total = sum(int(row['条数']) for row in rows.values())
-    filled = min(19, round(20 * count / total)) if count < total else 20
-    bar = '█' * filled + '░' * (20 - filled)
-    extra = sum(archived.values())
+    extra = sum(stats[d] for stats in archived.values() for d in DECISIONS)
     compared = sum(second.values(), Counter())
     done = sum(compared[d] for d in DECISIONS)
     lines = [
         '## 注音校对进度',
         '',
-        '| 轮次 | 已完成任务 | 批次 | 覆盖率 |',
+        '| 轮次 | 已完成任务 | 已完成批次 | 任务完成率 |',
         '|---|---:|---:|---:|',
-        f'| [第一轮 AI 精校](proofreading/round1/assignments.csv) | {count+extra:,} / {total:,} | {len(batches)+len(archived):,} / {len(rows):,} | {(count+extra)/total:.2%} |',
-        f'| [第二轮](proofreading/round2/) | {done:,} / {total:,} | {len(second):,} / {len(rows):,} | {done/total:.2%} |',
+        f'| [第一轮 AI 精校](proofreading/round1/assignments.csv) | {count:,} / {total:,} | {len(first):,} / {len(rows):,} | {progress_bar(count, total)} |',
+        f'| [第二轮复核](proofreading/round2/assignments.csv) | {done:,} / {total:,} | {len(second):,} / {len(rows):,} | {progress_bar(done, total)} |',
         '',
-        f"两轮对照共 {done:,} 条，一致 {compared['一致']:,} 条，分歧 {compared['分歧']:,} 条，任一轮存疑 {compared['存疑']:,} 条。"
-        ' [第二轮批次表](proofreading/round2/assignments.csv)',
+        (f"已对照 {done:,} 条，两轮读音一致 {compared['一致']:,} 条，分歧 {compared['分歧']:,} 条，任一轮存疑 {compared['存疑']:,} 条。"
+         if done else '第二轮暂未收录完整批次。进度按通过校验的整批结果统计。'),
         '',
-        '### 第一轮 AI 精校收录情况',
+        '### 第一轮 AI 精校结果',
         '',
-        f'`{bar}` **{count / total:.2%}** · {count:,} / {total:,} 条 · 另有 {extra:,} 条仅归档',
+        f'已完成的 {count:,} 条任务中，{count-extra:,} 条取自[正式结果](proofreading/round1/results/)，'
+        f'{extra:,} 条 K 类任务取自[初审归档](proofreading/round1/archive/)。两部分均计入下表，也都参加第二轮复核。',
         '',
-        '| 初审归属 | 已收录 | 保留 | 建议改音 | 存疑 |',
+        '| 初审归属 | 已完成任务 | 保留 | 建议改音 | 存疑 |',
         '|---|---:|---:|---:|---:|',
     ]
     for owner, values in sorted(owners.items()):
@@ -259,8 +265,8 @@ def report(rows, batches, archived=None, second=None):
     lines.extend([
         f"| **合计** | **{count:,}** | **{totals['keep']:,}** | **{totals['change']:,}** | **{totals['unsure']:,}** |",
         '',
-        '第一轮覆盖率包括 K 类初审归档，正式收录表仅计入 [round1/results](proofreading/round1/results/)。两轮按同一任务编号比对，'
-        '任一轮存疑时不再计入一致或分歧。分组示例不代表全部位置，建议不会自动写入游戏。',
+        '按任务 ID 计数，存疑表示已完成判断、读音仍待确认。一个任务可能对应多个游戏位置，'
+        '实际改动见[位置修正表](src/round1.csv)。',
     ])
     return '\n'.join(lines)
 
@@ -281,12 +287,15 @@ def run(write, base):
     second = {}
     batches = {}
     conflicts = []
+    with (ROOT.parent/'src/round1.csv').open(encoding='utf8', newline='') as f:
+        applied = Counter(r['id'] for r in csv.DictReader(f))
 
     def collect(key, items, checked, *, archive=False):
+        stats, warnings = measure(items, checked, names)
+        stats['applied'] = sum(applied.pop(uid, 0) for uid in checked)
         if archive:
-            archived[key] = len(checked)
+            archived[key] = stats
         else:
-            stats, warnings = measure(items, checked, names)
             batches[key] = stats
             conflicts.extend(('round1/results', key, line) for line in warnings)
         if key in submitted:
@@ -297,6 +306,8 @@ def run(write, base):
             conflicts.extend(('round2/results', key, line) for line in warnings)
 
     jobs.verify(on_result=collect, on_archive=lambda *args: collect(*args, archive=True))
+    if applied:
+        raise ValueError('位置修正表含未知任务 ID ' + next(iter(applied)))
     if batches.keys() | archived.keys() != jobs.batches.keys():
         raise ValueError('第一轮基线不完整')
     lost = {k for k, row in round_rows.items() if row['状态'] == '已合入'} - submitted
@@ -333,6 +344,8 @@ def run(write, base):
         raise ValueError('请先提交校对结果，再生成进度')
     for key, stats in batches.items():
         apply_counts(rows[key], stats)
+    for key, stats in archived.items():
+        apply_counts(rows[key], stats, archive=True)
     revisions = history('proofreading/round2/results')
     for key, row in round_rows.items():
         update_second(row, second.get(key), revisions.get(key))

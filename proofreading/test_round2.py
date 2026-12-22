@@ -165,10 +165,10 @@ class RoundTwo(unittest.TestCase):
         ci.update_second(row, stats, ('1234567', '2026-12-21'))
         self.assertEqual([row[k] for k in ci.SECOND_COLUMNS[2:]],
                          ['校对者','测试模型','已合入','2','1','1','1','1','2','1234567','2026-12-21'])
-        body = ci.report({'K100': {'条数': 4}}, {}, {'K100': 4}, {'K100': stats})
+        body = ci.report({'K100': {'条数': 4}}, {}, {'K100': Counter(keep=4)}, {'K100': stats})
         self.assertEqual(body.count('100.00%'), 2)
         self.assertIn('任一轮存疑 2 条', body)
-        self.assertIn('另有 4 条仅归档', body)
+        self.assertIn('4 条 K 类任务取自', body)
 
     def test_comparison(self):
         known = dict(decision='keep', old='い', new='')
