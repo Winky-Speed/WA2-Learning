@@ -7,9 +7,12 @@ import progress as ci
 
 
 class ProgressTests(unittest.TestCase):
+    def test_small_remainders_are_not_complete(self):
+        self.assertNotIn('100.00%', ci.progress_bar(115750, 115751))
+
     def test_published_round1_positions(self):
         # CI has no game files. Pin the exact table that passed the local build.
-        table = ci.ROOT.parent / 'src/round1.csv'
+        table = ci.APPLIED
         digest = hashlib.sha256(table.read_bytes()).hexdigest()
         self.assertEqual(digest, 'c4fbb5bf6396f50e404264f0832138c6cbb457f7e789db68c0f628e56016d7db',
                          '第一轮 AI 精校位置表已变更，请核实原作注音并重新验证本地构建')

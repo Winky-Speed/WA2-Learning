@@ -56,7 +56,7 @@ def main():
             shutil.copyfile(file,WORK/file.name)
     shutil.copyfile(ROOT/'proofreading/check.py',WORK/'proof_check.py')
     if not args.baseline:
-        shutil.copyfile(ROOT/'src/round1.csv',WORK/'round1.csv')
+        shutil.copyfile(ROOT/'readings/round1.csv',WORK/'round1.csv')
     for step in ('latin.py','extract.py','dual.py','prepare.py','verify_script.py'):
         print('Running',step,flush=True)
         if args.baseline and step == 'prepare.py':
@@ -76,7 +76,15 @@ def main():
     if args.pilot:
         folder=OUT/'WA2-Review'
         folder.mkdir(exist_ok=True)
-        shutil.copyfile(ROOT/'proofreading/PROMPT.md',folder/'PROMPT.md')
+        # A/B are standalone files, with no repository or second-pass fields.
+        guide = (ROOT/'proofreading/README.md').read_text('utf8')
+        start, end = '<!-- pilot:start -->', '<!-- pilot:end -->'
+        if guide.count(start) != 1 or guide.count(end) != 1 or guide.index(start) >= guide.index(end):
+            sys.exit('校对指南缺少完整的试校规则区段')
+        rules = guide.split(start)[1].split(end)[0]
+        (folder/'PROMPT.md').write_text(
+            '# 日语读音试校\n\n逐行阅读 tasks.jsonl 中的 context 和 old，'
+            '只填写同目录 review-*.jsonl。试校只提供当前片段。\n' + rules, 'utf8')
         python('review_pilot.py','export')
     print('Local study build:',OUT/'WA2-Native')
 

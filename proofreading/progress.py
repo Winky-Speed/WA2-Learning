@@ -19,6 +19,7 @@ SECOND_LEDGER = review.ROOT / 'assignments.csv'
 SECOND_COLUMNS = ('批次', '条数', '负责人', '模型', '状态', '保留', '改音', '本轮存疑',
                   '一致', '分歧', '任一轮存疑', '结果提交', '日期')
 README = ROOT.parent / 'README.md'
+APPLIED = ROOT.parent / 'readings/round1.csv'
 START = '<!-- wa2-progress:start -->'
 END = '<!-- wa2-progress:end -->'
 DECISIONS = ('keep', 'change', 'unsure')
@@ -217,7 +218,8 @@ def apply_counts(row, stats, revision=None, *, archive=False):
 
 def progress_bar(done, total):
     filled = min(19, round(20 * done / total)) if done < total else 20
-    return '`' + '█' * filled + '░' * (20 - filled) + f'` **{done/total:.2%}**'
+    percent = min(99.99, 100 * done / total) if done < total else 100
+    return '`' + '█' * filled + '░' * (20 - filled) + f'` **{percent:.2f}%**'
 
 
 def report(rows, batches, archived=None, second=None):
@@ -237,6 +239,9 @@ def report(rows, batches, archived=None, second=None):
     extra = sum(stats[d] for stats in archived.values() for d in DECISIONS)
     compared = sum(second.values(), Counter())
     done = sum(compared[d] for d in DECISIONS)
+    source = jobs.ruby_index()['entries'].values()
+    readings = [entry for entry in source if entry['kind'] == '原作读音']
+    restored = sum(entry['protected'] == 0 for entry in readings)
     lines = [
         '## 注音校对进度',
         '',
@@ -248,7 +253,8 @@ def report(rows, batches, archived=None, second=None):
         (f"已对照 {done:,} 条，两轮读音一致 {compared['一致']:,} 条，分歧 {compared['分歧']:,} 条，任一轮存疑 {compared['存疑']:,} 条。"
          if done else '第二轮暂未收录完整批次。进度按通过校验的整批结果统计。'),
         '',
-        '### 第一轮 AI 精校结果',
+        '<details>',
+        '<summary>查看第一轮 AI 精校的分工和判断统计</summary>',
         '',
         f'已完成的 {count:,} 条任务中，{count-extra:,} 条取自[正式结果](proofreading/round1/results/)，'
         f'{extra:,} 条 K 类任务取自[初审归档](proofreading/round1/archive/)。两部分均计入下表，也都参加第二轮复核。',
@@ -265,8 +271,11 @@ def report(rows, batches, archived=None, second=None):
     lines.extend([
         f"| **合计** | **{count:,}** | **{totals['keep']:,}** | **{totals['change']:,}** | **{totals['unsure']:,}** |",
         '',
-        '按任务 ID 计数，存疑表示已完成判断、读音仍待确认。一个任务可能对应多个游戏位置，'
-        '实际改动见[位置修正表](src/round1.csv)。',
+        '按任务 ID 计数，存疑表示已完成判断、读音仍待确认。'
+        f"第一轮 AI 精校版共调整[{totals['applied']:,} 处读音](readings/round1.csv)。",
+        f'另保留原作指定的 {len(readings)} 处读音（含补回的 {restored} 处）和 {len(source)-len(readings)} 处数字标记。',
+        '',
+        '</details>',
     ])
     return '\n'.join(lines)
 
@@ -287,7 +296,7 @@ def run(write, base):
     second = {}
     batches = {}
     conflicts = []
-    with (ROOT.parent/'src/round1.csv').open(encoding='utf8', newline='') as f:
+    with APPLIED.open(encoding='utf8', newline='') as f:
         applied = Counter(r['id'] for r in csv.DictReader(f))
 
     def collect(key, items, checked, *, archive=False):

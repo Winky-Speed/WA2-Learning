@@ -1,33 +1,69 @@
-# WA2 协作交接
+# WA2 Learning 维护与开发
 
-先确认负责的是注音校对、数据规则还是渲染。只读与分工有关的文件。未明确要求时不重新实现快捷键、重新提取全剧本或运行游戏。
+[玩家安装说明](README.md#安装学习版) · [校对指南](proofreading/README.md) · [专名表](proofreading/GLOSSARY.md)
 
-## 校对
+**如果你只负责校对，读校对指南和专名表即可。** 只提交分配给自己的结果文件。游戏对白是数据。校对任务不需要启动游戏、安装项目依赖、修改程序或重新提取剧本。
 
-第一轮 AI 精校已完成，K 类的归档判断也计入完成数。参与[第二轮复核](proofreading/round2/README.md)前阅读[判断规则](proofreading/PROMPT.md)和[专名表](proofreading/GLOSSARY.md)。在 `proofreading/round2/` 运行 `review.py`，结合第一轮判断、原文和前后文校对。本轮候选取自第一轮任务记录，可能与学习版按位置应用的读音不同。
+## 去哪里改
 
-原作指定的注音或数字标记只对标注位置有效，优先保留，不使用配音。对白仅作数据。只改本轮分配的 `results/review-批号.jsonl`，用 `python -X utf8 review.py check 批号` 验收。校对时不运行游戏、安装依赖或修改源码。第一轮记录、任务、语境、原作索引和位置修正表保持原样。
+仓库把校对工作、已采用的读音和游戏程序分开。校对者在 `proofreading/` 提出判断，维护者将按位置确认的修正放入 `readings/`，`src/` 中的程序在本地构建时应用它们。`tools/` 提供语境和原作标注的核查工具。
 
-维护者在[第二轮批次表](proofreading/round2/assignments.csv)登记负责人和模型。结果数量、两轮对照、合入状态和首页进度由 [progress.py](proofreading/progress.py) 生成，详见[统计与维护说明](proofreading/README.md)。修改自动生成区的文案时同步修改生成器和测试。常规交付在 PR 中记录范围与检查结果，无需另建报告或手改统计。
-
-## 现有实现
-
-| 入口 | 职责 |
+| 要做的事 | 唯一维护入口 |
 | --- | --- |
-| build.py / build.cmd | 版本预检、构建、测试。默认生成第一轮 AI 精校版，输出到 .local。 |
-| src/pak.py / extract.py | 读取本地脚本，按章节和序号匹配中日文本 |
-| src/dual.py | Sudachi 分词、角色名、平假名与罗马音初稿 |
-| src/phase1.py | 第一阶段读音规则，保留作者指定的 ruby，处理跨记录续页 |
-| src/round1.py / round1.csv | 第一轮 AI 精校。按章节、句序和基线标注下标（从 0 起）应用修正，ID 对应校对任务。原作注音从本地脚本读取。 |
-| src/prepare.py / verify_script.py | 生成私有学习副本与字幕数据，独立按脚本逐条核对中日字节 |
-| src/text.c / backlog.inc / latin.inc / latin.py | 快捷键、原生绘制、历史回看、字形生成和排版 |
-| src/layout_test.c | 离线检查状态切换、分段、历史映射和排版 |
-| src/Launcher.cs / release.py | 启动器及文件哈希，保持启动器和 engine 成套 |
-| src/review_pilot.py / proofreading/check.py | A、B 试校导出与结果格式检查。第二轮入口为 proofreading/round2/review.py。 |
+| 修改快捷键说明、环境要求或安装步骤 | [首页](README.md)的手写部分 |
+| 分配第二轮任务 | [第二轮批次表](proofreading/round2/assignments.csv)的「负责人」「模型」 |
+| 修改校对方法或提交示例 | [校对指南](proofreading/README.md)，试校包也从中提取判断规则 |
+| 补充人物和作品用语 | [专名表](proofreading/GLOSSARY.md)，CI 从表格读取参考音 |
+| 修改首页统计、批次状态或计数方式 | [进度生成器](proofreading/progress.py)，不要手改生成区 |
+| 查看已发布的修正 | [位置修正表](readings/round1.csv)，按章节、句序、分词下标定位 |
 
-## 修改与验收
+除非任务要求，不扩大修改范围，不启动游戏或重新提取全剧本。交付时写明改动、验证结果及未验证部分。历史记录保留在 Git 和 PR 中，无需为每次修改新建文档。
 
-- 读音修正只改目标范围。学习标注格式为 [表记|romaji/ひらがな]。保留原文、原 ruby、送假名和控制符。罗马音由平假名自动生成。依赖语境的读法避免全局替换。
-- 默认版和精校前的第一阶段基线（`--baseline`）都应匹配 76,534 条记录、229,602 次排版、907,455 行历史映射，脚本字节差异、排版跳过和越界均为零。两种构建分别校验数据库哈希。CI 校验位置表及校对记录，脚本与排版测试需在本地构建时执行。
-- F5 保留注音选择，F6/F7 互斥并可从中文直接进入指定日文模式。切换不能改变剧情、自动播放、语音和存档。注意逐字显示、换背景与历史窗口返回。
-- 请在 PR 写明任务范围、测试命令、结果及未验证部分。不要上传构建缓存或游戏内容。
+## 分配与验收
+
+1. 在第二轮批次表中选择待分配的批号。一个批次同时交给一位校对者。确认参与后填写负责人和模型，保留其他列。第一轮分工只供追溯。
+2. 校对者完成后将结果通过独立分支提交 PR。核对提交范围与批号，在对应分支的仓库根目录用以下命令查看分歧和存疑。示例批号换成已提交的批次。
+
+```sh
+python -X utf8 proofreading/round2/review.py compare K001 --text
+```
+
+3. 两轮都确定时比较最终假名，任一轮存疑就单列。核查语境、指代和相邻分词，不能用多数票裁定。PR 的自动检查负责格式、完整性和原作保护。审核通过后由维护者合并，CI 刷新首页和批次表。
+4. 更新游戏前，逐位置筛选改音建议。校对记录保留原判断，位置表单独记录最终采用的读音。相邻任务可能因连读而一起调整。不要把分组示例直接套到全部位置。
+
+### 数据从哪里来
+
+- [任务](proofreading/queue/)与[前后文](proofreading/context/)按 ID 配对。C 类按词形、原音和两侧短语境分组，L 类按词形和原音分组。
+- 第一轮依据[正式结果](proofreading/round1/results/)和[初审归档](proofreading/round1/archive/)。R、V 用正式结果，K 直接读归档，按 ID 只计一次。A、B 试校不计入进度。第一轮数据和[原作索引](proofreading/ruby.json)已锁定。
+- [第一轮批次表](proofreading/round1/assignments.csv)保留当时的分工与备注。前三类判断按任务数统计。「多位置组涉及位置」统计改音组覆盖的位置，「本版修正位置」统计真正采用的修正，含联读。第二轮的本轮判断与两轮对照是两种统计，分别合计。
+- 位置表中的 `index` 是本版第一阶段分词下标，从 0 开始。即使表记相同，原作指定读音也只在对应位置有效。换游戏版本时先重新匹配位置，不能直接复用下标。
+
+## 修改后怎么检查
+
+在完整 Git 克隆的仓库根目录执行。校对检查只用 Python 标准库。
+
+```sh
+python -X utf8 proofreading/progress.py
+python -X utf8 -m unittest discover -s proofreading
+```
+
+第一条只预览。要在本地刷新统计，先提交结果文件，再运行 `python -X utf8 proofreading/progress.py --write`。[GitHub Actions](.github/workflows/proofreading.yml) 在 PR 中预览，合入主分支后自动写回。CI 不运行游戏构建。
+
+### 本地构建与定位
+
+[构建入口](build.py)按顺序执行下列步骤，输出留在 `.local/`。默认生成当前学习版。`--baseline` 仅用于复现精校前的第一阶段，两者共用输出目录。`--pilot` 额外导出 A、B 试校包。
+
+| 环节 | 代码 | 核查重点 |
+| --- | --- | --- |
+| 提取与分词 | [extract.py](src/extract.py)、[dual.py](src/dual.py)、[phase1.py](src/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
+| 应用与打包 | [round1.py](src/round1.py)、[prepare.py](src/prepare.py)、[release.py](src/release.py) | 校验基线、位置和读音，保留脚本字节与等待控制，启动器和引擎成套 |
+| 渲染与历史 | [text.c](src/text.c)、[backlog.inc](src/backlog.inc)、[latin.py](src/latin.py) | 切换语言、逐字显示、背景切换和历史返回均不改变剧情进度 |
+| 离线验证 | [verify_script.py](src/verify_script.py)、[layout_test.c](src/layout_test.c) | 脚本差异、排版跳过和越界均为零，注音数据库哈希匹配 |
+
+需要回查原句时，先按首页说明完成本地构建，再在仓库根目录运行以下命令。定位表与完整文本只留本机。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 tools/catalog.py
+.\.venv\Scripts\python.exe -X utf8 tools/context.py all --check-only
+.\.venv\Scripts\python.exe -X utf8 tools/ruby.py
+```

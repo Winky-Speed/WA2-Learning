@@ -13,7 +13,7 @@ class ReviewFlow(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        source = Path(__file__).resolve().parent
+        source = Path(__file__).resolve().parents[1]
         for d in ('queue', 'context', 'round1/results'):
             (self.root/d).mkdir(parents=True)
         for name in ('check.py', 'jobs.py', 'catalog.json', 'ruby.json', 'context/sha256.json'):

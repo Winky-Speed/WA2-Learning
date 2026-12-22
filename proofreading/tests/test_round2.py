@@ -28,11 +28,31 @@ class RoundTwo(unittest.TestCase):
             shutil.copy(jobs.ROOT / name, path)
         self.path = self.work / 'results/review-K100.jsonl'
 
-    def cli(self, action, data='', ok=True):
-        run = subprocess.run([sys.executable, '-B', '-X', 'utf8', 'review.py', action, 'K100'],
+    def cli(self, action, data='', ok=True, options=()):
+        run = subprocess.run([sys.executable, '-B', '-X', 'utf8', 'review.py', action, 'K100', *options],
                              input=data, encoding='utf8', capture_output=True, cwd=self.work)
         self.assertEqual(run.returncode == 0, ok, run.stderr)
         return run.stdout if ok else run.stderr
+
+    def test_text_and_answer_file(self):
+        shutil.copytree(jobs.ROOT/'round1/archive', self.root/'round1/archive')
+        text = self.cli('next', options=['--text'])
+        page = [json.loads(line) for line in self.cli('next').splitlines()]
+        for row in page:
+            for value in [row['pos'], row['id'], row['context'], row['first']['reason']]:
+                self.assertIn(value, text)
+        file = self.work/'answers.txt'
+        opts = ['--answers', file.name, '--text']
+        original = self.path.read_bytes()
+        file.write_text('K100-1 K 只有一条测试答案', encoding='utf8')
+        self.cli('save', options=opts, ok=False)
+        self.assertEqual(self.path.read_bytes(), original)
+        file.write_text('\n'.join(x['pos']+' K 合成测试的语境依据' for x in page), encoding='utf-8-sig')
+        self.assertIn('K100-21', self.cli('save', options=opts))
+        updated = self.path.read_bytes()
+        self.cli('save', options=opts, ok=False)
+        self.assertEqual(self.path.read_bytes(), updated)
+        self.assertIn('K100-21', self.cli('next', options=['--text']))
 
     def test_archive_resume_and_compare(self):
         shutil.copytree(jobs.ROOT/'round1/archive', self.root/'round1/archive')
@@ -63,6 +83,10 @@ class RoundTwo(unittest.TestCase):
         self.assertFalse((self.root / 'round1/results').exists())
         diff = list(map(json.loads, self.cli('compare').splitlines()))
         self.assertEqual([(x['pos'], x['state']) for x in diff], [('K100-1', '存疑'), ('K100-2', '分歧')])
+        comparison = self.cli('compare', options=['--text'])
+        for row in diff:
+            self.assertIn(row['state'], comparison)
+            self.assertIn(row['second']['reason'], comparison)
 
     def test_first_change_accept_or_revert(self):
         items = jobs.review_items('C207', jobs.context_hashes())

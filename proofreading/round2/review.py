@@ -111,20 +111,45 @@ def question(key, i, task, prior):
     return dict(pos=f'{key}-{i}', **jobs.display_task(task), first=first)
 
 
-def compare(key, items, checked, first):
+def display(row, as_text):
+    if not as_text:
+        print(json.dumps(row, ensure_ascii=False, separators=(',', ':')))
+        return
+    label = {'keep': '保留', 'change': '改音', 'unsure': '存疑'}
+    print(f"{row['pos']}  【{row['target']}】    任务 {row['id']}    对应 {row['count']} 处")
+    for field, name in [('prev', '前文'), ('context', '本句'), ('next', '后文')]:
+        print(f"  {name}  {row[field] or '（无）'}")
+    for mark in row['original_ruby']:
+        print(f"  原作  {mark['ref']}  {mark['text']}《{mark['ruby']}》")
+    for field, name in [('first', '第一轮'), ('second', '第二轮')]:
+        if field in row:
+            record = row[field]
+            reading = record['old'] + (' → ' + record['new'] if record['new'] else '')
+            print(f"  {name}  {label[record['decision']]}  {reading}  {record['reason']}")
+    print('  两轮对照  ' + row['state'] if 'state' in row else '  待复核  ' + row['old'])
+    print()
+
+
+def compare(key, items, checked, first, as_text=False):
     for i, (uid, second) in enumerate(checked.items(), 1):
         state = category(first[uid], second)
         if state != '一致':
             fields = ('old', 'decision', 'new', 'reason')
-            print(json.dumps(dict(**question(key, i, items[uid][0], first[uid]), state=state,
-                                  second={k: second[k] for k in fields}), ensure_ascii=False))
+            display(dict(**question(key, i, items[uid][0], first[uid]), state=state,
+                         second={k: second[k] for k in fields}), as_text)
 
 
 def main():
     parser = argparse.ArgumentParser(description='按原文和第一轮完整判断进行第二轮复核')
     parser.add_argument('action', choices=['next', 'save', 'check', 'compare', 'ruby'])
     parser.add_argument('batch', nargs='*')
+    parser.add_argument('--text', action='store_true', help='分行显示语境和判断，默认输出 JSONL')
+    parser.add_argument('--answers', type=Path, help='save 从 UTF-8 文件读取本页答案，默认使用标准输入')
     args = parser.parse_args()
+    if args.answers is not None and args.action != 'save':
+        parser.error('--answers 只适用于 save')
+    if args.text and args.action not in ('next', 'save', 'compare'):
+        parser.error('--text 只适用于 next、save、compare')
     if args.action == 'ruby':
         if args.batch:
             parser.error('ruby 显示全部原作标注，不需批号')
@@ -145,7 +170,8 @@ def main():
         first = first_pass(key, original, archive)
         items = candidates(original, first)
         if args.action == 'save':
-            save(key, items, sys.stdin.read().splitlines())
+            answers = jobs.read(args.answers) if args.answers is not None else sys.stdin.read()
+            save(key, items, answers.splitlines())
         if args.action in ('next', 'save'):
             todo = page(key, items)
             if not todo:
@@ -153,12 +179,12 @@ def main():
             print(f'{key} 本页 {len(todo)} 条，写入 round2/results/{result(key).name}', file=sys.stderr)
             for i, uid in todo:
                 task = items[uid][0]
-                print(json.dumps(question(key, i, task, first[uid]), ensure_ascii=False, separators=(',', ':')))
+                display(question(key, i, task, first[uid]), args.text)
             return
         checked = read_batch(key, items)
         total.update(row['decision'] for row in checked.values())
         if args.action == 'compare':
-            compare(key, items, checked, first)
+            compare(key, items, checked, first, args.text)
     if args.action in ('next', 'save'):
         print('指定批次均已完成，请运行 review.py check。', file=sys.stderr)
     else:
