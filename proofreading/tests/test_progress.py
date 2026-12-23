@@ -27,14 +27,14 @@ class ProgressTests(unittest.TestCase):
                 ci.replace_section(bad, 'test')
 
     def test_ledger_and_names(self):
-        names = ci.glossary('| 小木曽 | おぎそ | 雪菜 | せつな | link |\n| 峰城 | ほうじょう | 校名 |')
+        names, confirmed = ci.glossary('| 小木曽 | おぎそ | 雪菜 | せつな | link |\n| 峰城 | ほうじょう | 校名 |')
         self.assertEqual(names['雪菜'], 'せつな')
         self.assertEqual(names['峰城'], 'ほうじょう')
         items = {'1': ({'target': '小木曽', 'count': 2}, None),
                  '2': ({'target': '雪菜', 'count': 3}, None)}
         results = {'1': dict(old='おぎそ', new='こぎそ', decision='change'),
                    '2': dict(old='ゆきな', new='', decision='unsure')}
-        stats, warnings = ci.measure(items, results, names)
+        stats, warnings = ci.measure(items, results, names, confirmed)
         self.assertEqual(warnings, [1])
         self.assertEqual(stats, Counter(change=1, unsure=1, groups=1, positions=2))
         row = {'状态': '已预留', '备注': '手工核对', '复核方': '甲', '结果或归档提交': ''}
@@ -49,6 +49,32 @@ class ProgressTests(unittest.TestCase):
         ci.apply_counts(row, stats, ('abcdef0', '2026-12-20'))
         self.assertEqual(row, original)
         self.assertEqual((row['备注'], row['复核方']), ('手工核对', '甲'))
+
+    def test_kiyomizu_in_both_rounds_and_shimizu_elsewhere(self):
+        names, confirmed = ci.glossary(ci.jobs.read(ci.ROOT / 'GLOSSARY.md'))
+        uid = 'C-a7d30666ff88060b'
+        items = ci.jobs.review_items('C232', ci.jobs.context_hashes())
+        first = dict(old='しみず', new='きよみず', decision='change')
+        second = dict(old='きよみず', new='', decision='keep')
+        for result in (first, second):
+            self.assertEqual(ci.measure(items, {uid: result}, names, confirmed)[1], [])
+        items['person'] = (dict(target='清水', context='【清水】早百合', count=1), None)
+        items['other'] = items[uid]
+        surname = dict(old='しみず', new='', decision='keep')
+        checks = {uid: surname, 'person': first, 'other': first}
+        self.assertEqual(ci.measure(items, checks, names, confirmed)[1], [1, 2, 3])
+        self.assertEqual(ci.measure(items, {'person': surname}, names, confirmed)[1], [])
+        with self.assertRaisesRegex(ValueError, uid):
+            ci.measure({uid: items['person']}, {uid: first}, names, confirmed)
+
+    def test_invalid_confirmed_readings(self):
+        table = ('| 清水 | しみず | 早百合 | さゆり |\n'
+                 '| 任务 ID | 语境片段 | 核定读音 | 依据 |\n'
+                 '| --- | --- | --- | --- |\n')
+        row = '| test | 【清水】の舞台 | きよみず | 寺名 |\n'
+        for bad in (row * 2, row.replace('きよみず', '清水'), row.replace('寺名', '')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ci.glossary(table + bad)
 
     def test_only_present_results_count(self):
         rows = {'C001': {'条数': '2', '初审方或拟初审方': '甲'},

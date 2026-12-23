@@ -170,12 +170,28 @@ def second_files():
 
 
 def glossary(text):
-    """Read exact spellings from the name and term tables, without matching substrings."""
+    """Read default names and the separate task-specific readings table."""
     readings = {}
+    confirmed = {}
+    in_confirmed = False
     for line in text.splitlines():
         if not line.startswith('|'):
+            in_confirmed = False
             continue
         columns = [v.strip() for v in line.strip('|').split('|')]
+        if columns[:2] == ['任务 ID', '语境片段']:
+            in_confirmed = True
+            continue
+        if in_confirmed:
+            if all(re.fullmatch(':?-{3,}:?', c) for c in columns):
+                continue
+            if len(columns) != 4 or not all(columns):
+                raise ValueError('同形异读表须填写任务 ID、语境片段、核定读音和依据')
+            uid, fragment, kana, _ = columns
+            if uid in confirmed or not re.fullmatch('[ぁ-んー]+', kana):
+                raise ValueError('同形异读表任务重复或读音无效 ' + uid)
+            confirmed[uid] = fragment, kana
+            continue
         for index in ([0, 2] if len(columns) >= 4 else [0]):
             if len(columns) <= index + 1:
                 continue
@@ -185,10 +201,10 @@ def glossary(text):
                     raise ValueError('专名表同一词形有不同读音 ' + name)
     if not readings:
         raise ValueError('专名表没有可用的读音列')
-    return readings
+    return readings, confirmed
 
 
-def measure(items, checked, names):
+def measure(items, checked, names, confirmed):
     stats = Counter()
     warnings = []
     for line, (uid, result) in enumerate(checked.items(), 1):
@@ -199,6 +215,11 @@ def measure(items, checked, names):
             stats['groups'] += 1
             stats['positions'] += task['count']
         expected = names.get(task['target'])
+        if uid in confirmed:
+            fragment, kana = confirmed[uid]
+            if not expected or '【' + task['target'] + '】' not in fragment or fragment not in task['context']:
+                raise ValueError('同形异读表与专名或任务语境不符 ' + uid)
+            expected = kana
         if expected and decision != 'unsure' and (result['new'] or result['old']) != expected:
             warnings.append(line)
     return stats, warnings
@@ -289,7 +310,8 @@ def replace_section(text, body):
 def run(write, base):
     guard_ruby()
     rows = read_ledger()
-    names = glossary(jobs.read(ROOT/'GLOSSARY.md'))
+    names, confirmed = glossary(jobs.read(ROOT/'GLOSSARY.md'))
+    unmatched = set(confirmed)
     round_rows = second_ledger()
     submitted = second_files()
     archived = {}
@@ -300,7 +322,8 @@ def run(write, base):
         applied = Counter(r['id'] for r in csv.DictReader(f))
 
     def collect(key, items, checked, *, archive=False):
-        stats, warnings = measure(items, checked, names)
+        stats, warnings = measure(items, checked, names, confirmed)
+        unmatched.difference_update(checked)
         stats['applied'] = sum(applied.pop(uid, 0) for uid in checked)
         if archive:
             archived[key] = stats
@@ -309,12 +332,14 @@ def run(write, base):
             conflicts.extend(('round1/results', key, line) for line in warnings)
         if key in submitted:
             answers = review.read_batch(key, review.candidates(items, checked))
-            stats, warnings = measure(items, answers, names)
+            stats, warnings = measure(items, answers, names, confirmed)
             stats.update(review.category(checked[uid], answer) for uid, answer in answers.items())
             second[key] = stats
             conflicts.extend(('round2/results', key, line) for line in warnings)
 
     jobs.verify(on_result=collect, on_archive=lambda *args: collect(*args, archive=True))
+    if unmatched:
+        raise ValueError('同形异读表含未知任务 ID ' + ', '.join(sorted(unmatched)))
     if applied:
         raise ValueError('位置修正表含未知任务 ID ' + next(iter(applied)))
     if batches.keys() | archived.keys() != jobs.batches.keys():
