@@ -97,4 +97,4 @@
 {"id":"C-fab16aa1cd4d0723","old":"おな","decision":"keep","new":"","reason":"两人同属政经学部一年级，同じ修饰年级，取おな。"}
 {"id":"C-d175dfe3db394b1b","old":"なに","decision":"keep","new":"","reason":"谈什么才算帅，何が作疑问主语读なにが。"}
 {"id":"C-f6ba066616820b9b","old":"ま","decision":"keep","new":"","reason":"为让麻理久等道歉，待たせて的使役部分在外，取ま。"}
-{"id":"C-81bf29fad489b3a5","old":"くみ","decision":"unsure","new":"","reason":"指北原的班级，Ａ組可读えーぐみ或えーくみ，校内读法未明。"}
+{"id":"C-81bf29fad489b3a5","old":"くみ","decision":"change","new":"ぐみ","reason":"调侃北原明天进不了Ａ班，按通常班名读えーぐみ。"}

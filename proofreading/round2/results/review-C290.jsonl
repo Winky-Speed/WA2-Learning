@@ -55,7 +55,7 @@
 {"id":"C-234456daca932610","old":"き","decision":"keep","new":"","reason":"命对方用心听，聞く命令形きけ"}
 {"id":"C-dc96907165983cc8","old":"じ","decision":"keep","new":"","reason":"后文换算凌晨三点，时刻单位じ"}
 {"id":"C-efdfb2851d85a5fc","old":"ことば","decision":"keep","new":"","reason":"指邮件里像朋友间的祝贺语"}
-{"id":"C-9e720bbcedb7d8c3","old":"いち","decision":"keep","new":"","reason":"蒸制又能减脂，一石二鳥起音いち"}
+{"id":"C-9e720bbcedb7d8c3","old":"いち","decision":"change","new":"いっ","reason":"一石二鳥指一举两得，一在石前促音化，与せき、にちょう合读いっせきにちょう。"}
 {"id":"C-3100ee6d3af5715c","old":"ふか","decision":"keep","new":"","reason":"形容与和纱联系深，深い作状语"}
 {"id":"C-649bde96797cf89d","old":"たけや","decision":"keep","new":"","reason":"拿饭塚武也如今和大学时代对照"}
 {"id":"C-b61200f4ac8acd11","old":"ま","decision":"keep","new":"","reason":"催对方认输，名词負け取ま"}

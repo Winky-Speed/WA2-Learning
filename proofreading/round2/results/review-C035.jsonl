@@ -44,7 +44,7 @@
 {"id":"C-f5ae816ebee27585","old":"あ","decision":"keep","new":"","reason":"写牙齿碰上去的动作，歯を当てる取あ。"}
 {"id":"C-bfda5bb7e2dfba6d","old":"こお","decision":"keep","new":"","reason":"让冷风把泪水冻住，凍らせた首字读こお。"}
 {"id":"C-dc0ac6911ece53c0","old":"う","decision":"keep","new":"","reason":"同样一幕浮现眼前，浮かんだ中浮取う。"}
-{"id":"C-10469ec2c641b2e1","old":"くみ","decision":"keep","new":"","reason":"邻座所在三年级E班，組表班级读くみ。"}
+{"id":"C-10469ec2c641b2e1","old":"くみ","decision":"change","new":"ぐみ","reason":"两人同桌的教室属于三年Ｅ班，Ｅ組读えーぐみ。"}
 {"id":"C-80fc0cfc832326b7","old":"なが","decision":"keep","new":"","reason":"假装流下眼泪，涙を流す的流读なが。"}
 {"id":"C-23766c43e04ec616","old":"ひど","decision":"keep","new":"","reason":"自叹真是个差劲的人，酷い奴取ひど。"}
 {"id":"C-6d32efc4a0e0844a","old":"わる","decision":"keep","new":"","reason":"听声音询问身体是否不适，体調悪い取わる。"}

@@ -53,7 +53,7 @@
 {"id":"C-fa19a5a7a5d129cd","old":"なが","decision":"keep","new":"","reason":"预计编辑部忙乱将持续很久，長い取なが。"}
 {"id":"C-4e9fdbd89ae145e7","old":"ひと","decision":"keep","new":"","reason":"引用顾及别人困扰的话，人读ひと。"}
 {"id":"C-a6f5f426249c17ed","old":"さわ","decision":"keep","new":"","reason":"反问是否曾想摸，触りたがる源于さわる，取さわ。"}
-{"id":"C-0db39219beb27ae2","old":"くみ","decision":"keep","new":"","reason":"下句指明是音乐科的班级，Ｈ后組读くみ。"}
+{"id":"C-0db39219beb27ae2","old":"くみ","decision":"change","new":"ぐみ","reason":"后文说明Ｈ班是音乐科，班名中的組取ぐみ。"}
 {"id":"C-3b638fe49eca9620","old":"はな","decision":"keep","new":"","reason":"即使能谈也不改行程，話せても取はな。"}
 {"id":"C-429087378bd466f4","old":"あつ","decision":"keep","new":"","reason":"指被她们召来的众人，集められた取あつ。"}
 {"id":"C-1608d08372a5bb1e","old":"か","decision":"keep","new":"","reason":"警察请对方写下住址电话，書いて取か。"}

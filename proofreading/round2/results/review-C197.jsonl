@@ -37,7 +37,7 @@
 {"id":"C-694f26453520be87","old":"はじ","decision":"keep","new":"","reason":"头一回看见这样的冬马，はじめて仅取はじ。"}
 {"id":"C-08d8c58fc861745c","old":"た","decision":"keep","new":"","reason":"冬马吃完再服药，食べ終わる开头为たべ。"}
 {"id":"C-87a538adde64875a","old":"ひ","decision":"keep","new":"","reason":"把想躲的心硬拽出来，ひきずりだし取ひ。"}
-{"id":"C-5359e0b1a1edc769","old":"くみ","decision":"keep","new":"","reason":"毕业证上的三年Ａ班，班级标记組读くみ。"}
+{"id":"C-5359e0b1a1edc769","old":"くみ","decision":"change","new":"ぐみ","reason":"毕业证书上的三年Ａ班，Ａ組连读えーぐみ。"}
 {"id":"C-7c11f073930eb549","old":"たけや","decision":"keep","new":"","reason":"说没理由袒护自己的饭塚武也，名读たけや。"}
 {"id":"C-92efa8d02423afcc","old":"の","decision":"keep","new":"","reason":"北原静静喝茶，飲む接て音变成のんで。"}
 {"id":"C-84774b4e1effca6a","old":"はなし","decision":"keep","new":"","reason":"要结束的是谈话，話作宾语读はなし。"}

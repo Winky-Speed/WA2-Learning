@@ -1,5 +1,5 @@
 {"id":"C-af22bc4e7aa13548","old":"せつな","decision":"keep","new":"","reason":"提及小木曾雪菜的体贴，名读せつな。"}
-{"id":"C-f5d6572297f0ea00","old":"くみ","decision":"keep","new":"","reason":"北原自报Ｅ班班委，字母后班级单位读くみ。"}
+{"id":"C-f5d6572297f0ea00","old":"くみ","decision":"change","new":"ぐみ","reason":"北原介绍自己是Ｅ班前期委员，班名后缀取ぐみ。"}
 {"id":"C-c286dabbbb99591b","old":"て","decision":"keep","new":"","reason":"开拉链时动作生疏，手つき以て开头。"}
 {"id":"C-d338258cb3aa2617","old":"かあ","decision":"keep","new":"","reason":"雪菜劝妈妈少说两句，お母さん中取かあ。"}
 {"id":"C-5c5b6969948abcb9","old":"き","decision":"keep","new":"","reason":"数日前来机场时，来た用过去式读きた。"}

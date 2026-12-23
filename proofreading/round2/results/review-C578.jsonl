@@ -6,7 +6,7 @@
 {"id":"C-bd8c2dc2fd6fd4da","old":"あた","decision":"keep","new":"","reason":"给普通人带来绝望感，与えれば取あた。"}
 {"id":"C-149e417aeaed8de0","old":"はら","decision":"keep","new":"","reason":"说贴着自己的腹部，腹读はら。"}
 {"id":"C-abd87cc429734915","old":"くる","decision":"keep","new":"","reason":"断言让人高兴又难受，苦しく取くる。"}
-{"id":"C-35793e6fcf4f11c4","old":"くみ","decision":"unsure","new":"","reason":"早坂自报Ｅ班，字母班名后的組读くみ或ぐみ缺少校内用法依据。"}
+{"id":"C-35793e6fcf4f11c4","old":"くみ","decision":"change","new":"ぐみ","reason":"早坂自报Ｅ班，按班名的常用连读取ぐみ。"}
 {"id":"C-75ed50daab68c739","old":"みくだ","decision":"keep","new":"","reason":"自认高一等而看低依绪，見下そう取みくだ。"}
 {"id":"C-34d51a1a5030d489","old":"いち","decision":"keep","new":"","reason":"离开店还有一小时，一時間取いち。"}
 {"id":"C-d9e2238eaf49824b","old":"おお","decision":"keep","new":"","reason":"只轻拍却反应夸张，大げさ开头おお。"}

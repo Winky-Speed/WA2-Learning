@@ -25,7 +25,7 @@
 {"id":"C-87de17e7dacab7c6","old":"いったい","decision":"keep","new":"","reason":"加重询问到底何时的语气，一体读いったい。"}
 {"id":"C-db30eac7926fafcf","old":"いち","decision":"keep","new":"","reason":"说全校最轻浮的男生，学園一的后缀读いち。"}
 {"id":"C-44b83a818d29ff90","old":"いっき","decision":"keep","new":"","reason":"一下子塞入许多工作，一気に含促音取いっき。"}
-{"id":"C-b49d9e12a65402e7","old":"くみ","decision":"keep","new":"","reason":"峰城附属三年级Ｅ班，班级单位組读くみ。"}
+{"id":"C-b49d9e12a65402e7","old":"くみ","decision":"change","new":"ぐみ","reason":"介绍峰城附属三年Ｅ班时，Ｅ組按班名读えーぐみ。"}
 {"id":"C-88e22473f143c841","old":"おお","decision":"keep","new":"","reason":"喉咙承受的负担很大，大きい中大读おお。"}
 {"id":"C-6c26e477cd22523c","old":"はるき","decision":"keep","new":"","reason":"和雪菜并列的是北原，春希读はるき。"}
 {"id":"C-a6d59bcf57e9004d","old":"せつな","decision":"keep","new":"","reason":"想亲眼见到现在的小木曽，名雪菜读せつな。"}

@@ -94,7 +94,7 @@
 {"id":"C-6f78fb47eee0d3c7","old":"いっしゅん","decision":"keep","new":"","reason":"情绪只持续一刹那，いっしゅん中有促音。"}
 {"id":"C-360fcc2137e35adc","old":"なん","decision":"keep","new":"","reason":"指分析毫无意义，なんの意味もない取なん。"}
 {"id":"C-e1839589c4d1a2b0","old":"い","decision":"keep","new":"","reason":"打算去依绪选的学部，いく去く。"}
-{"id":"C-889133e7198cb784","old":"くみ","decision":"unsure","new":"","reason":"春希冲进Ａ班，字母班名后接くみ或ぐみ，缺少校内惯读线索。"}
+{"id":"C-889133e7198cb784","old":"くみ","decision":"change","new":"ぐみ","reason":"春希冲进Ａ班教室，按班级名Ａ組读えーぐみ。"}
 {"id":"C-86518fdc9580ebd0","old":"と","decision":"keep","new":"","reason":"无法阻止和纱骂慢，とめられなかった取と。"}
 {"id":"C-c2cea811bed2556d","old":"あゆ","decision":"keep","new":"","reason":"走向房间的步伐，名词あゆみ去み。"}
 {"id":"C-92d244074ec67de1","old":"で","decision":"keep","new":"","reason":"讨论能否参加比赛，でる取で。"}

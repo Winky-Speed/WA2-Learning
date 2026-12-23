@@ -79,7 +79,7 @@
 {"id":"C-6b6eb68941d017f2","old":"ちから","decision":"keep","new":"","reason":"指动作施加的力道，力を強める取ちから。"}
 {"id":"C-4f1c3585d48074b2","old":"せつな","decision":"keep","new":"","reason":"靠向かずさ的是小木曽，名雪菜读せつな。"}
 {"id":"C-270f68884d2fcb90","old":"ちから","decision":"keep","new":"","reason":"与软弱内心相对的强大力量，力读ちから。"}
-{"id":"C-c5ebb2da8019f32d","old":"くみ","decision":"keep","new":"","reason":"北原担任三年Ｅ班委员长，班级的組读くみ。"}
+{"id":"C-c5ebb2da8019f32d","old":"くみ","decision":"change","new":"ぐみ","reason":"北原是三年Ｅ班委员长，班级后缀組取ぐみ。"}
 {"id":"C-5aa1937f2fca8886","old":"いだ","decision":"keep","new":"","reason":"对男性产生兴趣用興味を抱く，抱いた取いだ。"}
 {"id":"C-08ba2686a04f359e","old":"お","decision":"keep","new":"","reason":"从根部啪地折断，折れる的折读お。"}
 {"id":"C-8daca13cd1bb9d5f","old":"おと","decision":"keep","new":"","reason":"钢琴声一直中断，ピアノの音通常读おと。"}

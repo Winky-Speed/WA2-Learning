@@ -43,7 +43,7 @@
 {"id":"C-0f729d1c48878d95","old":"い","decision":"keep","new":"","reason":"到现在都说不出口，言えねえ由いえない来。"}
 {"id":"C-c88ebea2a6f4bc75","old":"きょく","decision":"keep","new":"","reason":"评价想听的那首乐曲，曲读きょく。"}
 {"id":"C-5040959bc08f2078","old":"さん","decision":"keep","new":"","reason":"到场连喝三杯，三取さん，联查杯为浊音ばい。"}
-{"id":"C-04bba9c9d00ff543","old":"くみ","decision":"keep","new":"","reason":"毕业点名三年Ａ班，字母后組读くみ。"}
+{"id":"C-04bba9c9d00ff543","old":"くみ","decision":"change","new":"ぐみ","reason":"毕业点名时先报三年Ａ班，Ａ組按班名读えーぐみ。"}
 {"id":"C-276120a79f38b8ad","old":"はるき","decision":"keep","new":"","reason":"询问春希寒假计划，名はるき。"}
 {"id":"C-d5129faef34cc77e","old":"め","decision":"keep","new":"","reason":"小春眼神游移，目が泳ぐ首音め。"}
 {"id":"C-a0725818fafef1bd","old":"こえ","decision":"keep","new":"","reason":"分辨声音和面孔的主人，声为こえ。"}

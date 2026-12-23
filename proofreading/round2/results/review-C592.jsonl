@@ -1,6 +1,6 @@
 {"id":"C-ac1d14730a2e41d5","old":"からだ","decision":"keep","new":"","reason":"和纱身体颤抖僵硬，身体读からだ。"}
 {"id":"C-686c92088620da70","old":"こ","decision":"keep","new":"","reason":"问真能来吗，口语可能形来れる取こ。"}
-{"id":"C-c9af5face5e7114d","old":"くみ","decision":"keep","new":"","reason":"可能带走雪菜的是Ａ班同学，組读くみ。"}
+{"id":"C-c9af5face5e7114d","old":"くみ","decision":"change","new":"ぐみ","reason":"指会把雪菜带回去的Ａ班同学，Ａ組读えーぐみ。"}
 {"id":"C-313f5f2f1b8efdcd","old":"てき","decision":"keep","new":"","reason":"与理性角度并列，感覚的后缀读てき。"}
 {"id":"C-1a2a7a9808416c9e","old":"くち","decision":"keep","new":"","reason":"表示含在嘴里，口の中取くち。"}
 {"id":"C-9e097405637d42d2","old":"てき","decision":"keep","new":"","reason":"将与几千人为敌，敵に回す取てき。"}

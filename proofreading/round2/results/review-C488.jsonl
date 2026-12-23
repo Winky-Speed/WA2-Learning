@@ -45,7 +45,7 @@
 {"id":"C-785027493856a1a2","old":"すご","decision":"keep","new":"","reason":"不愿冬马的过人之处遭忽视，凄さ的凄读すご。"}
 {"id":"C-81a1c647ffad21c2","old":"あ","decision":"keep","new":"","reason":"和好后不见面反倒奇怪，会わない的会读あ。"}
 {"id":"C-b5fec884d0ee5828","old":"こえ","decision":"keep","new":"","reason":"抱怨这时发出那种声音，声出す中的声读こえ。"}
-{"id":"C-123a2ae34e71d00b","old":"なん","decision":"keep","new":"","reason":"反驳说哪里能早点通知，も何も惯用读もなんも。"}
+{"id":"C-123a2ae34e71d00b","old":"なん","decision":"unsure","new":"","reason":"反问为何没早点通知，何も可按なにも读，也可能口语缩为なんも，文字不足以确定。"}
 {"id":"C-ac21b3e9832d461f","old":"おんな","decision":"keep","new":"","reason":"说两个女人不该继续喝酒，女二人开头读おんな。"}
 {"id":"C-f8b446f7fa819f8f","old":"きょう","decision":"keep","new":"","reason":"说今天没有时间返场，今日指演出当天读きょう。"}
 {"id":"C-86938e6590a3c7a8","old":"かみ","decision":"keep","new":"","reason":"相信力量由神明所赐，神様前段读かみ。"}

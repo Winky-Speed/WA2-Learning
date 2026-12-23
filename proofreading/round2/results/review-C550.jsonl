@@ -22,7 +22,7 @@
 {"id":"C-10048f915b18b167","old":"ご","decision":"keep","new":"","reason":"学园祭还有一个月，时段一月后接ご"}
 {"id":"C-020fb53de8142fde","old":"はなし","decision":"keep","new":"","reason":"姐姐们有要紧事商量，名词話读はなし"}
 {"id":"C-7388959a2833941c","old":"はるき","decision":"keep","new":"","reason":"说要代替北原春希，名字读はるき"}
-{"id":"C-6cb7d66afaf66f96","old":"くみ","decision":"keep","new":"","reason":"冬馬所属三年E班，班级后缀くみ"}
+{"id":"C-6cb7d66afaf66f96","old":"くみ","decision":"change","new":"ぐみ","reason":"介绍冬马所属的三年Ｅ班，Ｅ組连读えーぐみ。"}
 {"id":"C-e5aa0da2a4c37738","old":"いっかい","decision":"keep","new":"","reason":"假设每天只吃一次，一回促音读いっかい"}
 {"id":"C-fe5bb2a0e8cd3698","old":"たい","decision":"keep","new":"","reason":"飞快吃光早饭，平らげる取たい"}
 {"id":"C-bb8ec2b96fb56fca","old":"い","decision":"keep","new":"","reason":"表示事情不能那样办，そうは行かない取い"}

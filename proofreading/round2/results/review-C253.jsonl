@@ -92,7 +92,7 @@
 {"id":"C-71193dae5731d0fc","old":"ねん","decision":"keep","new":"","reason":"为升学花了一年时间，一年末段ねん。"}
 {"id":"C-c3591edb85818420","old":"よ","decision":"keep","new":"","reason":"四人小团体读よにんぐみ，四取よ，联查人組。"}
 {"id":"C-43baa507a7eaaeac","old":"せつな","decision":"keep","new":"","reason":"圣诞前夜相约的人是雪菜，ちゃん前读せつな。"}
-{"id":"C-581490fb9b763032","old":"くみ","decision":"keep","new":"","reason":"雪菜伸手碰Ｅ班教室门，班级字母后读くみ。"}
+{"id":"C-581490fb9b763032","old":"くみ","decision":"change","new":"ぐみ","reason":"雪菜伸手推Ｅ班教室的门，班名Ｅ組读えーぐみ。"}
 {"id":"C-fbb8ca00bf07034f","old":"ある","decision":"keep","new":"","reason":"雨势减小后邀请散步，歩かない取ある。"}
 {"id":"C-2f85afc4ed2b6a07","old":"つぎ","decision":"keep","new":"","reason":"处理完伤口下一步贴药，次表顺序读つぎ。"}
 {"id":"C-894eda52480c8dfa","old":"す","decision":"keep","new":"","reason":"有事隐瞒雪菜就闹别扭，拗ねる首音す。"}

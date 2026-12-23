@@ -45,7 +45,7 @@
 {"id":"C-d96c59a202ed7dd2","old":"なか","decision":"keep","new":"","reason":"在脑海里形成思维迷宫，頭の中读あたまのなか。"}
 {"id":"C-9a965645588a9739","old":"ゆが","decision":"keep","new":"","reason":"形容征服欲扭曲，歪んだ按ゆがんだ取ゆが。"}
 {"id":"C-362f022c40c4c5cb","old":"わたし","decision":"keep","new":"","reason":"当面质问对方如何看自己，口语自称わたし。"}
-{"id":"C-5a2fd86ef98f4c3a","old":"くみ","decision":"keep","new":"","reason":"水泽所在的班级用Ｄ組表示，組读くみ。"}
+{"id":"C-5a2fd86ef98f4c3a","old":"くみ","decision":"change","new":"ぐみ","reason":"用Ｄ班说明水泽的所属班级，Ｄ組读でぃーぐみ。"}
 {"id":"C-01ad81d6e70bd039","old":"せつな","decision":"keep","new":"","reason":"谈小木曽雪菜在追求什么，人名读せつな。"}
 {"id":"C-fe75dbf734b14e5e","old":"かた","decision":"keep","new":"","reason":"要向雪菜倾诉爱意，語ろう取かた。"}
 {"id":"C-10d53de8f205615f","old":"はるき","decision":"keep","new":"","reason":"依绪提到北原春希打工的地方，名读はるき。"}

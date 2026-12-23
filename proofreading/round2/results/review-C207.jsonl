@@ -7,7 +7,7 @@
 {"id":"C-018ac2ed9ef7cbe7","old":"ほう","decision":"keep","new":"","reason":"比较哪种男人更不可靠，の方が中方读ほう。"}
 {"id":"C-18451962fdb54573","old":"め","decision":"keep","new":"","reason":"借口眼睛进灰，身体部位目读め。"}
 {"id":"C-c529035be3c8542c","old":"で","decision":"keep","new":"","reason":"雪菜向家里打招呼出门，でかけて只填で。"}
-{"id":"C-8ff8d9b3b1607043","old":"くみ","decision":"keep","new":"","reason":"指曾与岛津同在的Ｂ班，字母后接くみ。"}
+{"id":"C-8ff8d9b3b1607043","old":"くみ","decision":"change","new":"ぐみ","reason":"提到曾同在Ｂ班的岛津，Ｂ組连读びーぐみ。"}
 {"id":"C-1302f1d395caade9","old":"ひと","decision":"keep","new":"","reason":"暗自咬紧嘴唇，ひとしれず中的人读ひと。"}
 {"id":"C-c56b1ec5340897f6","old":"せつな","decision":"keep","new":"","reason":"峰城昔日偶像全名小木曽雪菜，名取せつな。"}
 {"id":"C-e434de6d101b766e","old":"すう","decision":"keep","new":"","reason":"回溯十多年岁月，じゅうすうねん中段取すう。"}
