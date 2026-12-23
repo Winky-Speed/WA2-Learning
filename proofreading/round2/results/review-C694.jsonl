@@ -48,7 +48,7 @@
 {"id":"C-7b0f8a3754b26dc4","old":"べつ","decision":"keep","new":"","reason":"辩解自己没说不好，別に在此读べつに。"}
 {"id":"C-40f3467e54563bb3","old":"おな","decision":"keep","new":"","reason":"以前问过同一件事，同じ的じ在外取おな。"}
 {"id":"C-a6cc55514bb2945e","old":"すこ","decision":"keep","new":"","reason":"朋友稍感吃惊，少しばかり的少读すこ。"}
-{"id":"C-cbb6a7dae8944555","old":"くみ","decision":"unsure","new":"","reason":"点名报三年Ｂ班，くみ与ぐみ缺校内注音，联查前句C829-36的Ａ組。"}
+{"id":"C-cbb6a7dae8944555","old":"くみ","decision":"change","new":"ぐみ","reason":"点名先报三年Ｂ班及人数，Ｂ組读びーぐみ。"}
 {"id":"C-4cb0b6b0f9521113","old":"いま","decision":"keep","new":"","reason":"想马上就吃，今すぐ中今读いま。"}
 {"id":"C-d0470a9c5220594f","old":"ふつか","decision":"keep","new":"","reason":"距音乐会仅剩两天，括号含２日全词ふつか。"}
 {"id":"C-3dc5cb251fa7a67c","old":"しあわ","decision":"keep","new":"","reason":"期望更多人幸福，幸せ接外面的せ取しあわ。"}

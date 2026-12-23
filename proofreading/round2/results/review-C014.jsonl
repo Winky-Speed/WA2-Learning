@@ -67,7 +67,7 @@
 {"id":"C-678c4c33ad97f230","old":"まえ","decision":"keep","new":"","reason":"指人手不足是一小时前的事，１時間前末字取まえ。"}
 {"id":"C-bb1895123b5ffd3f","old":"わけ","decision":"keep","new":"","reason":"强调绝不能让小木曽丢脸，訳にはいかない中訳读わけ。"}
 {"id":"C-eb648f4147fc2711","old":"わる","decision":"keep","new":"","reason":"叮嘱一不舒服就说，気分が悪くなる取わる。"}
-{"id":"C-b019a09496f9c30b","old":"くみ","decision":"keep","new":"","reason":"雪菜自报三年级A班，班级单位組读くみ。"}
+{"id":"C-b019a09496f9c30b","old":"くみ","decision":"change","new":"ぐみ","reason":"雪菜撤回弃权时自报三年Ａ班，Ａ組读えーぐみ。"}
 {"id":"C-a3baf2684de9c9c4","old":"ぐち","decision":"keep","new":"","reason":"说双方互相挖苦，憎まれ口中的口连浊取ぐち。"}
 {"id":"C-55ba61203a6635f9","old":"いや","decision":"keep","new":"","reason":"表示不愿出游时与男友分离，嫌だ取いや。"}
 {"id":"C-98729190d8d75e44","old":"どお","decision":"keep","new":"","reason":"对方的反应如预期，予想通り中通读浊音どお。"}

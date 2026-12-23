@@ -93,7 +93,7 @@
 {"id":"C-1a8b1f9cb839956b","old":"あら","decision":"keep","new":"","reason":"让かずさ的生疏显露无遗，露わにする的露读あら。"}
 {"id":"C-df5aebd9e4c5bfb8","old":"せつな","decision":"keep","new":"","reason":"雪菜向春希提问，提问者的名雪菜读せつな。"}
 {"id":"C-d1a752df32e8c682","old":"くん","decision":"keep","new":"","reason":"称呼去过附校采访的北原，姓后敬称君读くん。"}
-{"id":"C-a62283be1fbf56b5","old":"なんびゃく","decision":"keep","new":"","reason":"感叹等候中几百次看钟，何百回前项浊化读なんびゃく。"}
+{"id":"C-a62283be1fbf56b5","old":"なんびゃく","decision":"change","new":"なんびゃっ","reason":"说自己看了几百次钟，何百回读なんびゃっかい。回读かい，前段何百须促音化。"}
 {"id":"C-0387f060ab5ae17e","old":"すべ","decision":"keep","new":"","reason":"当初视为自己全部的过去，名词全て取すべ接て。"}
 {"id":"C-b7afa97c7191c509","old":"ひとつき","decision":"keep","new":"","reason":"特训从一个多月前开始，一月表时长读ひとつき。"}
 {"id":"C-5fb4a1a502d964b1","old":"せつな","decision":"keep","new":"","reason":"舞台上闪耀的是小木曾雪菜，名读せつな。"}

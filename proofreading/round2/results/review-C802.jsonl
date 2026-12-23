@@ -51,7 +51,7 @@
 {"id":"C-bfdefabec1370509","old":"おも","decision":"keep","new":"","reason":"有经验的人说话有分量，重み取おも。"}
 {"id":"C-2393b67cc6a94c98","old":"おく","decision":"keep","new":"","reason":"冬马晚了五分钟，遅れる取おく。"}
 {"id":"C-2ccc5ba68de6998a","old":"ふたり","decision":"keep","new":"","reason":"专属于两个人的世界，二人だけ取ふたり。"}
-{"id":"C-331c9b864e3f27eb","old":"くみ","decision":"unsure","new":"","reason":"毕业证上Ａ组仅知班名，字母后くみ或ぐみ缺明确读法。"}
+{"id":"C-331c9b864e3f27eb","old":"くみ","decision":"change","new":"ぐみ","reason":"毕业证书上杉浦小春的班级为三年Ａ班，Ａ組读えーぐみ。"}
 {"id":"C-1f9e49f4b4ba3032","old":"なに","decision":"keep","new":"","reason":"与不增加并列也不减少，何も引かず取なに。"}
 {"id":"C-644b47f297327ef2","old":"わ","decision":"keep","new":"","reason":"称武也是我的朋友，所有表达我が取わ。"}
 {"id":"C-920081e8ee07705a","old":"さん","decision":"keep","new":"","reason":"委员长是三年级生，三年生首字读さん。"}

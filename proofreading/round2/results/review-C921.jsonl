@@ -59,7 +59,7 @@
 {"id":"C-760858634db9c7ba","old":"だいがく","decision":"keep","new":"","reason":"指歌曲传到的大学校园，大学读だいがく"}
 {"id":"C-3a593abd0239c56b","old":"せつな","decision":"keep","new":"","reason":"呼喊小木曽雪菜，读せつな，促音在外"}
 {"id":"C-b0bff6dfdd9b4257","old":"い","decision":"keep","new":"","reason":"说工作鲜能按计划推进，行く取い"}
-{"id":"C-1faefddf68b24f88","old":"くみ","decision":"unsure","new":"","reason":"冬马所在班级Ｅ組，字母后くみ或ぐみ无从确认"}
+{"id":"C-1faefddf68b24f88","old":"くみ","decision":"change","new":"ぐみ","reason":"冬馬かずさ的所属班级是三年Ｅ班，Ｅ組读いーぐみ。"}
 {"id":"C-e3cac92af68d291a","old":"おんなのこ","decision":"keep","new":"","reason":"指即将读大学的女孩，女の子读おんなのこ"}
 {"id":"C-8ef690816493c08f","old":"き","decision":"keep","new":"","reason":"对冬马有所顾及，気を使う用き"}
 {"id":"C-94595eb1f00ff5b4","old":"いた","decision":"keep","new":"","reason":"忍受种种痛苦，痛み去み读いた"}

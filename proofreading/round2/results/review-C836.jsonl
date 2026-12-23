@@ -90,7 +90,7 @@
 {"id":"C-76a2fcfdd8393786","old":"はな","decision":"keep","new":"","reason":"说也许不该告诉雪菜，話す取はな。"}
 {"id":"C-8f5c4bd8dcc6df5c","old":"し","decision":"keep","new":"","reason":"警告事后说没听我可不管，知りません取し。"}
 {"id":"C-2d7eaae8c593786c","old":"はなし","decision":"keep","new":"","reason":"从春希的讲述中得知，名词話读はなし。"}
-{"id":"C-fedcf562f77b4e0b","old":"くみ","decision":"unsure","new":"","reason":"鬼屋所属班级Ｅ組，字母后くみ或ぐみ缺读音提示。"}
+{"id":"C-fedcf562f77b4e0b","old":"くみ","decision":"change","new":"ぐみ","reason":"相约去Ｅ班办的鬼屋，Ｅ組读いーぐみ。"}
 {"id":"C-b9e6b7b704fef400","old":"うご","decision":"keep","new":"","reason":"电车一直运行到早上，動いてる取うご。"}
 {"id":"C-a1348bee7c57a7aa","old":"あ","decision":"keep","new":"","reason":"约好今天见面，会う去う取あ。"}
 {"id":"C-1fc8f3b90dd1471e","old":"ゆる","decision":"keep","new":"","reason":"假设他肯原谅，許して取ゆる。"}

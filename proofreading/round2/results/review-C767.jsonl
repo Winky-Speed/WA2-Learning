@@ -77,7 +77,7 @@
 {"id":"C-220c940cef8678eb","old":"き","decision":"keep","new":"","reason":"从くる换作敬体，来在ます前变き。"}
 {"id":"C-b47c997397fa3b15","old":"きも","decision":"keep","new":"","reason":"谈又难受又舒服的感觉，気持ち只填きも。"}
 {"id":"C-5aebe9e554125542","old":"き","decision":"keep","new":"","reason":"临别叮嘱当心感冒，気をつける起首读き。"}
-{"id":"C-b034ff1f1c5b55ed","old":"くみ","decision":"unsure","new":"","reason":"列冬馬的班级和学号，同C760-61，Ｅ后是否浊化为ぐみ未明。"}
+{"id":"C-b034ff1f1c5b55ed","old":"くみ","decision":"change","new":"ぐみ","reason":"班级和学号并列，冬馬所属的Ｅ組读いーぐみ。"}
 {"id":"C-588cd52712c2755e","old":"お","decision":"keep","new":"","reason":"要求放自己下去，他动词降ろす起首为お。"}
 {"id":"C-6b928ddccdd13ce7","old":"うえ","decision":"keep","new":"","reason":"指躺在床上作噩梦，ベッドの上表位置读うえ。"}
 {"id":"C-1be94c9e7c2f5f1e","old":"い","decision":"keep","new":"","reason":"主动把舌头伸进去，他动词入れる取い。"}

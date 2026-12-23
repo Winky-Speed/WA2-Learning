@@ -58,7 +58,7 @@
 {"id":"C-79c668776af2ad9f","old":"やす","decision":"keep","new":"","reason":"かずさ提议休息，休もう取やす"}
 {"id":"C-dcd87b4b0f1e0c45","old":"へん","decision":"keep","new":"","reason":"觉得自己最近不对劲，変だ取へん"}
 {"id":"C-eaf3d299b552fe9b","old":"ねん","decision":"keep","new":"","reason":"耗费六年没进展，年取ねん，联查C194-23六与C593-63掛"}
-{"id":"C-466bee48b8c0270c","old":"くみ","decision":"unsure","new":"","reason":"报冬馬所在Ｅ班，联查C520-87与C682-49，字母后くみ或ぐみ难分"}
+{"id":"C-466bee48b8c0270c","old":"くみ","decision":"change","new":"ぐみ","reason":"最后点到三年Ｅ班的冬馬，Ｅ組读いーぐみ。"}
 {"id":"C-d715e3bf6face2b4","old":"かえ","decision":"keep","new":"","reason":"难得能在午夜前回去，帰れる取かえ"}
 {"id":"C-5fde0ac57f391dbe","old":"あいて","decision":"keep","new":"","reason":"不使对方难受，相手读あいて"}
 {"id":"C-552892a6888c5e65","old":"ちが","decision":"keep","new":"","reason":"强调自己与母亲不同，違う取ちが"}

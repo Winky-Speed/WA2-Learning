@@ -67,7 +67,7 @@
 {"id":"C-53e3219494d5baa6","old":"しろ","decision":"keep","new":"","reason":"形容雪菜的手白皙，白くて用しろ"}
 {"id":"C-6b4244cbd594096c","old":"まえ","decision":"keep","new":"","reason":"约在大教堂前会合，前取まえ"}
 {"id":"C-671199f7b69d8688","old":"ことば","decision":"keep","new":"","reason":"互相说的短短几句话，言葉读ことば"}
-{"id":"C-d9fb322da0f337a3","old":"くみ","decision":"unsure","new":"","reason":"怕挡住Ａ班同学，字母后くみ或ぐみ难定"}
+{"id":"C-d9fb322da0f337a3","old":"くみ","decision":"change","new":"ぐみ","reason":"担心妨碍Ａ班同学，Ａ組读えーぐみ。"}
 {"id":"C-be9efb9ee72db838","old":"ことわ","decision":"keep","new":"","reason":"怕接连拒绝留下坏印象，断り用ことわ"}
 {"id":"C-5898efb8a9c0be62","old":"たからもの","decision":"keep","new":"","reason":"要归还给珍惜它的人，珍宝读たからもの"}
 {"id":"C-18215fca88c1bdc5","old":"ひと","decision":"keep","new":"","reason":"不迎合别人的意见，人读ひと"}

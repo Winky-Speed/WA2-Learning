@@ -83,7 +83,7 @@
 {"id":"C-b1c097189f2528b9","old":"しんぱい","decision":"keep","new":"","reason":"担忧对方今后的处境，心配读しんぱい"}
 {"id":"C-a55dc9eb03feb819","old":"かのじょ","decision":"keep","new":"","reason":"手捧药箱的她回指雪菜，彼女读かのじょ"}
 {"id":"C-8c9cb2f9468ff130","old":"い","decision":"keep","new":"","reason":"演奏带给母亲活下去的希望，いきる取い"}
-{"id":"C-a34fb0e5f6bd0718","old":"くみ","decision":"unsure","new":"","reason":"普通科Ｇ班，字母后くみ或ぐみ难定，联查同句C363-85的Ａ組及C618-46"}
+{"id":"C-a34fb0e5f6bd0718","old":"くみ","decision":"change","new":"ぐみ","reason":"普通科从Ａ班排到Ｇ班，Ｇ后表示班级的組读ぐみ。"}
 {"id":"C-d6d1867eb941358b","old":"い","decision":"keep","new":"","reason":"责怪五年后才说，言う按标准假名取い"}
 {"id":"C-3200fd5ef183329b","old":"せつな","decision":"keep","new":"","reason":"从友近处听说春希消息的是雪菜，读せつな"}
 {"id":"C-cb39155335462f42","old":"で","decision":"keep","new":"","reason":"选拔已有录取结果，内定が出る的出读で"}

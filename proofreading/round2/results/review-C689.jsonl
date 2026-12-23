@@ -96,5 +96,5 @@
 {"id":"C-98e5ce8f00838c72","old":"さい","decision":"keep","new":"","reason":"自贬为最底层的男人，最作前缀读さい"}
 {"id":"C-883954eada283bea","old":"き","decision":"keep","new":"","reason":"下定决心前来，来た取きた"}
 {"id":"C-4b1304bb0ad6347f","old":"きょう","decision":"keep","new":"","reason":"从今天起暂不能见面，今日表当日"}
-{"id":"C-0c93ea96493c6cac","old":"くみ","decision":"unsure","new":"","reason":"小木曽是Ａ班干事，联查C618-46，班名くみ或ぐみ难定"}
+{"id":"C-0c93ea96493c6cac","old":"くみ","decision":"change","new":"ぐみ","reason":"小木曽负责Ａ班的联络，班名Ａ組读えーぐみ。"}
 {"id":"C-c06d277175b285e8","old":"わか","decision":"keep","new":"","reason":"向和纱告别，別れを告げる表分手"}

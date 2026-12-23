@@ -36,7 +36,7 @@
 {"id":"C-ed2e6b8653bb342d","old":"きょう","decision":"keep","new":"","reason":"直到今天才旷工，今日になって用きょう"}
 {"id":"C-2e44053b6f441bfe","old":"ことわ","decision":"keep","new":"","reason":"不愿意就拒绝，ことわれば只取ことわ"}
 {"id":"C-fa131fe77422d2bc","old":"ふ","decision":"keep","new":"","reason":"用唇轻触后颈，触れる的触读ふ"}
-{"id":"C-36103c35386e786e","old":"くみ","decision":"unsure","new":"","reason":"班名Ａ組未注音，字母后くみ与ぐみ难定"}
+{"id":"C-36103c35386e786e","old":"くみ","decision":"change","new":"ぐみ","reason":"学籍所列班级为三年Ａ班，Ａ組读えーぐみ。"}
 {"id":"C-4c13bcccd69bd5d5","old":"こうむ","decision":"change","new":"かぶ","reason":"主动把责任揽到自己身上，責任を被る用かぶる"}
 {"id":"C-1de136e8960941a7","old":"まわ","decision":"keep","new":"","reason":"转去说服依绪，説得に回る取まわ"}
 {"id":"C-6060fc294f7db5c9","old":"じ","decision":"keep","new":"","reason":"明早十点集合，１０后钟点单位用じ"}

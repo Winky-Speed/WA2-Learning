@@ -33,7 +33,7 @@
 {"id":"C-da418880e7a1bc3e","old":"くん","decision":"keep","new":"","reason":"吉他君为绰号，君作称谓くん"}
 {"id":"C-bba9eea3fe819135","old":"うれ","decision":"keep","new":"","reason":"重复表达高兴，嬉しい用うれ"}
 {"id":"C-2f619ed5f9858d5a","old":"たけや","decision":"keep","new":"","reason":"商量分摊育儿假的武也，读たけや"}
-{"id":"C-720149c3b5251e2c","old":"くみ","decision":"unsure","new":"","reason":"点名结束Ａ班，字母后くみ或ぐみ难分，联查下句C694-51"}
+{"id":"C-720149c3b5251e2c","old":"くみ","decision":"change","new":"ぐみ","reason":"点名报完三年Ａ班，Ａ組读えーぐみ。"}
 {"id":"C-7f128a6cc8f0b652","old":"ふ","decision":"keep","new":"","reason":"雪菜没有提及那件事，触れる取ふ"}
 {"id":"C-41f642029dd1cdda","old":"と","decision":"keep","new":"","reason":"闭眼止住泪水，涙を止める用と"}
 {"id":"C-51f1b81dfb9aa1e7","old":"ま","decision":"keep","new":"","reason":"受力扭曲，ねじ曲げる填ま"}

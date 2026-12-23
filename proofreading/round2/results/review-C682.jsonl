@@ -46,7 +46,7 @@
 {"id":"C-80d0ba9935ad8f82","old":"せいけい","decision":"keep","new":"","reason":"据面孔判断并非政经系学生，政経读せいけい"}
 {"id":"C-b74649e65f6a7a34","old":"やさ","decision":"keep","new":"","reason":"幸福感让かずさ心软，やさしく取やさ"}
 {"id":"C-c75d62465c3be9b2","old":"きょう","decision":"keep","new":"","reason":"明确指平安夜当天，今日读きょう"}
-{"id":"C-ce259a30dcbc6777","old":"くみ","decision":"unsure","new":"","reason":"本班为Ｅ班，未标明字母后用くみ或ぐみ，联查C618-46与C663-86"}
+{"id":"C-ce259a30dcbc6777","old":"くみ","decision":"change","new":"ぐみ","reason":"这里指自己所在的Ｅ班，Ｅ組读いーぐみ。"}
 {"id":"C-8801b3dd19cc2d47","old":"きょう","decision":"keep","new":"","reason":"指今天没问题，具体当天用きょう"}
 {"id":"C-407c7d841fff381c","old":"まえ","decision":"keep","new":"","reason":"回忆五年前为学园祭熬夜，前读まえ"}
 {"id":"C-d364088f0bd8c860","old":"なん","decision":"unsure","new":"","reason":"闲聊连休有何喜事，何か可读なにか或口语なんか"}

@@ -43,7 +43,7 @@
 {"id":"C-a0ac39014c8f4adb","old":"なに","decision":"keep","new":"","reason":"无论被说什么都不动摇，何を读なにを。"}
 {"id":"C-02edb2854cea437c","old":"あす","decision":"unsure","new":"","reason":"询问明天是否去追加演出，あす和あした均可，缺读法提示。"}
 {"id":"C-71006086b2d82372","old":"つ","decision":"keep","new":"","reason":"没料到会把那两人带来，つれてくる取つ。"}
-{"id":"C-9bcc7ce224ab4ba0","old":"くみ","decision":"unsure","new":"","reason":"雪菜所在三年Ａ班，字母班名未注明校内惯读，くみ或ぐみ难定。"}
+{"id":"C-9bcc7ce224ab4ba0","old":"くみ","decision":"change","new":"ぐみ","reason":"人物介绍写明雪菜在三年Ａ班，Ａ組的組读ぐみ。"}
 {"id":"C-42d8a98a52f73f9e","old":"せつな","decision":"keep","new":"","reason":"照片里没拿话筒的是雪菜，名读せつな。"}
 {"id":"C-023104c6035b85fe","old":"き","decision":"keep","new":"","reason":"表示终于来到此处，やってきて中取き。"}
 {"id":"C-5f4c144388dc4218","old":"いま","decision":"keep","new":"","reason":"拿过去回复邮件的情形和现在比，今读いま。"}

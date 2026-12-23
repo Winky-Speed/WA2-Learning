@@ -73,7 +73,7 @@
 {"id":"C-ef60f1c247c47920","old":"か","decision":"keep","new":"","reason":"觉得哪方面都赢不了雪菜，勝てない取か"}
 {"id":"C-ecf48a61cc2145c7","old":"そと","decision":"keep","new":"","reason":"躲到没有外界刺激之处，外から用そと"}
 {"id":"C-40938d39a338a81f","old":"いま","decision":"keep","new":"","reason":"反复指当下，后一个今与は搭配读いま"}
-{"id":"C-1e9cbfde1bcddf86","old":"くみ","decision":"unsure","new":"","reason":"鬼屋所属Ｅ班，組在字母后くみ和ぐみ均可能"}
+{"id":"C-1e9cbfde1bcddf86","old":"くみ","decision":"change","new":"ぐみ","reason":"谈到Ｅ班的鬼屋让人害怕，Ｅ組读いーぐみ。"}
 {"id":"C-0c1c04eee0e3279d","old":"ほう","decision":"keep","new":"","reason":"往车站方向返回，駅の方读ほう"}
 {"id":"C-8bc3086cd1534ec0","old":"まえ","decision":"keep","new":"","reason":"指在便利店看书的你，お前中前为まえ"}
 {"id":"C-60c0599a0f52abb0","old":"つぎ","decision":"keep","new":"","reason":"接下来说出口的台词，次に用つぎ"}

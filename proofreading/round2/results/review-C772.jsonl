@@ -32,7 +32,7 @@
 {"id":"C-9e0a86e8614f0f29","old":"いま","decision":"keep","new":"","reason":"描述和纱此刻生气的状态，今读いま。"}
 {"id":"C-f4d7113de46399e4","old":"がい","decision":"keep","new":"","reason":"反问是否够朋友，接C761-97友達后甲斐连浊为がい。"}
 {"id":"C-d8cfce2f4d10ebb0","old":"かのじょ","decision":"keep","new":"","reason":"承接冬馬さん指没注意到雪菜的她，读かのじょ。"}
-{"id":"C-5d5967edf1d97fbd","old":"くみ","decision":"unsure","new":"","reason":"柳原朋的二年Ｃ班仅见字母，校内称くみ或ぐみ难定。"}
+{"id":"C-5d5967edf1d97fbd","old":"くみ","decision":"change","new":"ぐみ","reason":"柳原朋的班级是二年Ｃ班，字母后表示班级的組读ぐみ。"}
 {"id":"C-26c15f90750e7ad1","old":"いっかん","decision":"keep","new":"","reason":"说这也是重返社会的一环，一環促音读いっかん。"}
 {"id":"C-5a0adcd177d6cab8","old":"ふたり","decision":"keep","new":"","reason":"特意强调我们两人收拾残局，二人取ふたり。"}
 {"id":"C-2288a77a48d18138","old":"す","decision":"keep","new":"","reason":"说在喜欢上这孩子之前，好きになる取す。"}

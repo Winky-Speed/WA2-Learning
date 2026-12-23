@@ -33,7 +33,7 @@
 {"id":"C-0335874041cdda9e","old":"め","decision":"keep","new":"","reason":"指货架第二层，序数后缀目读め"}
 {"id":"C-0551e724093a4ca4","old":"しんぱい","decision":"keep","new":"","reason":"重复承认确实担心，心配第二次仍读しんぱい"}
 {"id":"C-2fe0334460244627","old":"よう","decision":"keep","new":"","reason":"用要するに归纳前文，首字读よう"}
-{"id":"C-c0a1ff467cf95444","old":"ぐみ","decision":"unsure","new":"","reason":"Ｅ为班级字母，缺线索确定組读くみ或连浊ぐみ"}
+{"id":"C-c0a1ff467cf95444","old":"ぐみ","decision":"keep","new":"","reason":"指最近感到空虚的Ｅ班同学，Ｅ組读いーぐみ。"}
 {"id":"C-13802dcdeffbecde","old":"だいがく","decision":"keep","new":"","reason":"问夺冠能否得到大学推荐，大学读だいがく"}
 {"id":"C-e81b886ae76b0e0d","old":"いま","decision":"keep","new":"","reason":"今か今か表示迫切等候，首个今读いま"}
 {"id":"C-cd67b8f4d51e4620","old":"こえ","decision":"keep","new":"","reason":"讨论嗓音高低和音量，声读こえ"}

@@ -24,7 +24,7 @@
 {"id":"C-a217cbe3d91a05c4","old":"おもいだ","decision":"keep","new":"","reason":"回想起来便觉尴尬，おもいだ接した"}
 {"id":"C-8fc3dbe258457145","old":"ふ","decision":"keep","new":"","reason":"用手帕擦掉，拭く假定形起音ふ"}
 {"id":"C-0e666b503610dbab","old":"きたな","decision":"keep","new":"","reason":"形容做法卑劣可憎，きたな后接さ"}
-{"id":"C-ce50566d76af77ae","old":"くみ","decision":"unsure","new":"","reason":"北原自报Ｅ班，字母后くみ或ぐみ难定，联查C767-80"}
+{"id":"C-ce50566d76af77ae","old":"くみ","decision":"change","new":"ぐみ","reason":"北原自报来自Ｅ班，Ｅ組读いーぐみ。"}
 {"id":"C-fe6fdcd99ab8269c","old":"ちから","decision":"keep","new":"","reason":"雪菜慢慢放松，力を抜く用ちから"}
 {"id":"C-553b826b2dc82a66","old":"ほんにん","decision":"keep","new":"","reason":"求签名前确认本人，ご后取ほんにん"}
 {"id":"C-14d2e7bfc832bd1c","old":"い","decision":"keep","new":"","reason":"笑赞对方敢说，言うねぇ按いう填い"}
