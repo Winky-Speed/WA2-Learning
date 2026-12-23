@@ -20,6 +20,7 @@ SECOND_COLUMNS = ('批次', '条数', '负责人', '模型', '状态', '保留',
                   '一致', '分歧', '任一轮存疑', '结果提交', '日期')
 README = ROOT.parent / 'README.md'
 APPLIED = ROOT.parent / 'readings/round1.csv'
+SECOND_APPLIED = ROOT.parent / 'readings/round2.csv'
 START = '<!-- wa2-progress:start -->'
 END = '<!-- wa2-progress:end -->'
 DECISIONS = ('keep', 'change', 'unsure')
@@ -243,6 +244,27 @@ def progress_bar(done, total):
     return '`' + '█' * filled + '░' * (20 - filled) + f'` **{percent:.2f}%**'
 
 
+def applied_positions():
+    """Count game positions separately from review tasks and repeated decisions."""
+    def load(path):
+        positions = {}
+        with path.open(encoding='utf8', newline='') as f:
+            for row in csv.DictReader(f):
+                key = row['chapter'], int(row['seq']), int(row['index'])
+                if key in positions or row['old'] == row['new']:
+                    raise ValueError(f'{path.name} 重复位置或无效改音 {key}')
+                positions[key] = row
+        return positions
+
+    first, second = load(APPLIED), load(SECOND_APPLIED)
+    shared = first.keys() & second.keys()
+    for key in shared:
+        a, b = first[key], second[key]
+        if (a['id'], a['new']) != (b['id'], b['old']):
+            raise ValueError(f'两轮位置表无法衔接 {key}')
+    return len(first), len(second), len(shared)
+
+
 def report(rows, batches, archived=None, second=None):
     archived = archived or {}
     second = second or {}
@@ -263,16 +285,24 @@ def report(rows, batches, archived=None, second=None):
     source = jobs.ruby_index()['entries'].values()
     readings = [entry for entry in source if entry['kind'] == '原作读音']
     restored = sum(entry['protected'] == 0 for entry in readings)
+    n1, n2, overlap = applied_positions()
     lines = [
         '## 注音校对进度',
         '',
         '| 轮次 | 已完成任务 | 已完成批次 | 任务完成率 |',
         '|---|---:|---:|---:|',
         f'| [第一轮 AI 精校](proofreading/round1/assignments.csv) | {count:,} / {total:,} | {len(first):,} / {len(rows):,} | {progress_bar(count, total)} |',
-        f'| [第二轮复核](proofreading/round2/assignments.csv) | {done:,} / {total:,} | {len(second):,} / {len(rows):,} | {progress_bar(done, total)} |',
+        f'| [第二轮 AI 精校](proofreading/round2/assignments.csv) | {done:,} / {total:,} | {len(second):,} / {len(rows):,} | {progress_bar(done, total)} |',
         '',
         (f"已对照 {done:,} 条，两轮读音一致 {compared['一致']:,} 条，分歧 {compared['分歧']:,} 条，任一轮存疑 {compared['存疑']:,} 条。"
          if done else '第二轮暂未收录完整批次。进度按通过校验的整批结果统计。'),
+        '',
+        '### 游戏字幕实际采用的修正',
+        '',
+        f'两轮共修正 **{n1+n2-overlap:,} 个不同位置**。[第一轮](readings/round1.csv)修正 {n1:,} 处，'
+        f'[第二轮](readings/round2.csv)修正 {n2:,} 处，其中 {overlap:,} 处是对第一轮的再次调整。',
+        '',
+        f'保留原作指定的 {len(readings)} 处读音（含补回的 {restored} 处）和 {len(source)-len(readings)} 处数字标记。',
         '',
         '<details>',
         '<summary>查看第一轮 AI 精校的分工和判断统计</summary>',
@@ -292,9 +322,7 @@ def report(rows, batches, archived=None, second=None):
     lines.extend([
         f"| **合计** | **{count:,}** | **{totals['keep']:,}** | **{totals['change']:,}** | **{totals['unsure']:,}** |",
         '',
-        '按任务 ID 计数，存疑表示已完成判断、读音仍待确认。'
-        f"第一轮 AI 精校版共调整[{totals['applied']:,} 处读音](readings/round1.csv)。",
-        f'另保留原作指定的 {len(readings)} 处读音（含补回的 {restored} 处）和 {len(source)-len(readings)} 处数字标记。',
+        '按任务 ID 计数，存疑表示已完成判断、读音仍待确认。',
         '',
         '</details>',
     ])

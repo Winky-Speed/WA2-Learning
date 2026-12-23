@@ -15,7 +15,7 @@
 | 修改校对方法或提交示例 | [校对指南](proofreading/README.md)，试校包也从中提取判断规则 |
 | 补充人物和作品用语 | [专名表](proofreading/GLOSSARY.md)，CI 从表格读取参考音 |
 | 修改首页统计、批次状态或计数方式 | [进度生成器](proofreading/progress.py)，不要手改生成区 |
-| 查看已发布的修正 | [位置修正表](readings/round1.csv)，按章节、句序、分词下标定位 |
+| 查看已采用的修正 | [第一轮位置表](readings/round1.csv)和[第二轮位置表](readings/round2.csv)，按章节、句序、分词下标定位 |
 
 除非任务要求，不扩大修改范围，不启动游戏或重新提取全剧本。交付时写明改动、验证结果及未验证部分。历史记录保留在 Git 和 PR 中，无需为每次修改新建文档。
 
@@ -35,8 +35,9 @@ python -X utf8 proofreading/round2/review.py compare K001 --text
 
 - [任务](proofreading/queue/)与[前后文](proofreading/context/)按 ID 配对。C 类按词形、原音和两侧短语境分组，L 类按词形和原音分组。
 - 第一轮依据[正式结果](proofreading/round1/results/)和[初审归档](proofreading/round1/archive/)。R、V 用正式结果，K 直接读归档，按 ID 只计一次。A、B 试校不计入进度。第一轮数据和[原作索引](proofreading/ruby.json)已锁定。
-- [第一轮批次表](proofreading/round1/assignments.csv)保留当时的分工与备注。前三类判断按任务数统计。「多位置组涉及位置」统计改音组覆盖的位置，「本版修正位置」统计真正采用的修正，含联读。第二轮的本轮判断与两轮对照是两种统计，分别合计。
+- [第一轮批次表](proofreading/round1/assignments.csv)保留当时的分工与备注。前三类判断按任务数统计。「多位置组涉及位置」统计改音组覆盖的位置，「本版修正位置」只统计第一轮实际采用的修正，含联读。首页对两轮位置去重后统计。
 - 位置表中的 `index` 是本版第一阶段分词下标，从 0 开始。即使表记相同，原作指定读音也只在对应位置有效。换游戏版本时先重新匹配位置，不能直接复用下标。
+- 第二轮的 `old` 是应用第一轮后的读音。`id` 标识实际调整的分词，`source` 标识触发本次修正的复核任务，联读或续页时两者可能不同。`prefix` 和 `prefix_kana` 用于把前面的数字与量词合在一起标音。更新位置表后先通过本地构建和原作核对，再同步构建及 CI 的校验值。
 
 ## 修改后怎么检查
 
@@ -56,7 +57,7 @@ python -X utf8 -m unittest discover -s proofreading
 | 环节 | 代码 | 核查重点 |
 | --- | --- | --- |
 | 提取与分词 | [extract.py](src/extract.py)、[dual.py](src/dual.py)、[phase1.py](src/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
-| 应用与打包 | [round1.py](src/round1.py)、[prepare.py](src/prepare.py)、[release.py](src/release.py) | 校验基线、位置和读音，保留脚本字节与等待控制，启动器和引擎成套 |
+| 应用与打包 | [readings.py](src/readings.py)、[prepare.py](src/prepare.py)、[release.py](src/release.py) | 校验基线、两轮位置、续页和读音，保留脚本字节与等待控制，启动器和引擎成套 |
 | 渲染与历史 | [text.c](src/text.c)、[backlog.inc](src/backlog.inc)、[latin.py](src/latin.py) | 切换语言、逐字显示、背景切换和历史返回均不改变剧情进度 |
 | 离线验证 | [verify_script.py](src/verify_script.py)、[layout_test.c](src/layout_test.c) | 脚本差异、排版跳过和越界均为零，注音数据库哈希匹配 |
 

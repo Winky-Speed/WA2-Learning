@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT/'.local'
 WORK = OUT/'work'
 HASHES = json.loads((ROOT/'hashes.json').read_text('utf8'))
-ROUND1_SHA = 'd9fcc79351005a5061fbcf0b79bcb8f9dd8f7745c31ddbe6f31ddd7bfd45c25c'
+ROUND2_SHA = '546ab679e3e50eee3360a2ebce82058cf5b9ec026aa67c075905e00aa2af6107'
 
 def sha(path):
     with path.open('rb') as stream:
@@ -56,7 +56,8 @@ def main():
             shutil.copyfile(file,WORK/file.name)
     shutil.copyfile(ROOT/'proofreading/check.py',WORK/'proof_check.py')
     if not args.baseline:
-        shutil.copyfile(ROOT/'readings/round1.csv',WORK/'round1.csv')
+        for table in ('round1.csv', 'round2.csv'):
+            shutil.copyfile(ROOT/'readings'/table, WORK/table)
     for step in ('latin.py','extract.py','dual.py','prepare.py','verify_script.py'):
         print('Running',step,flush=True)
         if args.baseline and step == 'prepare.py':
@@ -64,8 +65,8 @@ def main():
         else:
             python(step)
     digest=sha(WORK/'build/WA2Text.dat')
-    edition = '第一阶段基线' if args.baseline else '第一轮 AI 精校'
-    if digest != (HASHES['WA2Text.dat'] if args.baseline else ROUND1_SHA):
+    edition = '第一阶段基线' if args.baseline else '第二轮 AI 精校'
+    if digest != (HASHES['WA2Text.dat'] if args.baseline else ROUND2_SHA):
         sys.exit(f'{edition} 注音数据库校验失败，实际 SHA-256 为 {digest}')
     print(edition, '注音数据库校验通过', digest, flush=True)
     cc=[str(zig),'cc','-target','x86-windows-gnu','-O2','-s','-fno-strict-aliasing']

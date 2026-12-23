@@ -79,21 +79,33 @@ def protect(text, spans, changes, key):
     return inserts
 
 
-class Round1:
+class ReviewedReadings:
     def __init__(self, folder):
         with gzip.open(folder/'stage1.gz', 'rb') as stream:
             if hashlib.file_digest(stream, 'sha256').hexdigest() != BASELINE:
                 raise ValueError('第一轮 AI 精校所需的分词基线不匹配')
         self.rows = {}
         self.applied = self.restored = 0
-        with (folder/'round1.csv').open(encoding='utf8', newline='') as f:
+        self.load(folder/'round1.csv', 3510)
+        self.load(folder/'round2.csv', 1122)
+
+    def load(self, path, count):
+        seen = set()
+        with path.open(encoding='utf8', newline='') as f:
             for row in csv.DictReader(f):
                 key = row['chapter'], int(row['seq'])
                 page = self.rows.setdefault(key, {})
                 index = int(row['index'])
-                if index < 0 or index in page or not re.fullmatch('[ぁ-んー]+', row['new']):
+                if index < 0 or (key, index) in seen or not re.fullmatch('[ぁ-んー]+', row['new']):
                     raise ValueError(f'无效的精校位置或读音 {key} {index}')
+                seen.add((key, index))
+                if index in page:
+                    previous = page[index]
+                    if (previous['id'], previous['new']) != (row['id'], row['old']):
+                        raise ValueError(f'两轮读音衔接失败 {key} {index}')
+                    row['old'] = previous['old']
                 page[index] = row
+        assert len(seen) == count, path
 
     def apply(self, key, text, source):
         changes = self.rows.pop(key, {})
@@ -112,12 +124,27 @@ class Round1:
             else:
                 m = mark.fullmatch(text[start:end])
                 assert m[3] == item['old'] != item['new'], (key, item['id'])
-                replacement = reading(m[1], item['new'], result[end:])
+                word, kana = m[1], item['new']
+                prefix = item.get('prefix')
+                if prefix:
+                    # Group the number with its counter without reindexing later tags.
+                    assert not spans and item['prefix_kana'], key
+                    if prefix in ('一○', '三○'):
+                        i = int(item['index']) - 1
+                        assert i >= 0 and i not in changes and matches[i][1] == prefix[0]
+                        assert text[matches[i].end():start] == '○'
+                        start = matches[i].start()
+                    else:
+                        assert prefix.isdecimal() and text[:start].endswith(prefix)
+                        start -= len(prefix)
+                    word = prefix + word
+                    kana = item['prefix_kana'] + kana
+                replacement = reading(word, kana, result[end:])
                 self.applied += 1
             result = result[:start] + replacement + result[end:]
         assert plain(result) == plain(text), key
         return result
 
     def verify(self):
-        assert not self.rows and self.applied == 3510 and self.restored == 19
-        print('第一轮 AI 精校', self.applied, '处修正，补回原作注音 18 处（含续页共 19 次）')
+        assert not self.rows and self.applied == 4629 and self.restored == 19
+        print('两轮 AI 精校', self.applied, '处修正，补回原作注音 18 处（含续页共 19 次）')

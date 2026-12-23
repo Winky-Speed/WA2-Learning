@@ -17,6 +17,12 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(digest, 'c4fbb5bf6396f50e404264f0832138c6cbb457f7e789db68c0f628e56016d7db',
                          '第一轮 AI 精校位置表已变更，请核实原作注音并重新验证本地构建')
 
+    def test_published_round2_positions(self):
+        digest = hashlib.sha256(ci.SECOND_APPLIED.read_bytes()).hexdigest()
+        self.assertEqual(digest, '6dd338cc104333e480f74a1c3d64b896ad81487abc8acb496a2b816974400d28',
+                         '第二轮 AI 精校位置表已变更，请核实原作注音并重新验证本地构建')
+        self.assertEqual(ci.applied_positions(), (3510, 1122, 3))
+
     def test_section_idempotent(self):
         template = f'before\n{ci.START}\nold\n{ci.END}\nafter'
         result = ci.replace_section(template, 'new')

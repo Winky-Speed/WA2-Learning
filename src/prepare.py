@@ -61,8 +61,8 @@ def lines(baseline=False):
  calibrate()
  review=None
  if not baseline:
-  from round1 import Round1
-  review=Round1(base)
+  from readings import ReviewedReadings
+  review=ReviewedReadings(base)
  for line in gzip.open(base/'stage1.gz','rt',encoding='utf8'):
   s,i,c,t=line.rstrip('\n').split('\t')
   cn=bytes.fromhex(c)
@@ -92,6 +92,9 @@ def lines(baseline=False):
   t='\u3000'*left+t+'\u3000'*right
   assert re.sub(r'\[([^|]+)\|[^]]+\]',r'\1',t).replace('\x01','').rstrip('\n')==visible.rstrip('\n'),(last_key,repr(t[:30]),repr(visible[:30]))
   if review: t=review.apply(last_key,t,source)
+  if review and not mode:
+   assert t.startswith(previous_text.rstrip()), ('续页标注不一致', last_key)
+  previous_text=t
   jp=t.encode('cp932')
   ruby+=source.count('<R')
   body=source.encode('cp932')
