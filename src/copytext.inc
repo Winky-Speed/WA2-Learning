@@ -3,8 +3,9 @@
 #include "chinese.inc"
 enum { LINE_CHARS=2049 };
 
-static int copyText(WCHAR *out,const B *p,int cap,int jp,int lastSegment){
+static int decodeLine(WCHAR *out,const B *p,int cap,int jp,int lastSegment,B *fixed){
     int n=0,ruby=0,annotation=0;
+    if(fixed)memset(fixed,0,LINE_CHARS);
     const B *end=memchr(p,0,cap);
     if(!end)return 0;
     while(p<end){
@@ -14,6 +15,7 @@ static int copyText(WCHAR *out,const B *p,int cap,int jp,int lastSegment){
                 WCHAR wc=jp ? 0 : chineseGlyph(((unsigned)p[0]<<8)|p[1]);
                 if(!wc && MultiByteToWideChar(932,MB_ERR_INVALID_CHARS,(LPCSTR)p,2,&wc,1)!=1)
                     return 0;
+                if(fixed)fixed[n]=(B)ruby;
                 out[n++]=wc;
             }
             p+=2;
@@ -34,11 +36,17 @@ static int copyText(WCHAR *out,const B *p,int cap,int jp,int lastSegment){
             p+=2;
             while(p<end && *p>='0' && *p<='9')p++;
         }else{
-            if(!annotation && *p>=32 && *p!=127)out[n++]=*p;
+            if(!annotation && *p>=32 && *p!=127){
+                if(fixed)fixed[n]=(B)ruby;
+                out[n++]=*p;
+            }
             p++;
         }
     }
     while(n && (out[n-1]=='\n'||out[n-1]=='\r'))n--;
     out[n]=0;
     return n;
+}
+static int copyText(WCHAR *out,const B *p,int cap,int jp,int lastSegment){
+    return decodeLine(out,p,cap,jp,lastSegment,NULL);
 }

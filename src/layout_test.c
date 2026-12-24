@@ -63,6 +63,13 @@ int main(){
     if(!copyText(text,(const B*)"<F14<Rabc|xyz>\\n<W10>de>\\kfg",32,1,0)
        ||wcscmp(text,L"abcde"))return 21;
     if(!copyText(text,(const B*)"\x94\x5c\\k\x90\xcf",7,0,1)||wcscmp(text,L"的\r\n是"))return 22;
+    if(!decodeLine(text,(const B*)"X<Rab|c>Y\\k<RZ|x>",20,1,0,lineLocked) ||
+       wcscmp(text,L"XabY") || memcmp(lineLocked,"\0\1\1\0\0",5))return 27;
+    if(!decodeLine(text,(const B*)"X<Rab|c>Y\\k<RZ|x>",20,1,1,lineLocked) ||
+       wcscmp(text,L"XabY\r\nZ") || memcmp(lineLocked,"\0\1\1\0\0\0\1",7))return 28;
+    Selection continuation={.start=6,.end=7};
+    selectionReading(&continuation,(const B*)"X[ab|ka/\x82\xa9]Y\1[Z|ki/\x82\xab]",text);
+    if(wcscmp(continuation.kana,L"き"))return 29;
     RECT area={0,0,1920,1080};
     RECT pos=lookupPosition((RECT){200,240,1720,1050},area,96);
     if(pos.bottom>240)return 23;
@@ -87,7 +94,7 @@ int main(){
     fread(entries,sizeof(Index),count,f);fread(data,1,bytes,f);
     fclose(f);
     int n=0,fail=0,clipped=0;int low=100;
-    int checks=0,standard=0,timed=0;
+    int checks=0,standard=0,timed=0,withTags=0,withFixed=0;
     for(U i=0;i<count;i++){
         const Index *current=entries+i;
         int size=min(255,(int)i+1);
@@ -121,6 +128,36 @@ int main(){
                 printf("copy text failed %s %u language %d\n",entries[i].name,entries[i].id,lang);
                 return 25;
             }
+        }
+        if(!decodeLine(text,raw,2048,1,1024,lineLocked))return 30;
+        if(memchr(lineLocked,1,wcslen(text)))withFixed++;
+        if(!strcmp(entries[i].name,"1001")&&entries[i].id==2){
+            Selection airport={.end=2};
+            selectionReading(&airport,jp,text);
+            if(!lineLocked[0] || !lineLocked[1] || lineLocked[2] || wcscmp(airport.kana,L"ここ"))return 31;
+        }
+        // Exercise through the final annotated word, including embedded waits and page breaks.
+        int pos=0;
+        Selection lastWord={0};
+        for(const B *p=jp;*p;){
+            if(*p=='\n'||*p==1){p++;continue;}
+            int marked=(*p=='[');
+            if(marked)p++;
+            while(text[pos]=='\r'||text[pos]=='\n')pos++;
+            int start=pos;
+            do{p+=dbl(*p)?2:1;pos++;}while(marked&&*p!='|');
+            if(marked){
+                lastWord.start=start;lastWord.end=pos;
+                while(*p!=']')p+=dbl(*p)?2:1;
+                p++;
+            }
+        }
+        if(lastWord.end){
+            selectionReading(&lastWord,jp,text);
+            if(!lastWord.kana[0]){
+                printf("F8 reading mismatch %s:%u\n",entries[i].name,entries[i].id);return 32;
+            }
+            withTags++;
         }
         if(!sentence(line,jp,0,0)||strcmp((char*)line,(char*)raw))return 11;
         int k=0,w=0;
@@ -156,5 +193,6 @@ int main(){
     printf("%u messages %d layouts %d skipped %d overflows minimum glyph width %d\n",count,n,fail,clipped,low);
     printf("%d regular entries, %d entries with timing controls\n",standard,timed);
     printf("%u Chinese/Japanese lines decoded for F8\n",count*2);
+    printf("F8: %d lines with readings, %d lines with protected ruby\n",withTags,withFixed);
     return fail||clipped;
 }

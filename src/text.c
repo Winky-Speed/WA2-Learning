@@ -310,7 +310,8 @@ EXPORT WaBody(Args a){
     // In the backlog use the newest visible row. Never reveal a later novel segment.
     if(wantLookup && (!hist || (int)(slot/52-3)==(novel?0:min(4,size)-1))){
         int last=hist && (!novel||age) ? 1024 : max(0,*(int*)0x4cfc74-(phase==3||hist));
-        updateLookup(cn,translated?jp+strlen((const char*)jp)+1:NULL,last);
+        const Index *source=hist?recent[age]:byId(chapter,id);
+        updateLookup(cn,translated?jp:NULL,last,source,novel);
     }
     if(!translated)return ENGINE_TEXT(a);
     int segment=hist&&novel&&!age ? max(0,*(int*)0x4cfc74-1):1024;
