@@ -22,6 +22,11 @@ class Launch {
                     string file=Path.Combine(p[0]=="game"?install:home,p[1]);
                     using(FileStream stream=File.OpenRead(file)){
                         var actual=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
+                        if(p[1]=="WA2.exe" && actual=="@MOD@"){
+                            using(var backup=File.OpenRead(file+".wa2-original")){
+                                actual=BitConverter.ToString(sha.ComputeHash(backup)).Replace("-","").ToLowerInvariant();
+                            }
+                        }
                         if(actual!=p[2])throw new Exception("版本不匹配或文件已改变，请检查 "+p[1]);
                     }
                 }

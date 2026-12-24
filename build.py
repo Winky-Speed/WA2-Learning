@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from src.version import original_exe
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT/'.local'
@@ -37,8 +38,9 @@ def main():
         sys.exit('请将游戏和源码放在两个互不嵌套的目录。')
     for file,expected in HASHES.items():
         if file=='WA2Text.dat': continue
-        if not (g/file).is_file(): sys.exit('游戏缺少 '+file)
-        if sha(g/file)!=expected: sys.exit('版本不匹配，请检查 '+file)
+        path = original_exe(g) if file=='WA2.exe' else g/file
+        if not path.is_file(): sys.exit('游戏缺少 '+path.name)
+        if sha(path)!=expected: sys.exit('版本不匹配，请检查 '+path.name)
     print('Game files match the supported version.',flush=True)
     if args.check: return
     if sys.flags.optimize or os.getenv('PYTHONOPTIMIZE'):
@@ -74,6 +76,8 @@ def main():
     run(*cc,'layout_test.c','-luser32','-o','layout_test.exe')
     run(str(WORK/'layout_test.exe'),cwd=WORK/'build')
     python('release.py')
+    if not args.baseline:
+        python(str(ROOT / 'src/mod.py'))
     if args.pilot:
         folder=OUT/'WA2-Review'
         folder.mkdir(exist_ok=True)

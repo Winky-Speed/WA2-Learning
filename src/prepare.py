@@ -3,11 +3,12 @@ import struct,gzip,re,sys,shutil,hashlib,json
 base=Path(__file__).resolve().parent
 old=base
 from pak import g
+from version import original_exe
 import pefile
 out=base/'build'
 out.mkdir(exist_ok=True)
 def exe():
- b=bytearray((g/'WA2.exe').read_bytes())
+ b=bytearray(original_exe(g).read_bytes())
  assert hashlib.sha256(b).hexdigest()=='69c7871b6dc38a140a7ed61836ddec6f35d10cfaa3819d0573bcac34dd333bcb'
  pe=pefile.PE(data=bytes(b))
  # Link the extra rendering library only into this private study edition.

@@ -58,8 +58,11 @@ python -X utf8 -m unittest discover -s proofreading
 | --- | --- | --- |
 | 提取与分词 | [extract.py](src/extract.py)、[dual.py](src/dual.py)、[phase1.py](src/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
 | 应用与打包 | [readings.py](src/readings.py)、[prepare.py](src/prepare.py)、[release.py](src/release.py) | 校验基线、两轮位置、续页和读音，保留脚本字节与等待控制，启动器和引擎成套 |
+| MOD 安装与还原 | [mod.py](src/mod.py)、[ModSetup.cs](src/ModSetup.cs)、[version.py](src/version.py) | 压缩包只放安装器。用本地脚本重建字幕，核对学习版程序和字幕库哈希，验证还原后文件与安装前一致 |
 | 渲染与历史 | [text.c](src/text.c)、[backlog.inc](src/backlog.inc)、[latin.py](src/latin.py) | 切换语言、逐字显示、背景切换和历史返回均不改变剧情进度 |
 | 离线验证 | [verify_script.py](src/verify_script.py)、[layout_test.c](src/layout_test.c) | 脚本差异、排版跳过和越界均为零，注音数据库哈希匹配 |
+
+发布 MOD 前，关闭游戏，在完成默认构建后运行 `python -X utf8 tools/test_mod.py "D:\Games\WA2"`，将路径换成本机游戏目录。测试只在临时目录安装并还原，逐字节核对生成物和原版备份。
 
 需要回查原句时，先按首页说明完成本地构建，再在仓库根目录运行以下命令。定位表与完整文本只留本机。
 
