@@ -1,5 +1,6 @@
-// A report always describes a selection in the visible, decoded Japanese text.
+// A report always describes a selection in the visible, decoded text.
 // Source ruby flags come from the original <R...> controls, not a word list.
+enum { UNSURE, CORRECTION, TRANSLATION };
 typedef struct {
     const Index *source;
     int start,end,wordStart,wordEnd,locked,segment;
@@ -69,9 +70,15 @@ static WCHAR *quoteText(WCHAR *out,const WCHAR *src,int length){
     return out;
 }
 
+static int canReport(const Selection *s,int edit){
+    if(!lineValid || s->source!=lineSource || s->start<0 || s->end<=s->start ||
+       s->end>(int)wcslen(currentLine))return 0;
+    if(edit==TRANSLATION)return lookupLanguage==0;
+    return lookupLanguage==1 && s->source && (edit==UNSURE || (edit==CORRECTION && !s->locked));
+}
 static int writeFeedback(const Selection *s,int edit,const WCHAR *suggestion){
-    if(!s->source || s->start<0 || s->end<=s->start || s->end>(int)wcslen(currentLine)
-        || lookupLanguage!=1 || (edit && s->locked) || wcslen(suggestion)>100)return 0;
+    int cn=edit==TRANSLATION;
+    if(!canReport(s,edit) || wcslen(suggestion)>(cn?400:100))return 0;
     WCHAR dest[MAX_PATH];
     DWORD len=GetEnvironmentVariableW(L"LOCALAPPDATA",dest,MAX_PATH);
     if(!len || len>MAX_PATH-40)return 0;
@@ -80,14 +87,20 @@ static int writeFeedback(const Selection *s,int edit,const WCHAR *suggestion){
     lstrcatW(dest,L"\\feedback.jsonl");
     SYSTEMTIME now;
     GetSystemTime(&now);
-    WCHAR chapter[17]={0};
-    MultiByteToWideChar(932,0,s->source->name,16,chapter,16);
-    static WCHAR json[30000];
+    WCHAR location[80]=L"\"chapter\":null,\"id\":null";
+    if(s->source){
+        WCHAR chapter[17]={0};
+        MultiByteToWideChar(932,0,s->source->name,16,chapter,16);
+        swprintf(location,ARRAYSIZE(location),L"\"chapter\":\"%ls\",\"id\":%u",chapter,s->source->id);
+    }
+    // Up to four fields the size of a line, plus suggestion and kana.
+    // Each UTF-16 unit may expand to six ASCII characters in JSON.
+    static WCHAR json[6*(4*LINE_CHARS+400+128)+1024];
     int n=swprintf(json,512,L"{\"utc\":\"%04u-%02u-%02uT%02u:%02u:%02uZ\","
-        L"\"chapter\":\"%ls\",\"id\":%u,\"segment\":%d,\"action\":\"%ls\","
+        L"%ls,\"segment\":%d,\"action\":\"%ls\",\"language\":\"%ls\","
         L"\"start\":%d,\"end\":%d,\"originalRuby\":%ls,\"selection\":",
         now.wYear,now.wMonth,now.wDay,now.wHour,now.wMinute,now.wSecond,
-        chapter,s->source->id,s->segment,edit?L"correction":L"unsure",
+        location,s->segment,cn?L"translation":edit?L"correction":L"unsure",cn?L"zh":L"ja",
         s->start,s->end,s->locked?L"true":L"false");
     if(n<=0)return 0;
     WCHAR *q=quoteText(json+n,currentLine+s->start,s->end-s->start);
@@ -97,9 +110,15 @@ static int writeFeedback(const Selection *s,int edit,const WCHAR *suggestion){
     FIELD(L"kana",s->kana,lstrlenW(s->kana));
     FIELD(L"suggestion",suggestion,lstrlenW(suggestion));
     FIELD(L"line",currentLine,lstrlenW(currentLine));
+    if(cn && s->source){
+        const B *tags=verified(s->source,data+s->source->offset);
+        WCHAR original[LINE_CHARS];
+        if(tags && copyText(original,tags+strlen((const char*)tags)+1,2048,1,s->segment))
+            FIELD(L"japanese",original,lstrlenW(original));
+    }
     #undef FIELD
     lstrcpyW(q,L"}\r\n");
-    static char buf[90000];
+    static char buf[3*ARRAYSIZE(json)];
     int bytesOut=WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,json,lstrlenW(json),
                                       buf,sizeof(buf),NULL,NULL);
     if(!bytesOut)return 0;
@@ -125,12 +144,19 @@ static INT_PTR CALLBACK reportProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
     if(msg==WM_INITDIALOG){
         r=(Report*)l;SetWindowLongPtrW(hwnd,DWLP_USER,l);
         const Selection *s=&r->sel;
-        SetWindowTextW(hwnd,r->edit?L"WA2 · 注音纠错":L"WA2 · 标记存疑");
+        int cn=r->edit==TRANSLATION;
+        SetWindowTextW(hwnd,cn?L"WA2 · 译文报错":r->edit?L"WA2 · 注音纠错":L"WA2 · 标记存疑");
         WCHAR excerpt[200];
         swprintf(excerpt,ARRAYSIZE(excerpt),L"「%.*ls」%ls%ls",min(40,s->end-s->start),
                  currentLine+s->start,s->end-s->start>40?L"…":L"",s->kana);
+        for(WCHAR *p=excerpt;*p;p++)if(*p=='\r'||*p=='\n')*p=' ';
         reportField(hwnd,-1,L"STATIC",excerpt,SS_NOPREFIX|SS_ENDELLIPSIS,16,364,24,18,r->font);
-        if(r->edit){
+        if(cn){
+            reportField(hwnd,-1,L"STATIC",L"问题说明或建议译文（可留空）",0,48,364,23,18,r->font);
+            HWND input=reportField(hwnd,100,L"EDIT",L"",ES_MULTILINE|ES_WANTRETURN|
+                ES_AUTOVSCROLL|WS_VSCROLL|WS_TABSTOP,73,364,86,18,r->font);
+            SendMessageW(input,EM_SETLIMITTEXT,400,0);
+        }else if(r->edit){
             reportField(hwnd,-1,L"STATIC",L"建议假名",0,59,78,24,18,r->font);
             HWND input=reportField(hwnd,100,L"EDIT",L"",ES_AUTOHSCROLL|WS_TABSTOP,54,286,30,96,r->font);
             SendMessageW(input,EM_SETLIMITTEXT,100,0);
@@ -138,10 +164,12 @@ static INT_PTR CALLBACK reportProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         }else{
             reportField(hwnd,-1,L"STATIC",s->locked?L"包含原作指定注音，仅记录疑问。":L"将选中的文字标记为读音存疑。",0,54,364,24,18,r->font);
         }
-        reportField(hwnd,-1,L"STATIC",L"仅保存到本机，不会修改游戏注音。",0,98,364,24,18,r->font);
-        reportField(hwnd,IDCANCEL,L"BUTTON",L"取消",WS_TABSTOP,136,76,30,208,r->font);
-        reportField(hwnd,IDOK,L"BUTTON",L"保存",WS_TABSTOP|BS_DEFPUSHBUTTON,136,88,30,294,r->font);
-        RECT area={0,0,px(400),px(184)},owner;
+        int extra=cn?75:0;
+        reportField(hwnd,-1,L"STATIC",cn?L"仅保存到本机，不会修改游戏译文。":L"仅保存到本机，不会修改游戏注音。",
+                    0,98+extra,364,24,18,r->font);
+        reportField(hwnd,IDCANCEL,L"BUTTON",L"取消",WS_TABSTOP,136+extra,76,30,208,r->font);
+        reportField(hwnd,IDOK,L"BUTTON",L"保存",WS_TABSTOP|BS_DEFPUSHBUTTON,136+extra,88,30,294,r->font);
+        RECT area={0,0,px(400),px(184+extra)},owner;
         AdjustWindowRectEx(&area,GetWindowLongW(hwnd,GWL_STYLE),FALSE,GetWindowLongW(hwnd,GWL_EXSTYLE));
         GetWindowRect(lookup,&owner);
         MONITORINFO mi={.cbSize=sizeof(mi)};
@@ -157,10 +185,10 @@ static INT_PTR CALLBACK reportProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         EndDialog(hwnd,0);return TRUE;
     }
     if(msg==WM_COMMAND && LOWORD(w)==IDOK && r){
-        WCHAR suggestion[101]={0};
+        WCHAR suggestion[401]={0};
         if(r->edit){
-            GetDlgItemTextW(hwnd,100,suggestion,101);
-            if(!suggestion[wcsspn(suggestion,L" \t　")]){
+            GetDlgItemTextW(hwnd,100,suggestion,ARRAYSIZE(suggestion));
+            if(r->edit==CORRECTION && !suggestion[wcsspn(suggestion,L" \t　")]){
                 SetFocus(GetDlgItem(hwnd,100));MessageBeep(MB_ICONWARNING);return TRUE;
             }
         }
@@ -172,7 +200,7 @@ static INT_PTR CALLBACK reportProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
 }
 
 static void reportSelection(Selection s,int edit){
-    if(!s.source || lookupLanguage!=1 || s.start>=s.end || (edit && s.locked))return;
+    if(!canReport(&s,edit))return;
     struct {DLGTEMPLATE t;WORD menu,cls,title;} d={0};
     d.t.style=WS_POPUP|WS_CAPTION|WS_SYSMENU|DS_MODALFRAME;
     Report r={s,edit,smallFont};

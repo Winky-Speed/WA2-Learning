@@ -47,6 +47,7 @@ static void initData(void){
     }else if(p)HeapFree(GetProcessHeap(),0,p);
     fclose(f);
 }
+static int dbl(B c){return c>=0x81 && (c<=0x9f||c>=0xe0);}
 #include "backlog.inc"
 #include "latin.inc"
 static int loaded=0;
@@ -119,7 +120,6 @@ static Char items[2400];
 static void add(U code,int x,int y,int small,int adv,int group){
     if(total<2400)items[total++]=(Char){code,x,y,small,adv,group};
 }
-static int dbl(B c){return c>=0x81 && (c<=0x9f||c>=0xe0);}
 #include "copytext.inc"
 #include "lookup.inc"
 static U sj(const B **s){
@@ -310,7 +310,7 @@ EXPORT WaBody(Args a){
     // In the backlog use the newest visible row. Never reveal a later novel segment.
     if(wantLookup && (!hist || (int)(slot/52-3)==(novel?0:min(4,size)-1))){
         int last=hist && (!novel||age) ? 1024 : max(0,*(int*)0x4cfc74-(phase==3||hist));
-        const Index *source=hist?recent[age]:byId(chapter,id);
+        const Index *source=jp?(hist?recent[age]:byId(chapter,id)):NULL;
         updateLookup(cn,translated?jp:NULL,last,source,novel);
     }
     if(!translated)return ENGINE_TEXT(a);

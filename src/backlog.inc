@@ -32,18 +32,72 @@ static void remember(const Index *entry,int size){
     recent[0]=entry;
     lastCount=size;
 }
-static const Index *sameChapter(const char *chapter,const B *line){
-    // Exact fallback for skipped lines, only if the text has an unambiguous reading.
-    const Index *first=byId(chapter,0),*match=NULL;
-    if(!first)return NULL;
-    for(const Index *p=first;p<entries+count&&!strncmp(p->name,chapter,16);p++){
-        const B *jp=verified(p,line);
-        if(jp){
-            if(match&&strcmp((const char*)verified(match,line),(const char*)jp))return NULL;
-            match=p;
+// History survives movies, chapter switches and cache resets. A joined message
+// may lose its wait delimiters or be rewrapped. Never strip a literal CP932
+// trail byte, match a substring, or apply this relaxation to live playback.
+static int historyBody(const B *src,B *dst,U *key){
+    U h=2166136261u;
+    int n=0;
+    for(int i=0;i<1024;){
+        B c=src[i++];
+        if(!c){dst[n]=0;*key=h;return n;}
+        if(c=='\\' && i<1024 && (src[i]=='k'||src[i]=='n')){i++;continue;}
+        dst[n++]=c;h=(h^c)*16777619u;
+        if(dbl(c)){
+            if(i>=1024||!src[i])return 0;
+            dst[n++]=src[i];h=(h^src[i++])*16777619u;
         }
     }
-    return match;
+    return 0;
+}
+static int sameHistoryText(const B *a,const B *b){
+    if(!a || !b || strcmp((const char*)a,(const char*)b))return 0;
+    size_t n=strlen((const char*)a)+1;
+    a+=n;b+=n;
+    const B *end=memchr(a,0,min((size_t)(data+bytes-a),2048));
+    return end && data+bytes-b>end-a && !memcmp(a,b,end-a+1);
+}
+static const B *findHistory(const char *chapter,const B *line,const Index **source){
+    // One-based chains over immutable database rows. The key only narrows
+    // the search; compare the complete normalized bytes before accepting.
+    enum { BUCKETS=65536 };
+    static U *table;
+    *source=NULL;
+    B body[1024],other[1024];
+    U h,k;
+    int len=historyBody(line,body,&h);
+    if(!len)return NULL;
+    if(!table){
+        table=HeapAlloc(GetProcessHeap(),HEAP_ZERO_MEMORY,(BUCKETS+count)*sizeof(U));
+        if(!table)return NULL;
+        for(U i=0;i<count;i++){
+            U off=entries[i].offset;
+            if(off>=bytes || !memchr(data+off,0,min(bytes-off,1024)) ||
+               !historyBody(data+off,other,&k))continue;
+            U bucket=k%BUCKETS;
+            table[BUCKETS+i]=table[bucket];
+            table[bucket]=i+1;
+        }
+    }
+    int best=0,conflict=0;
+    const B *match=NULL;
+    for(U id=table[h%BUCKETS];id;id=table[BUCKETS+id-1]){
+        const Index *p=entries+id-1;
+        const B *stored=data+p->offset;
+        if(historyBody(stored,other,&k)!=len || memcmp(body,other,len))continue;
+        int same=!strncmp(p->name,chapter,16);
+        int exact=!strcmp((const char*)line,(const char*)stored);
+        int score=1+2*exact+same;
+        if(score>best){
+            best=score;match=verified(p,stored);*source=p;conflict=0;
+        }else if(score==best){
+            // Identical repeats may be displayed, but don't assign a report
+            // to an arbitrary occurrence. Different readings stay in Chinese.
+            *source=NULL;
+            if(!conflict && !sameHistoryText(match,verified(p,stored)))conflict=1;
+        }
+    }
+    return conflict?NULL:match;
 }
 static const B *historyLine(int row,int size,int scroll,int page,const B *line,
                             const char *chapter,U id,int *ageOut){
@@ -56,7 +110,8 @@ static const B *historyLine(int row,int size,int scroll,int page,const B *line,
     if(jp)return jp;
     const Index *p=NULL;
     if(id>=(U)age)p=byId(chapter,id-age);
-    if(!verified(p,line))p=sameChapter(chapter,line);
-    if(p)recent[age]=p;
-    return verified(p,line);
+    jp=verified(p,line);
+    if(!jp)jp=findHistory(chapter,line,&p);
+    recent[age]=p;
+    return jp;
 }

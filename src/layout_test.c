@@ -1,4 +1,43 @@
 #include "text.c"
+static int testHistoryRecovery(void){
+    // The last two rows before the OP are still visible in the next chapter.
+    int age=-1;
+    for(int row=0;row<2;row++){
+        const Index *e=byId("1002",500+row);
+        if(!e)return 0;
+        const B *cn=data+e->offset;
+        const B *jp=historyLine(row,4,0,0,cn,"1003",1,&age);
+        if(!jp || age!=3-row || recent[age]!=e || jp!=verified(e,cn))return 0;
+    }
+    // History can collapse the wait markers between 1003:15 and its continuation.
+    const Index *e=byId("1003",16);
+    if(!e)return 0;
+    const B *cn=data+e->offset;
+    B joined[1024],display[2048];
+    for(int keepBreak=0;keepBreak<=1;keepBreak++){
+        B *out=joined;
+        for(const B *p=cn;*p;){
+            if(*p=='\\' && (p[1]=='k'||(!keepBreak&&p[1]=='n'))){p+=2;continue;}
+            if(dbl(*p))*out++=*p++;
+            *out++=*p++;
+        }
+        *out=0;
+        if(verified(e,joined))return 0;
+        const B *jp=historyLine(2,4,0,0,joined,"1003",17,&age);
+        if(!jp || age!=1 || recent[age]!=e || jp!=verified(e,cn) ||
+           !sentence(display,jp,1,1024) || strstr((const char*)display,"\\k"))return 0;
+        joined[0]='?';
+        if(historyLine(2,4,0,0,joined,"1003",17,&age) || recent[age])return 0;
+    }
+    U key;
+    const Index *source=NULL,*repeat=byId("1002",139);
+    if(!repeat || !findHistory("1002",data+repeat->offset,&source) || source)return 0;
+    if(historyBody((const B*)"\x94\x5c" "k\\n",joined,&key)!=3 ||
+       memcmp(joined,"\x94\x5c" "k",4) ||
+       findHistory("absent",(const B*)"\x81\x63\x81\x63",&source) || source)return 0;
+    memset(recent,0,sizeof(recent));
+    return 1;
+}
 static int testNovelRows(void){
     char page[512]="";
     for(int i=0;i<15;i++)strcat(page,"[\x93\xfa|hi/\x82\xd0]\n");
@@ -93,6 +132,8 @@ int main(){
     entries=malloc(count*sizeof(Index));data=malloc(bytes);
     fread(entries,sizeof(Index),count,f);fread(data,1,bytes,f);
     fclose(f);
+    if(!testHistoryRecovery())return 33;
+    puts("Cross-chapter and joined history, ambiguous and unmatched lines verified");
     int n=0,fail=0,clipped=0;int low=100;
     int checks=0,standard=0,timed=0,withTags=0,withFixed=0;
     for(U i=0;i<count;i++){

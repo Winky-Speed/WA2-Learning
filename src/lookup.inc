@@ -3,6 +3,7 @@
 static HWND lookup,editBox;
 static HFONT lookupFont,badgeFont,smallFont;
 static int wantLookup,lookupLanguage=-1,lineNovel,lookupDpi,menuOpen;
+static int wheelDelta,lineValid;
 static WCHAR currentLine[LINE_CHARS];
 static const WCHAR lookupClass[]=L"WA2Learning.CopyLine";
 static int px(int n){return MulDiv(n,lookupDpi,96);}
@@ -73,7 +74,8 @@ static void drawMenuItem(DRAWITEMSTRUCT *item){
         r.left+=px(24);
         if(id==2)DrawTextW(dc,L"Ctrl+C",-1,&r,DT_SINGLELINE|DT_VCENTER|DT_RIGHT);
         if(!(item->itemState&ODS_DISABLED))SetTextColor(dc,RGB(241,247,252));
-        DrawTextW(dc,id==2?L"复制选中内容":id==3?L"标记存疑":L"纠错",-1,&r,DT_SINGLELINE|DT_VCENTER);
+        DrawTextW(dc,id==2?L"复制选中内容":id==3?L"标记存疑":id==6?L"译文报错":L"纠错",
+                  -1,&r,DT_SINGLELINE|DT_VCENTER);
     }
     SelectObject(dc,prev);
 }
@@ -111,17 +113,19 @@ static void contextMenu(int x,int y){
     if(*menuLabel)menuItem(m,5,1);
     menuItem(m,2,0);
     if(jp){menuItem(m,3,!s.source);menuItem(m,4,s.locked || !s.source);}
+    else if(lineValid)menuItem(m,6,0);
     RECT box;GetWindowRect(lookup,&box);
     MONITORINFO mi={.cbSize=sizeof(mi)};
     GetMonitorInfoW(MonitorFromWindow(lookup,MONITOR_DEFAULTTONEAREST),&mi);
-    int up=box.bottom+px(jp?160:50)>mi.rcWork.bottom;
+    int up=box.bottom+px(jp?160:88)>mi.rcWork.bottom;
     if(x==-1 && y==-1)x=box.left+px(52);
     menuOpen=1;
     int id=TrackPopupMenu(m,TPM_RETURNCMD|TPM_NONOTIFY|TPM_RIGHTBUTTON|
         (up?TPM_BOTTOMALIGN:TPM_TOPALIGN),x,up?box.top-px(4):box.bottom+px(4),0,lookup,NULL);
     DestroyMenu(m);
     if(lookup && id==2)copySelection(0);
-    if(lookup && (id==3||id==4))reportSelection(s,id==4);
+    if(lookup && (id==3||id==4||id==6))
+        reportSelection(s,id==6?TRANSLATION:id==4?CORRECTION:UNSURE);
     menuOpen=0;
 }
 
@@ -129,6 +133,25 @@ static LRESULT CALLBACK editKeys(HWND hwnd,UINT msg,WPARAM key,LPARAM info,
                                  UINT_PTR id,DWORD_PTR ref){
     (void)ref;
     if(msg==WM_NCDESTROY)RemoveWindowSubclass(hwnd,editKeys,id);
+    if(msg==WM_SETFOCUS || msg==WM_SETFONT || msg==WM_LBUTTONDOWN || msg==WM_LBUTTONUP){
+        LRESULT result=DefSubclassProc(hwnd,msg,key,info);
+        // EDIT may recreate the caret when switching languages (WM_SETFONT).
+        // Hide once per visible caret, leaving selection and report inputs alone.
+        GUITHREADINFO gui={.cbSize=sizeof(gui)};
+        if(GetGUIThreadInfo(GetCurrentThreadId(),&gui) && gui.hwndCaret==hwnd &&
+           (gui.flags&GUI_CARETBLINKING))HideCaret(hwnd);
+        return result;
+    }
+    if(msg==WM_ERASEBKGND && paper){
+        HDC dc=(HDC)key;
+        RECT r;GetClientRect(hwnd,&r);
+        POINT origin={0},old;
+        MapWindowPoints(hwnd,lookup,&origin,1);
+        SetBrushOrgEx(dc,-origin.x,-origin.y,&old);
+        FillRect(dc,&r,paper);
+        SetBrushOrgEx(dc,old.x,old.y,NULL);
+        return 1;
+    }
     if(msg==WM_CONTEXTMENU){
         contextMenu(GET_X_LPARAM(info),GET_Y_LPARAM(info));return 0;
     }
@@ -138,7 +161,11 @@ static LRESULT CALLBACK editKeys(HWND hwnd,UINT msg,WPARAM key,LPARAM info,
         ClientToScreen(hwnd,&p);contextMenu(p.x,p.y);return 0;
     }
     if(msg==WM_MOUSEWHEEL){
-        SendMessageW(hwnd,EM_LINESCROLL,0,GET_WHEEL_DELTA_WPARAM(key)>0?-2:2);return 0;
+        wheelDelta+=GET_WHEEL_DELTA_WPARAM(key);
+        int steps=wheelDelta/WHEEL_DELTA;
+        wheelDelta%=WHEEL_DELTA;
+        if(steps)SendMessageW(hwnd,EM_LINESCROLL,0,-2*steps);
+        return 0;
     }
     if(msg==WM_KEYDOWN){
         if(key==VK_ESCAPE||key==VK_F8){
@@ -150,7 +177,16 @@ static LRESULT CALLBACK editKeys(HWND hwnd,UINT msg,WPARAM key,LPARAM info,
         }
     }
     if(msg==WM_CHAR && (key==1||key==VK_ESCAPE))return 0;
-    return DefSubclassProc(hwnd,msg,key,info);
+    // EDIT scrolls by moving pixels. Repaint the entire transparent viewport
+    // against the stationary background, including after selection autoscroll.
+    int scroll=msg==EM_LINESCROLL || msg==WM_VSCROLL || msg==EM_SCROLL ||
+        msg==EM_SCROLLCARET || msg==WM_KEYDOWN || msg==WM_TIMER ||
+        (msg==WM_MOUSEMOVE && (key&MK_LBUTTON));
+    LRESULT top=scroll?SendMessageW(hwnd,EM_GETFIRSTVISIBLELINE,0,0):0;
+    LRESULT result=DefSubclassProc(hwnd,msg,key,info);
+    if(scroll && editBox==hwnd && top!=SendMessageW(hwnd,EM_GETFIRSTVISIBLELINE,0,0))
+        RedrawWindow(hwnd,NULL,NULL,RDW_INVALIDATE|RDW_ERASE|RDW_UPDATENOW);
+    return result;
 }
 
 static void fitEdit(HWND hwnd){
@@ -341,7 +377,8 @@ static void updateLookup(const B *cn,const B *annotated,int segment,const Index 
     if(!jp)memcpy(lastCN,cn,min(sizeof(lastCN),strnlen((const char*)cn,sizeof(lastCN))+1));
     const B *raw=jp?annotated+strlen((const char*)annotated)+1:cn;
     WCHAR text[LINE_CHARS];
-    if(!decodeLine(text,raw,jp?2048:1024,jp,segment,lineLocked)){
+    lineValid=decodeLine(text,raw,jp?2048:1024,jp,segment,lineLocked)>0;
+    if(!lineValid){
         lstrcpyW(text,L"当前没有可复制的台词");lineSource=NULL;
     }
     int languageChange=lookupLanguage!=jp;
@@ -355,6 +392,7 @@ static void updateLookup(const B *cn,const B *annotated,int segment,const Index 
     }
     int changed=wcscmp(currentLine,text)!=0;
     if(changed || languageChange){
+        wheelDelta=0;
         lstrcpyW(currentLine,text);
         SetWindowTextW(editBox,currentLine);
         SendMessageW(editBox,EM_SETSEL,0,0);

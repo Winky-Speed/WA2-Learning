@@ -152,10 +152,10 @@ static void buildArt(HDC dc,int width,int height){
         int x=w-hi(211-specks[i][0]),y=hi(1+specks[i][1]),r=hi(1);
         Ellipse(src,x-r,y-r,x+r,y+r);
     }
-    int small=width<px(560);
-    snowflake(src,0,w-hi(29),hi(lineNovel?20:12),hi(22),lineNovel?17:small?34:46);
-    snowflake(src,1,w-hi(90),hi(17),hi(34),lineNovel?17:small?38:55);
-    snowflake(src,2,w-hi(71),hi(70),hi(54),lineNovel?17:small?18:48);
+    const int opacity=17;
+    snowflake(src,0,w-hi(29),hi(lineNovel?20:12),hi(22),opacity);
+    snowflake(src,1,w-hi(90),hi(17),hi(34),opacity);
+    snowflake(src,2,w-hi(71),hi(70),hi(54),opacity);
     int cx=hi(27),cy=h/2-hi(10);
     for(int i=0;i<6;i++){
         static const Vertex lines[]={{0,0},{0,-10},{0,-5},{-3,-8},{0,-5},{3,-8}};

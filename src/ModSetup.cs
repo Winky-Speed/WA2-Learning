@@ -247,7 +247,7 @@ internal static class ModSetup
             }
             if (installing) Install(temps); else Restore(temps);
             if (interactive) MessageBox.Show(installing
-                ? "安装成功。直接运行 WA2.exe。\n\nF5  中日切换\nF6  平假名\nF7  罗马音\nF8  查词及本机注音反馈\n\n请保留备份及本安装器。再次运行安装器即可还原。"
+                ? "安装成功。直接运行 WA2.exe。\n\nF5  中日切换\nF6  平假名\nF7  罗马音\nF8  查词、译文报错与注音反馈\n\n请保留备份及本安装器。再次运行安装器即可还原。"
                 : "已还原原版 WA2.exe。可以移除本安装器。", Title);
             return 0;
         } catch (Exception e) {
