@@ -72,8 +72,10 @@ def main():
         sys.exit(f'{edition} 注音数据库校验失败，实际 SHA-256 为 {digest}')
     print(edition, '注音数据库校验通过', digest, flush=True)
     cc=[str(zig),'cc','-target','x86-windows-gnu','-O2','-s','-fno-strict-aliasing']
-    run(*cc,'-shared','text.c','-luser32','-o','build/WA2Text.dll')
-    run(*cc,'layout_test.c','-luser32','-o','layout_test.exe')
+    run(*cc,'-shared','text.c','-luser32','-lcomctl32','-o','build/WA2Text.dll')
+    run(*cc,'layout_test.c','-luser32','-lcomctl32','-o','layout_test.exe')
+    run(*cc,'hotkey_test.c','-luser32','-lcomctl32','-o','hotkey_test.exe')
+    run(str(WORK/'hotkey_test.exe'))
     run(str(WORK/'layout_test.exe'),cwd=WORK/'build')
     python('release.py')
     if not args.baseline:

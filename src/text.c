@@ -1,6 +1,7 @@
 // WA2 v1.3. The study build uses the original engine's sprite and glyph renderer.
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <commctrl.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -89,16 +90,11 @@ static B letterFade[1024];
 static struct { int nominalX,center,top,width; } anchors[1024];
 static float originX,originY;
 static int total,bodyCount,novel;
-static void keys(void){
-    static int prev5,prev6,prev7;
-    DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);
-    if(pid!=GetCurrentProcessId()){prev5=prev6=prev7=1;return;}
-    int a=GetAsyncKeyState(VK_F5)<0,b=GetAsyncKeyState(VK_F6)<0,c=GetAsyncKeyState(VK_F7)<0;
-    if(a&&!prev5)switchMode(VK_F5);
-    if(b&&!prev6)switchMode(VK_F6);
-    if(c&&!prev7)switchMode(VK_F7);
-    prev5=a;prev6=b;prev7=c;
+static int acceptsKeys(HWND hwnd){
+    return hwnd==GetForegroundWindow() && *(U*)0x4cfc60 &&
+           (*(U*)0x4cfc64==5 || *(B*)0xaf51f9);
 }
+#include "hotkeys.inc"
 // Observe Japanese glyphs only. The native renderer controls timing in both
 // languages, and ruby never contributes to the number of visible body glyphs.
 EXPORT WaQuad(B *sprite,int tex){
