@@ -75,7 +75,7 @@ EXPORT WaFont(FontArgs a){
 static int japanese;
 enum { ORIGINAL, KANA, ROMAJI };
 // F6/F7 share a 20-unit line slot. Keep the original text and authored ruby independent.
-enum { LABEL_SLOT=20, LABEL_SIZE=18 };
+enum { LABEL_SLOT=20, LABEL_SIZE=18, LINE_PITCH=42, BODY_TOP=18 };
 static int reading;
 static void toggleLookup(void);
 static void closeLookup(void);
@@ -144,7 +144,7 @@ static int layout(const B *p){
             if(bodyCount>=1024)return 0;
             anchors[bodyCount].nominalX=(x+i)*28+20;
             bodyCount++;
-            add(word[i],(x+i)*28,y* (novel?43:42)+14,0,0,bodyCount);
+            add(word[i],(x+i)*28,y*LINE_PITCH+14,0,0,bodyCount);
         }
         if(annotated){
             const B *r=++p;
@@ -165,7 +165,7 @@ static int layout(const B *p){
                 int width=min(LABEL_SIZE,(span*4+kanaCount)/(3*kanaCount));
                 for(int j=0;j<kanaCount;j++){
                     int center=start+((2*j+1)*span)/(2*kanaCount);
-                    add(sj(&kana),center,y*(novel?43:42),1,width,group);
+                    add(sj(&kana),center,y*LINE_PITCH,1,width,group);
                 }
                 rubyEnd=start+span;
             }else if(reading==ROMAJI){
@@ -183,7 +183,7 @@ static int layout(const B *p){
                     for(int j=0;j<len;j++)if(r[j]<128){
                         int d=advance[r[j]];
                         int center=start+((offset*2+d)*span+sum)/(sum*2);
-                        if(latin_index[r[j]])add(r[j],center,y*(novel?43:42),1,width,group);
+                        if(latin_index[r[j]])add(r[j],center,y*LINE_PITCH,1,width,group);
                         offset+=d;
                     }
                     rubyEnd=start+span;
@@ -195,6 +195,14 @@ static int layout(const B *p){
     return bodyCount>0&&total<2400;
 }
 
+static int readingTop(Char q,int height){
+    int index=q.group-1,size=anchors[index].width;
+    if(size>0 && size<32)return max(0,anchors[index].top-height+1);
+    // Follow the actual row of the first kanji, including novel backlog pages.
+    // An independent row pitch would accumulate a vertical error on long pages.
+    int row=novel && size>0 ? anchors[index].top-BODY_TOP : q.y;
+    return max(0,row+(LABEL_SLOT-height)/2);
+}
 static void paintReadings(Args a,int amount){
     Sprite drawing=*(Sprite*)a.v[0];
     *(short*)((B*)&drawing+0x4a)=LATIN;
@@ -205,15 +213,15 @@ static void paintReadings(Args a,int amount){
         if(!q.small||q.group>amount)continue;
         U ink=((U)letterFade[q.group-1]<<24)|tint;
         int index=q.group-1;
-        int w=q.advance,h=LABEL_SIZE,x=q.x-w/2,y=q.y+(LABEL_SLOT-LABEL_SIZE)/2;
+        int w=q.advance,h=LABEL_SIZE,x=q.x-w/2;
         int size=anchors[index].width;
         if(size>0&&size<32){
             int dx=q.x-anchors[index].nominalX;
             w=max(4,(w*size+16)/32);
             h=max(14,(LABEL_SIZE*size+16)/32);
             x=anchors[index].center+dx*size/32-w/2;
-            y=max(0,anchors[index].top-h+1);
         }
+        int y=readingTop(q,h);
         U glyph=reading==KANA?q.code:32+latin_index[q.code];
         ENGINE_GLYPH(drawing,glyph,x,y,x+w,y+h,0,40,ink,shadow);
     }

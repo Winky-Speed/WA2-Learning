@@ -1,5 +1,32 @@
 #include "text.c"
+static int testNovelRows(void){
+    char page[512]="";
+    for(int i=0;i<15;i++)strcat(page,"[\x93\xfa|hi/\x82\xd0]\n");
+    novel=1;
+    for(reading=KANA;reading<=ROMAJI;reading++){
+        if(!layout((const B*)page)||bodyCount!=15)return 0;
+        int seen=0;
+        for(int j=0;j<total;j++){
+            Char q=items[j];
+            if(!q.small)continue;
+            int i=q.group-1;
+            if(i<0||i>=15||q.y!=42*i)return 0;
+            seen|=1<<i;
+            anchors[i].width=32;
+            anchors[i].top=18+42*i;
+            if(readingTop(q,18)!=42*i+1)return 0;
+            // A native offset must carry through even if the nominal row differs.
+            anchors[i].top+=3;
+            if(readingTop(q,18)!=42*i+4)return 0;
+        }
+        if(seen!=0x7fff)return 0;
+    }
+    novel=0;
+    return 1;
+}
 int main(){
+    if(!testNovelRows())return 26;
+    puts("15 novel rows aligned for kana and romaji");
     WCHAR text[LINE_CHARS];
     if(!copyText(text,(const B*)"\x95\xba\x88\xdf\x81\x43\x99\x95\x90\xcf\x88\xa6\x98\xe8\x91\x60\x88\xda\x81\x42",21,0,0)
        ||wcscmp(text,L"终于，还是下起来了。"))return 20;
