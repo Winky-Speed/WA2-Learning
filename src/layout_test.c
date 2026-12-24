@@ -18,15 +18,36 @@ static int testNovelRows(void){
             // A native offset must carry through even if the nominal row differs.
             anchors[i].top+=3;
             if(readingTop(q,18)!=42*i+4)return 0;
+            anchors[i].width=40;
+            anchors[i].top=14+42*i;
+            if(readingTop(q,18)!=42*i+1)return 0;
+            anchors[i].top+=3;
+            if(readingTop(q,18)!=42*i+4)return 0;
         }
         if(seen!=0x7fff)return 0;
+        // The 40th and 41st characters straddle the edge, as in 5101:3.
+        char split[128]={0};
+        for(int i=0;i<39;i++)strcat(split,"\x81\x40");
+        strcat(split,"[\x94\xde\x8f\x97|kanojo/\x82\xa9\x82\xcc\x82\xb6\x82\xe5][\x93\xfa|hi/\x82\xd0]");
+        if(!layout((const B*)split)||bodyCount!=42)return 0;
+        if(anchors[39].nominalX!=1112||anchors[40].nominalX!=20||anchors[41].nominalX!=48)return 0;
+        int left=-1,right=1120;
+        for(int j=0;j<total;j++){
+            Char q=items[j];
+            if(!q.small)continue;
+            if(q.y!=42)return 0;
+            if(q.group==41)left=max(left,q.x);
+            else if(q.group==42)right=min(right,q.x);
+            else return 0;
+        }
+        if(left<0||right>=1120||left>=right)return 0;
     }
     novel=0;
     return 1;
 }
 int main(){
     if(!testNovelRows())return 26;
-    puts("15 novel rows aligned for kana and romaji");
+    puts("15 novel rows, outline/fill alignment and split words verified for kana and romaji");
     WCHAR text[LINE_CHARS];
     if(!copyText(text,(const B*)"\x95\xba\x88\xdf\x81\x43\x99\x95\x90\xcf\x88\xa6\x98\xe8\x91\x60\x88\xda\x81\x42",21,0,0)
        ||wcscmp(text,L"终于，还是下起来了。"))return 20;

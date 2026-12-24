@@ -137,14 +137,25 @@ static int layout(const B *p){
         if(annotated)p++;
         U word[64];int n=0;
         do{if(!*p||n==64)return 0;word[n++]=sj(&p);}while(annotated&&*p!='|');
-        if(x+n>limit && x){x=0;y++;rubyEnd=-8;}
+        if(x==limit || (!novel && x+n>limit && x)){x=0;y++;rubyEnd=-8;}
         if(y>=rows||n>limit)return 0;
+        // Novel pages wrap the body a character at a time. Keep the reading
+        // intact over the longer fragment (the continuation in a tie).
+        int tail=max(0,x+n-limit);
+        if(tail && y+1>=rows)return 0;
         int group=bodyCount+1;
         for(int i=0;i<n;i++){
             if(bodyCount>=1024)return 0;
-            anchors[bodyCount].nominalX=(x+i)*28+20;
+            int dx=((x+i)%limit)*28,dy=(y+(x+i>=limit))*LINE_PITCH;
+            anchors[bodyCount].nominalX=dx+20;
             bodyCount++;
-            add(word[i],(x+i)*28,y*LINE_PITCH+14,0,0,bodyCount);
+            add(word[i],dx,dy+14,0,0,bodyCount);
+        }
+        if(tail && tail>=n-tail){
+            group+=n-tail;
+            x=0;y++;rubyEnd=-8;n=tail;tail=0;
+        }else{
+            n-=tail;
         }
         if(annotated){
             const B *r=++p;
@@ -190,7 +201,8 @@ static int layout(const B *p){
                 }
             }
         }
-        x+=n;
+        if(tail){x=tail;y++;rubyEnd=-8;}
+        else x+=n;
     }
     return bodyCount>0&&total<2400;
 }
@@ -198,9 +210,9 @@ static int layout(const B *p){
 static int readingTop(Char q,int height){
     int index=q.group-1,size=anchors[index].width;
     if(size>0 && size<32)return max(0,anchors[index].top-height+1);
-    // Follow the actual row of the first kanji, including novel backlog pages.
-    // An independent row pitch would accumulate a vertical error on long pages.
-    int row=novel && size>0 ? anchors[index].top-BODY_TOP : q.y;
+    // The native outline is 40 units wide and starts 4 units higher than
+    // the 32-unit fill. Both label masks need the same body centre.
+    int row=novel && size>0 ? anchors[index].top+(size-32)/2-BODY_TOP : q.y;
     return max(0,row+(LABEL_SLOT-height)/2);
 }
 static void paintReadings(Args a,int amount){
