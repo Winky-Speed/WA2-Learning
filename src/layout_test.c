@@ -67,6 +67,7 @@ int main(){
             if(!layout(jp)){fail++;if(fail<=12)printf("layout %s:%u\n",entries[i].name,entries[i].id);continue;}
             for(int j=0;j<total;j++){
                 Char q=items[j];
+                if(q.small && (reading==ORIGINAL || q.advance<=0 || q.advance>LABEL_SIZE))return 14;
                 if(q.small && q.advance<low)low=q.advance;
                 if(q.small && reading==KANA){
                     if(!((q.code&255)==0x82 && q.code>>8>=159 && q.code>>8<=241)

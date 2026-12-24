@@ -73,6 +73,8 @@ EXPORT WaFont(FontArgs a){
 
 static int japanese;
 enum { ORIGINAL, KANA, ROMAJI };
+// F6/F7 share a 20-unit line slot. Keep the original text and authored ruby independent.
+enum { LABEL_SLOT=20, LABEL_SIZE=18 };
 static int reading;
 static void switchMode(int key){
     if(key==VK_F5){japanese=!japanese;return;}
@@ -155,10 +157,11 @@ static int layout(const B *p){
                 const B *kana=slash+1;
                 int right=min(limit*28,(x+n)*28+(*p=='['?4:24));
                 int left=max(0,max(rubyEnd+3,x*28-14));
-                int span=min(15*kanaCount,right-left);
+                int natural=(3*LABEL_SIZE*kanaCount+2)/4;
+                int span=min(natural,right-left);
                 if(span<=0)return 0;
                 int start=max(left,min(right-span,x*28+(n*28-span)/2+6));
-                int width=min(20,(span*4+kanaCount)/(3*kanaCount));
+                int width=min(LABEL_SIZE,(span*4+kanaCount)/(3*kanaCount));
                 for(int j=0;j<kanaCount;j++){
                     int center=start+((2*j+1)*span)/(2*kanaCount);
                     add(sj(&kana),center,y*(novel?43:42),1,width,group);
@@ -170,11 +173,11 @@ static int layout(const B *p){
                 int left=max(0,max(rubyEnd+4,x*28-14));
                 int sum=0;
                 for(int j=0;j<len;j++)if(r[j]<128)sum+=advance[r[j]];
-                int natural=(sum+1)/2;
+                int natural=(sum*LABEL_SIZE+20)/40; // advances are in 40-unit atlas cells
                 int span=min(natural,right-left);
                 if(span>0){
                     int start=max(left,min(right-span,x*28+(n*28-span)/2+6));
-                    int width=max(6,(20*span+natural/2)/natural);
+                    int width=max(6,(LABEL_SIZE*span+natural/2)/natural);
                     int offset=0;
                     for(int j=0;j<len;j++)if(r[j]<128){
                         int d=advance[r[j]];
@@ -201,12 +204,12 @@ static void paintReadings(Args a,int amount){
         if(!q.small||q.group>amount)continue;
         U ink=((U)letterFade[q.group-1]<<24)|tint;
         int index=q.group-1;
-        int w=q.advance,h=20,x=q.x-w/2,y=q.y;
+        int w=q.advance,h=LABEL_SIZE,x=q.x-w/2,y=q.y+(LABEL_SLOT-LABEL_SIZE)/2;
         int size=anchors[index].width;
         if(size>0&&size<32){
             int dx=q.x-anchors[index].nominalX;
             w=max(4,(w*size+16)/32);
-            h=max(14,(20*size+16)/32);
+            h=max(14,(LABEL_SIZE*size+16)/32);
             x=anchors[index].center+dx*size/32-w/2;
             y=max(0,anchors[index].top-h+1);
         }
