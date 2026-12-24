@@ -57,7 +57,7 @@ static Selection currentSelection(void){
 }
 
 // One UTF-8 JSON object per confirmed report. Nothing is written when opening
-// the window or the menu. Never touch the game directory or the reading tables.
+// the window or the menu. Only feedback.jsonl beside the game is appended to.
 static WCHAR *quoteText(WCHAR *out,const WCHAR *src,int length){
     *out++='"';
     for(int i=0;i<length;i++){
@@ -79,12 +79,6 @@ static int canReport(const Selection *s,int edit){
 static int writeFeedback(const Selection *s,int edit,const WCHAR *suggestion){
     int cn=edit==TRANSLATION;
     if(!canReport(s,edit) || wcslen(suggestion)>(cn?400:100))return 0;
-    WCHAR dest[MAX_PATH];
-    DWORD len=GetEnvironmentVariableW(L"LOCALAPPDATA",dest,MAX_PATH);
-    if(!len || len>MAX_PATH-40)return 0;
-    lstrcatW(dest,L"\\WA2-Learning");
-    if(!CreateDirectoryW(dest,NULL) && GetLastError()!=ERROR_ALREADY_EXISTS)return 0;
-    lstrcatW(dest,L"\\feedback.jsonl");
     SYSTEMTIME now;
     GetSystemTime(&now);
     WCHAR location[80]=L"\"chapter\":null,\"id\":null";
@@ -122,7 +116,9 @@ static int writeFeedback(const Selection *s,int edit,const WCHAR *suggestion){
     int bytesOut=WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,json,lstrlenW(json),
                                       buf,sizeof(buf),NULL,NULL);
     if(!bytesOut)return 0;
-    HANDLE f=CreateFileW(dest,FILE_APPEND_DATA,FILE_SHARE_READ,NULL,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
+    beside(L"feedback.jsonl");
+    if(!*path)return 0;
+    HANDLE f=CreateFileW(path,FILE_APPEND_DATA,FILE_SHARE_READ,NULL,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
     if(f==INVALID_HANDLE_VALUE)return 0;
     DWORD written=0;
     int ok=WriteFile(f,buf,bytesOut,&written,NULL)&&written==(DWORD)bytesOut;
@@ -165,7 +161,7 @@ static INT_PTR CALLBACK reportProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
             reportField(hwnd,-1,L"STATIC",s->locked?L"包含原作指定注音，仅记录疑问。":L"将选中的文字标记为读音存疑。",0,54,364,24,18,r->font);
         }
         int extra=cn?75:0;
-        reportField(hwnd,-1,L"STATIC",cn?L"仅保存到本机，不会修改游戏译文。":L"仅保存到本机，不会修改游戏注音。",
+        reportField(hwnd,-1,L"STATIC",L"仅追加到游戏目录的 feedback.jsonl。",
                     0,98+extra,364,24,18,r->font);
         reportField(hwnd,IDCANCEL,L"BUTTON",L"取消",WS_TABSTOP,136+extra,76,30,208,r->font);
         reportField(hwnd,IDOK,L"BUTTON",L"保存",WS_TABSTOP|BS_DEFPUSHBUTTON,136+extra,88,30,294,r->font);
@@ -193,7 +189,7 @@ static INT_PTR CALLBACK reportProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
             }
         }
         if(writeFeedback(&r->sel,r->edit,suggestion))EndDialog(hwnd,1);
-        else MessageBoxW(hwnd,L"未能写入本机反馈文件，请检查文件夹权限或磁盘空间。",L"WA2",MB_ICONWARNING);
+        else MessageBoxW(hwnd,L"无法写入 WA2.exe 同目录的 feedback.jsonl。请检查游戏目录写入权限、文件占用或磁盘空间。",L"WA2",MB_ICONWARNING);
         return TRUE;
     }
     return FALSE;
@@ -205,6 +201,6 @@ static void reportSelection(Selection s,int edit){
     d.t.style=WS_POPUP|WS_CAPTION|WS_SYSMENU|DS_MODALFRAME;
     Report r={s,edit,smallFont};
     INT_PTR v=DialogBoxIndirectParamW(GetModuleHandleW(NULL),&d.t,lookup,reportProc,(LPARAM)&r);
-    if(v==1)notice(L"已保存到本机");
+    if(v==1)notice(L"已保存到 feedback.jsonl");
     if(v<0)MessageBoxW(lookup,L"无法打开反馈窗口。",L"WA2",MB_ICONWARNING);
 }

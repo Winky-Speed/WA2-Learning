@@ -35,6 +35,7 @@ def test(game):
             assert digest(src) == expected, src
             shutil.copyfile(src, folder / name)
         (folder / 'untouched.sav').write_bytes(b'preserve')
+        (folder / 'feedback.jsonl').write_bytes(b'{"action":"unsure"}\r\n')
 
         def run(action, expected=0):
             result = subprocess.run([folder / SETUP, '--' + action], cwd=folder, timeout=60)
