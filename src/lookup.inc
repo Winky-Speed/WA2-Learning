@@ -4,6 +4,8 @@ static HWND lookup,editBox;
 static HFONT lookupFont,badgeFont,smallFont;
 static int wantLookup,lookupLanguage=-1,lineNovel,lookupDpi,menuOpen;
 static int wheelDelta,lineValid;
+// Logical pixels. Four lines leave room for segmented dialogue in either font.
+enum { LOOKUP_WIDTH=600, LOOKUP_HEIGHT=126, LOOKUP_FONT=17 };
 static WCHAR currentLine[LINE_CHARS];
 static const WCHAR lookupClass[]=L"WA2Learning.CopyLine";
 static int px(int n){return MulDiv(n,lookupDpi,96);}
@@ -36,14 +38,13 @@ static void notice(const WCHAR *s){
 #include "feedback.inc"
 static RECT lookupPosition(RECT game,RECT area,int scale){
     int gap=MulDiv(12,scale,96);
-    int w=min(MulDiv(600,scale,96),area.right-area.left-2*gap);
-    int h=min(MulDiv(lineNovel?126:98,scale,96),area.bottom-area.top-2*gap);
+    int w=min(MulDiv(LOOKUP_WIDTH,scale,96),area.right-area.left-2*gap);
+    int h=min(MulDiv(LOOKUP_HEIGHT,scale,96),area.bottom-area.top-2*gap);
     int x=(game.left+game.right-w)/2,y=game.top-h-gap;
     if(y<area.top){
         if(game.bottom+h+gap<=area.bottom)y=game.bottom+gap;
-        else if(max(game.left-area.left,area.right-game.right)>=MulDiv(330,scale,96)+2*gap){
+        else if(max(game.left-area.left,area.right-game.right)>=w+2*gap){
             int left=(game.left-area.left>area.right-game.right);
-            w=min(w,(left?game.left-area.left:area.right-game.right)-2*gap);
             x=left?game.left-gap-w:game.right+gap;
             y=game.top+gap;
         }else y=game.top+gap;
@@ -199,10 +200,12 @@ static void fitEdit(HWND hwnd){
     SelectObject(dc,old);ReleaseDC(editBox,dc);
     int line=max(1,tm.tmHeight),area=max(line,r.bottom-px(28));
     int maxRows=max(1,area/line);
-    MoveWindow(editBox,left,(r.bottom-line*maxRows)/2,width,line*maxRows,FALSE);
+    RECT previous;GetClientRect(editBox,&previous);
+    if(previous.right!=width)
+        MoveWindow(editBox,left,(r.bottom-line*maxRows)/2,width,line*maxRows,FALSE);
     int rows=min(maxRows,max(1,(int)SendMessageW(editBox,EM_GETLINECOUNT,0,0)));
     int height=rows*line;
-    MoveWindow(editBox,left,(r.bottom-height)/2,width,height,TRUE);
+    MoveWindow(editBox,left,(r.bottom-height)/2,width,height,FALSE);
 }
 static void positionLookup(HWND owner){
     MONITORINFO mi={.cbSize=sizeof(mi)};
@@ -216,7 +219,6 @@ static void positionLookup(HWND owner){
 static int hitButton(POINT point){
     return PtInRect(&buttons[1],point)?1:PtInRect(&buttons[2],point)?2:0;
 }
-static int manualSize;
 static LRESULT CALLBACK lookupProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
     switch(msg){
     case WM_ERASEBKGND:return 1;
@@ -232,21 +234,9 @@ static LRESULT CALLBACK lookupProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         if(shape&&!SetWindowRgn(hwnd,shape,TRUE))DeleteObject(shape);
         fitEdit(hwnd);redrawLookup();return 0;
     }
-    case WM_GETMINMAXINFO:{
-        MINMAXINFO *mm=(MINMAXINFO*)l;
-        mm->ptMinTrackSize=(POINT){px(315),px(98)};
-        mm->ptMaxTrackSize=(POINT){px(1250),px(680)};return 0;
-    }
-    case WM_EXITSIZEMOVE:manualSize=1;return 0;
     case WM_NCHITTEST:{
         POINT p={GET_X_LPARAM(l),GET_Y_LPARAM(l)};
         ScreenToClient(hwnd,&p);
-        RECT r;GetClientRect(hwnd,&r);
-        int edge=px(5);
-        if(p.y<edge)return p.x<edge?HTTOPLEFT:p.x>=r.right-edge?HTTOPRIGHT:HTTOP;
-        if(p.y>=r.bottom-edge)return p.x<edge?HTBOTTOMLEFT:p.x>=r.right-edge?HTBOTTOMRIGHT:HTBOTTOM;
-        if(p.x<edge)return HTLEFT;
-        if(p.x>=r.right-edge)return HTRIGHT;
         if(hitButton(p))return HTCLIENT;
         if(editBox){
             RECT t;GetWindowRect(editBox,&t);
@@ -330,7 +320,7 @@ static LRESULT CALLBACK lookupProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
     case WM_CLOSE:DestroyWindow(hwnd);return 0;
     case WM_DESTROY:
         wantLookup=0;lookup=NULL;editBox=NULL;lookupLanguage=-1;currentLine[0]=0;
-        hoverButton=pressedButton=manualSize=statusText[0]=0;lineSource=NULL;lineTags=NULL;
+        hoverButton=pressedButton=statusText[0]=0;lineSource=NULL;lineTags=NULL;
         clearArt();
         if(lookupFont)DeleteObject(lookupFont);
         if(badgeFont)DeleteObject(badgeFont);
@@ -354,7 +344,7 @@ static int openLookup(HWND owner){
     badgeFont=uiFont(12,FW_SEMIBOLD,L"Microsoft YaHei UI");
     smallFont=uiFont(14,FW_NORMAL,L"Microsoft YaHei UI");
     lookup=CreateWindowExW(WS_EX_TOOLWINDOW,lookupClass,L"WA2 · F8",WS_POPUP|WS_CLIPCHILDREN,
-                           0,0,px(600),px(98),owner,NULL,app,NULL);
+                           0,0,px(LOOKUP_WIDTH),px(LOOKUP_HEIGHT),owner,NULL,app,NULL);
     if(!lookup){DeleteObject(smallFont);DeleteObject(badgeFont);return 0;}
     positionLookup(owner);
     editBox=CreateWindowExW(0,L"EDIT",L"",WS_CHILD|WS_VISIBLE|ES_MULTILINE|ES_READONLY|
@@ -372,7 +362,6 @@ static void updateLookup(const B *cn,const B *annotated,int segment,const Index 
        source==lineSource && (jp || !strncmp((const char*)lastCN,(const char*)cn,sizeof(lastCN))))return;
     lineNovel=page;
     if(fresh && !openLookup(keyWindow)){wantLookup=0;return;}
-    if(pageChange && !fresh && !manualSize)positionLookup(keyWindow);
     lineSegment=segment;lineTags=annotated;lineSource=source;
     if(!jp)memcpy(lastCN,cn,min(sizeof(lastCN),strnlen((const char*)cn,sizeof(lastCN))+1));
     const B *raw=jp?annotated+strlen((const char*)annotated)+1:cn;
@@ -382,15 +371,19 @@ static void updateLookup(const B *cn,const B *annotated,int segment,const Index 
         lstrcpyW(text,L"当前没有可复制的台词");lineSource=NULL;
     }
     int languageChange=lookupLanguage!=jp;
+    int changed=wcscmp(currentLine,text)!=0;
+    if(!changed && !languageChange && !pageChange)return;
+    // Replacing a history row can leave the transparent EDIT at exactly the
+    // same bounds. Suppress incremental painting until text and layout agree.
+    SendMessageW(editBox,WM_SETREDRAW,FALSE,0);
     if(languageChange){
         lookupLanguage=jp;
         SetWindowTextW(lookup,jp?L"WA2 · 日文原句":L"WA2 · 中文台词");
-        HFONT next=uiFont(jp?17:18,FW_NORMAL,jp?L"Yu Gothic":L"Microsoft YaHei UI");
+        HFONT next=uiFont(LOOKUP_FONT,FW_NORMAL,jp?L"Yu Gothic":L"Microsoft YaHei UI");
         SendMessageW(editBox,WM_SETFONT,(WPARAM)next,FALSE);
         if(lookupFont)DeleteObject(lookupFont);
         lookupFont=next;
     }
-    int changed=wcscmp(currentLine,text)!=0;
     if(changed || languageChange){
         wheelDelta=0;
         lstrcpyW(currentLine,text);
@@ -398,7 +391,10 @@ static void updateLookup(const B *cn,const B *annotated,int segment,const Index 
         SendMessageW(editBox,EM_SETSEL,0,0);
         SendMessageW(editBox,EM_SCROLLCARET,0,0);
     }
-    if(changed || languageChange || pageChange)fitEdit(lookup);
-    if(languageChange || pageChange)redrawLookup();
+    fitEdit(lookup);
+    SendMessageW(editBox,WM_SETREDRAW,TRUE,0);
+    if(languageChange)clearArt();
+    // Restore both the old text footprint and the newly centred viewport.
+    RedrawWindow(lookup,NULL,NULL,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN|RDW_UPDATENOW);
     if(fresh)ShowWindow(lookup,SW_SHOWNOACTIVATE);
 }

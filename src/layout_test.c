@@ -111,9 +111,13 @@ int main(){
     if(wcscmp(continuation.kana,L"き"))return 29;
     RECT area={0,0,1920,1080};
     RECT pos=lookupPosition((RECT){200,240,1720,1050},area,96);
-    if(pos.bottom>240)return 23;
+    if(pos.bottom>240 || pos.right-pos.left!=600 || pos.bottom-pos.top!=126)return 23;
     pos=lookupPosition(area,area,144);
-    if(pos.bottom>540 || pos.left<0 || pos.right>1920)return 24;
+    if(pos.bottom>540 || pos.left<0 || pos.right>1920 ||
+       pos.right-pos.left!=900 || pos.bottom-pos.top!=189)return 24;
+    // A narrow side gap must not squeeze a four-row line into a scrolling strip.
+    pos=lookupPosition((RECT){0,0,1480,1080},area,120);
+    if(pos.right-pos.left!=750 || pos.bottom-pos.top!=158 || pos.bottom>540)return 34;
     for(int language=0;language<2;language++)for(int mode=0;mode<=2;mode++){
         japanese=language;reading=mode;
         switchMode(VK_F5);

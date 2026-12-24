@@ -153,7 +153,7 @@ static void buildArt(HDC dc,int width,int height){
         Ellipse(src,x-r,y-r,x+r,y+r);
     }
     const int opacity=17;
-    snowflake(src,0,w-hi(29),hi(lineNovel?20:12),hi(22),opacity);
+    snowflake(src,0,w-hi(29),hi(20),hi(22),opacity);
     snowflake(src,1,w-hi(90),hi(17),hi(34),opacity);
     snowflake(src,2,w-hi(71),hi(70),hi(54),opacity);
     int cx=hi(27),cy=h/2-hi(10);
