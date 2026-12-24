@@ -77,7 +77,10 @@ enum { ORIGINAL, KANA, ROMAJI };
 // F6/F7 share a 20-unit line slot. Keep the original text and authored ruby independent.
 enum { LABEL_SLOT=20, LABEL_SIZE=18 };
 static int reading;
+static void toggleLookup(void);
+static void closeLookup(void);
 static void switchMode(int key){
+    if(key==VK_F8){toggleLookup();return;}
     if(key==VK_F5){japanese=!japanese;return;}
     int target=key==VK_F6?KANA:ROMAJI;
     reading=(japanese && reading==target)?ORIGINAL:target;
@@ -116,6 +119,8 @@ static void add(U code,int x,int y,int small,int adv,int group){
     if(total<2400)items[total++]=(Char){code,x,y,small,adv,group};
 }
 static int dbl(B c){return c>=0x81 && (c<=0x9f||c>=0xe0);}
+#include "copytext.inc"
+#include "lookup.inc"
 static U sj(const B **s){
     U code=*(*s)++;
     if(dbl(code)&&**s)code|=(*(*s)++)<<8;
@@ -274,14 +279,20 @@ EXPORT WaBody(Args a){
     int age=0;
     novel=hist?(a.v[3]==40||a.v[4]==15):*(U*)0x4cfc84!=0;
     if(hist){
-        if(!japanese||!cn)return ENGINE_TEXT(a);
+        if(!cn)return ENGINE_TEXT(a);
         jp=historyLine(slot/52-3,size,*(int*)0x51e5f4,novel,cn,chapter,id,&age);
     }else{
         const Index *entry=byId(chapter,id);
         jp=verified(entry,cn);
         remember(jp?entry:NULL,size);
     }
-    if(!japanese||!jp||!ours(0)||!ours(1)||!ours(2)||!ours(3))return ENGINE_TEXT(a);
+    int translated=japanese && jp && ours(0)&&ours(1)&&ours(2)&&ours(3);
+    // In the backlog use the newest visible row. Never reveal a later novel segment.
+    if(wantLookup && (!hist || (int)(slot/52-3)==(novel?0:min(4,size)-1))){
+        int last=hist && (!novel||age) ? 1024 : max(0,*(int*)0x4cfc74-(phase==3||hist));
+        updateLookup(cn,translated?jp+strlen((const char*)jp)+1:NULL,last);
+    }
+    if(!translated)return ENGINE_TEXT(a);
     int segment=hist&&novel&&!age ? max(0,*(int*)0x4cfc74-1):1024;
     B display[2048];
     if(!sentence(display,jp,hist,segment))return ENGINE_TEXT(a);

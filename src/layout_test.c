@@ -1,5 +1,16 @@
 #include "text.c"
 int main(){
+    WCHAR text[LINE_CHARS];
+    if(!copyText(text,(const B*)"\x95\xba\x88\xdf\x81\x43\x99\x95\x90\xcf\x88\xa6\x98\xe8\x91\x60\x88\xda\x81\x42",21,0,0)
+       ||wcscmp(text,L"终于，还是下起来了。"))return 20;
+    if(!copyText(text,(const B*)"<F14<Rabc|xyz>\\n<W10>de>\\kfg",32,1,0)
+       ||wcscmp(text,L"abcde"))return 21;
+    if(!copyText(text,(const B*)"\x94\x5c\\k\x90\xcf",7,0,1)||wcscmp(text,L"的\r\n是"))return 22;
+    RECT area={0,0,1920,1080};
+    RECT pos=lookupPosition((RECT){200,240,1720,1050},area,96);
+    if(pos.bottom>240)return 23;
+    pos=lookupPosition(area,area,144);
+    if(pos.bottom>540 || pos.left<0 || pos.right>1920)return 24;
     for(int language=0;language<2;language++)for(int mode=0;mode<=2;mode++){
         japanese=language;reading=mode;
         switchMode(VK_F5);
@@ -47,6 +58,13 @@ int main(){
         novel=entries[i].name[0]=='5'||entries[i].name[0]=='7';
         B line[2048], expected[2048];
         B *raw=jp+strlen((char*)jp)+1;
+        for(int lang=0;lang<=1;lang++){
+            if(!copyText(text,lang?raw:cn,lang?2048:1024,lang,1024) ||
+               wcspbrk(text,L"<>\xfffd")){
+                printf("copy text failed %s %u language %d\n",entries[i].name,entries[i].id,lang);
+                return 25;
+            }
+        }
         if(!sentence(line,jp,0,0)||strcmp((char*)line,(char*)raw))return 11;
         int k=0,w=0;
         for(B *p=raw;*p;){
@@ -80,5 +98,6 @@ int main(){
     }
     printf("%u messages %d layouts %d skipped %d overflows minimum glyph width %d\n",count,n,fail,clipped,low);
     printf("%d regular entries, %d entries with timing controls\n",standard,timed);
+    printf("%u Chinese/Japanese lines decoded for F8\n",count*2);
     return fail||clipped;
 }
