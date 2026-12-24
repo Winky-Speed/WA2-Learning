@@ -14,15 +14,15 @@ static int testNovelRows(void){
             seen|=1<<i;
             anchors[i].width=32;
             anchors[i].top=18+42*i;
-            if(readingTop(q,18)!=42*i+1)return 0;
+            if(readingTop(q,LABEL_HEIGHT)!=42*i+4)return 0;
             // A native offset must carry through even if the nominal row differs.
             anchors[i].top+=3;
-            if(readingTop(q,18)!=42*i+4)return 0;
+            if(readingTop(q,LABEL_HEIGHT)!=42*i+7)return 0;
             anchors[i].width=40;
             anchors[i].top=14+42*i;
-            if(readingTop(q,18)!=42*i+1)return 0;
+            if(readingTop(q,LABEL_HEIGHT)!=42*i+4)return 0;
             anchors[i].top+=3;
-            if(readingTop(q,18)!=42*i+4)return 0;
+            if(readingTop(q,LABEL_HEIGHT)!=42*i+7)return 0;
         }
         if(seen!=0x7fff)return 0;
         // The 40th and 41st characters straddle the edge, as in 5101:3.
@@ -43,6 +43,15 @@ static int testNovelRows(void){
         if(left<0||right>=1120||left>=right)return 0;
     }
     novel=0;
+    for(int i=0;i<3;i++){
+        Char q={.group=1,.y=i*42};
+        for(int layer=0;layer<2;layer++){
+            anchors[0].width=layer?40:32;
+            anchors[0].top=q.y+(layer?14:18);
+            int y=readingTop(q,LABEL_HEIGHT);
+            if(y<q.y+4||y+LABEL_HEIGHT>q.y+18)return 0;
+        }
+    }
     return 1;
 }
 int main(){
@@ -133,7 +142,7 @@ int main(){
             if(!layout(jp)){fail++;if(fail<=12)printf("layout %s:%u\n",entries[i].name,entries[i].id);continue;}
             for(int j=0;j<total;j++){
                 Char q=items[j];
-                if(q.small && (reading==ORIGINAL || q.advance<=0 || q.advance>LABEL_SIZE))return 14;
+                if(q.small && (reading==ORIGINAL || q.advance<=0 || q.advance>LABEL_WIDTH))return 14;
                 if(q.small && q.advance<low)low=q.advance;
                 if(q.small && reading==KANA){
                     if(!((q.code&255)==0x82 && q.code>>8>=159 && q.code>>8<=241)

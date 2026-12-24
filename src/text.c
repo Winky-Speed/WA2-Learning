@@ -74,8 +74,9 @@ EXPORT WaFont(FontArgs a){
 
 static int japanese;
 enum { ORIGINAL, KANA, ROMAJI };
-// F6/F7 share a 20-unit line slot. Keep the original text and authored ruby independent.
-enum { LABEL_SLOT=20, LABEL_SIZE=18, LINE_PITCH=42, BODY_TOP=18 };
+// Most outlined body glyphs leave y=4..18 free between 42-unit rows.
+// Keep a little extra width for small kana and the dots on voiced sounds.
+enum { LABEL_WIDTH=16, LABEL_HEIGHT=14, LABEL_CENTER=11, LINE_PITCH=42, BODY_TOP=18 };
 static int reading;
 static void toggleLookup(void);
 static void closeLookup(void);
@@ -169,11 +170,11 @@ static int layout(const B *p){
                 const B *kana=slash+1;
                 int right=min(limit*28,(x+n)*28+(*p=='['?4:24));
                 int left=max(0,max(rubyEnd+3,x*28-14));
-                int natural=(3*LABEL_SIZE*kanaCount+2)/4;
+                int natural=(3*LABEL_WIDTH*kanaCount+2)/4;
                 int span=min(natural,right-left);
                 if(span<=0)return 0;
                 int start=max(left,min(right-span,x*28+(n*28-span)/2+6));
-                int width=min(LABEL_SIZE,(span*4+kanaCount)/(3*kanaCount));
+                int width=min(LABEL_WIDTH,(span*4+kanaCount)/(3*kanaCount));
                 for(int j=0;j<kanaCount;j++){
                     int center=start+((2*j+1)*span)/(2*kanaCount);
                     add(sj(&kana),center,y*LINE_PITCH,1,width,group);
@@ -185,11 +186,11 @@ static int layout(const B *p){
                 int left=max(0,max(rubyEnd+4,x*28-14));
                 int sum=0;
                 for(int j=0;j<len;j++)if(r[j]<128)sum+=advance[r[j]];
-                int natural=(sum*LABEL_SIZE+20)/40; // advances are in 40-unit atlas cells
+                int natural=(sum*LABEL_WIDTH+20)/40; // advances are in 40-unit atlas cells
                 int span=min(natural,right-left);
                 if(span>0){
                     int start=max(left,min(right-span,x*28+(n*28-span)/2+6));
-                    int width=max(6,(LABEL_SIZE*span+natural/2)/natural);
+                    int width=max(6,(LABEL_WIDTH*span+natural/2)/natural);
                     int offset=0;
                     for(int j=0;j<len;j++)if(r[j]<128){
                         int d=advance[r[j]];
@@ -213,7 +214,7 @@ static int readingTop(Char q,int height){
     // The native outline is 40 units wide and starts 4 units higher than
     // the 32-unit fill. Both label masks need the same body centre.
     int row=novel && size>0 ? anchors[index].top+(size-32)/2-BODY_TOP : q.y;
-    return max(0,row+(LABEL_SLOT-height)/2);
+    return max(0,row+LABEL_CENTER-height/2);
 }
 static void paintReadings(Args a,int amount){
     Sprite drawing=*(Sprite*)a.v[0];
@@ -225,12 +226,11 @@ static void paintReadings(Args a,int amount){
         if(!q.small||q.group>amount)continue;
         U ink=((U)letterFade[q.group-1]<<24)|tint;
         int index=q.group-1;
-        int w=q.advance,h=LABEL_SIZE,x=q.x-w/2;
+        int w=q.advance,h=LABEL_HEIGHT,x=q.x-w/2;
         int size=anchors[index].width;
         if(size>0&&size<32){
             int dx=q.x-anchors[index].nominalX;
             w=max(4,(w*size+16)/32);
-            h=max(14,(LABEL_SIZE*size+16)/32);
             x=anchors[index].center+dx*size/32-w/2;
         }
         int y=readingTop(q,h);
