@@ -6,10 +6,9 @@ from pak import g
 from version import original_exe
 import pefile
 out=base/'build'
-out.mkdir(exist_ok=True)
-def exe():
- b=bytearray(original_exe(g).read_bytes())
- assert hashlib.sha256(b).hexdigest()=='69c7871b6dc38a140a7ed61836ddec6f35d10cfaa3819d0573bcac34dd333bcb'
+def link_renderer(original,expected,calls):
+ b=bytearray(original)
+ assert hashlib.sha256(b).hexdigest()==expected
  pe=pefile.PE(data=bytes(b))
  # Link the extra rendering library only into this private study edition.
  sec=pe.sections[-1]; off=sec.get_file_offset()+40
@@ -34,10 +33,8 @@ def exe():
   p=pe.get_offset_from_rva(site-0x400000)
   assert b[p]==232 and struct.unpack_from('<i',b,p+1)[0]==target-site-5
   struct.pack_into('<i',b,p+1,0x400000+start+4096+which*8-site-5)
- for site in (0x444954,0x4449cd):use(site,0x447f60,0)
- use(0x447f46,0xc50a00,1)
- for site in (0x441cbe,0x442724):use(site,0x438b00,3)
- for site in (0x417df0,0x424fb4,0x4257d5):use(site,0x44b1d0,2)
+ for which,(target,sites) in enumerate(calls):
+  for site in sites:use(site,target,which)
  struct.pack_into('<8sIIIIIIHHI',b,off,b'.jpdata',512,start,512,len(b),0,0,0,0,0xc0000040)
  struct.pack_into('<8sIIIIIIHHI',b,off+40,b'.jptext',512,start+4096,512,len(b)+512,0,0,0,0,0x60000020)
  struct.pack_into('<H',b,pe.FILE_HEADER.get_field_absolute_offset('NumberOfSections'),len(pe.sections)+2)
@@ -46,6 +43,11 @@ def exe():
  b.extend(buf)
  mod=pefile.PE(data=bytes(b))
  assert [i.name for i in mod.DIRECTORY_ENTRY_IMPORT[-1].imports]==names
+ return bytes(b)
+def exe():
+ b=link_renderer(original_exe(g).read_bytes(),'69c7871b6dc38a140a7ed61836ddec6f35d10cfaa3819d0573bcac34dd333bcb',[
+  (0x447f60,(0x444954,0x4449cd)),(0xc50a00,(0x447f46,)),
+  (0x44b1d0,(0x417df0,0x424fb4,0x4257d5)),(0x438b00,(0x441cbe,0x442724))])
  (out/'WA2-Learn.exe').write_bytes(b)
  for f in ('d3d9.dll','d3dx9_43.dll'):shutil.copyfile(g/f,out/f)
 def lines(baseline=False):
@@ -109,6 +111,7 @@ def lines(baseline=False):
  (out/'WA2Text.dat').write_bytes(data)
  print('messages',len(idx),'size',len(data))
 if __name__=='__main__':
+ out.mkdir(exist_ok=True)
  exe()
  lines('--baseline' in sys.argv)
  print(out)

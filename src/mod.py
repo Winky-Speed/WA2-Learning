@@ -74,12 +74,16 @@ def annotate(out, original, text, readings):
 def make_recipe():
     cn, jp = references('cn'), references('jp')
     data = (build / 'WA2Text.dat').read_bytes()
+    rows = json.loads((work / 'raw.json').read_text('utf8'))
+    write_recipe(data, rows, cn, jp, work / 'recipe.gz', 76534)
+
+
+def write_recipe(data, rows, cn, jp, destination, expected_count):
     count, size = struct.unpack_from('<II', data)
     body = 8 + count * 24
-    assert count == 76534 and len(data) == body + size
+    assert count == expected_count and len(data) == body + size
     records = sorted((offset, row, name.rstrip(b'\0').decode('ascii'), seq)
                      for row, (name, seq, offset) in enumerate(struct.iter_unpack('<16sII', data[8:body])))
-    rows = json.loads((work / 'raw.json').read_text('utf8'))
     readings = {}
     out = io.BytesIO()
     for (offset, row, name, seq), (chapter, n, mode, c, j) in zip(records, rows, strict=True):
@@ -96,7 +100,7 @@ def make_recipe():
         source_ref(out, jp[name], b)
         annotate(out, original, annotated.decode('cp932'), readings)
 
-    with gzip.open(work / 'recipe.gz', 'wb', compresslevel=6) as f:
+    with gzip.open(destination, 'wb', compresslevel=6) as f:
         f.write(struct.pack('<4sIIH', b'WA2R', count, size, len(readings)))
         for sound in readings:
             value = sound.encode('cp932')
@@ -139,20 +143,28 @@ def main():
     modified = (build / 'WA2-Learn.exe').read_bytes()
     assert sha(modified) == MOD_SHA
     make_recipe()
+    package_installer(original, modified, hashes, work, 'WA2-Learning-Setup', 'WA2-Learning-Mod')
+
+
+def package_installer(original, modified, hashes, work, setup_name, zip_name, legacy=False):
+    build = work / 'build'
     cs = Path(__file__).with_name('ModSetup.cs').read_text('utf8')
     cs = cs.replace('@EDITS@', local_edits(original, modified))
     cs = cs.replace('@MOD@', sha(modified)).replace('@ORIGINAL@', sha(original))
     for name in ('WA2Text.dll', 'WA2Text.dat'):
         cs = cs.replace('@' + name + '@', sha((build / name).read_bytes()))
+    game = 'WA2_chs.exe' if legacy else 'WA2.exe'
     cs = cs.replace('@FILES@', '\n'.join(k+'|'+v for k, v in hashes.items()
-                                        if k not in ('WA2.exe', 'WA2Text.dat')))
+                                        if k not in (game, 'WA2Text.dat')))
+    if legacy:
+        cs = '#define CKGAL\n' + cs
     (work / 'ModCompiled.cs').write_text(cs, 'utf8')
     compiler = Path(os.environ['SystemRoot']) / 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-    installer = work.parent / 'WA2-Learning-Setup.exe'
+    installer = work.parent / (setup_name + '.exe')
     subprocess.run([str(compiler), '/nologo', '/target:winexe', '/optimize+', '/codepage:65001',
                     '/resource:recipe.gz,recipe', '/resource:build/WA2Text.dll,renderer',
                     '/out:' + str(installer), 'ModCompiled.cs'], cwd=work, check=True)
-    package = work.parent / 'WA2-Learning-Mod.zip'
+    package = work.parent / (zip_name + '.zip')
     with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(installer, installer.name)
     print(package, package.stat().st_size, 'bytes')

@@ -79,6 +79,9 @@ static const WCHAR chineseGlyphs[] =
     L"砺罅";
 
 static WCHAR chineseGlyph(unsigned code){
+#ifdef WA2_CKGAL
+    if(code==0x9bd6)return L'嶷';
+#endif
     if(code>=0x9c52 && code<=0x9c5b)return L"侬卯鲸掷濒弩殄締遊霊"[code-0x9c52];
     if(code<0x889f || code>0x9bd5 || (code>0x9872 && code<0x989f))return 0;
     int trail=code&255;

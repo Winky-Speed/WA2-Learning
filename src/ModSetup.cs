@@ -10,8 +10,17 @@ using System.Windows.Forms;
 
 internal static class ModSetup
 {
+#if CKGAL
+    const string Title = "WA2 Learning · CK-GAL 旧版 · 第二轮 AI 精校";
+    const string Game = "WA2_chs.exe", Original = "WA2_chs.exe.wa2-original";
+    const string Chinese = "ck-gal.pak", Japanese = "script.pak", Edition = "CK-GAL 旧版汉化";
+    const int Count = 71138;
+#else
     const string Title = "WA2 Learning · 第二轮 AI 精校";
     const string Game = "WA2.exe", Original = "WA2.exe.wa2-original";
+    const string Chinese = "script_cn.pak", Japanese = "script_jp.pak", Edition = "2026-12-14 汉化精修整合包";
+    const int Count = 76534;
+#endif
     const string Data = "WA2Text.dat", Dll = "WA2Text.dll";
     const string OriginalHash = "@ORIGINAL@", InstalledHash = "@MOD@";
     const string DataHash = "@WA2Text.dat@", DllHash = "@WA2Text.dll@";
@@ -25,7 +34,7 @@ internal static class ModSetup
     }
     static byte[] Read(string name, string expected) {
         string path = Local(name);
-        Require(File.Exists(path), "缺少 " + name + "。请把安装器放在 WA2.exe 同一目录。");
+        Require(File.Exists(path), "缺少 " + name + "。请把安装器放在 " + Game + " 同一目录。");
         Require((File.GetAttributes(path) & FileAttributes.ReparsePoint) == 0, "请使用本地普通文件 " + name);
         byte[] bytes = File.ReadAllBytes(path);
         Require(Digest(bytes) == expected, name + " 版本不匹配或已被其他补丁修改。操作已停止。");
@@ -34,7 +43,7 @@ internal static class ModSetup
     static byte[] MakeGame(byte[] exe) {
         // Only the reviewed build of WA2.exe can reach these generated edits.
         @EDITS@
-        Require(Digest(exe) == InstalledHash, "生成的 WA2.exe 校验失败。");
+        Require(Digest(exe) == InstalledHash, "生成的 " + Game + " 校验失败。");
         return exe;
     }
 
@@ -100,7 +109,7 @@ internal static class ModSetup
         using (var w = new BinaryWriter(output)) {
             Require(Encoding.ASCII.GetString(r.ReadBytes(4)) == "WA2R", "注音索引格式有误。");
             int count = r.ReadInt32(), size = r.ReadInt32();
-            Require(count == 76534 && size > 0 && size < 24000000, "注音索引长度有误。");
+            Require(count == Count && size > 0 && size < 24000000, "注音索引长度有误。");
             byte[][] readings = new byte[r.ReadUInt16()][];
             for (int i=0; i<readings.Length; i++) readings[i] = r.ReadBytes(r.ReadByte());
             int header = 8 + 24*count;
@@ -142,7 +151,7 @@ internal static class ModSetup
     }
 
     static void Idle() {
-        foreach (string name in new[]{"WA2", "WA2_JP", "WA2-Learn", "WA2-Native"})
+        foreach (string name in new[]{Path.GetFileNameWithoutExtension(Game), "WA2", "WA2_JP", "WA2-Learn", "WA2-Native"})
             Require(Process.GetProcessesByName(name).Length == 0, "请先关闭游戏和学习版启动器，然后重试。");
     }
     static void Free(string name) {
@@ -171,8 +180,8 @@ internal static class ModSetup
         foreach (string row in Files.Split(new[]{'\r','\n'}, StringSplitOptions.RemoveEmptyEntries)) {
             string[] p = row.Split('|');
             byte[] bytes = Read(p[0], p[1]);
-            if (p[0] == "script_cn.pak") cn = new Scripts(bytes);
-            if (p[0] == "script_jp.pak") jp = new Scripts(bytes);
+            if (p[0] == Chinese) cn = new Scripts(bytes);
+            if (p[0] == Japanese) jp = new Scripts(bytes);
         }
         byte[] renderer;
         using (Stream resource = Resource("renderer"))
@@ -209,7 +218,7 @@ internal static class ModSetup
         if (File.Exists(Local(Game))) {
             string current = Digest(File.ReadAllBytes(Local(Game)));
             Require(current == OriginalHash || current == InstalledHash,
-                    "WA2.exe 已被其他程序更新，停止还原并保留备份。");
+                    Game + " 已被其他程序更新，停止还原并保留备份。");
             if (current == InstalledHash) {
                 string copy = Stage(Game, original, OriginalHash, temps);
                 Read(Game, InstalledHash);
@@ -240,14 +249,14 @@ internal static class ModSetup
             if (interactive) {
                 if (installing) Read(Game, OriginalHash); else Read(Original, OriginalHash);
                 string prompt = installing
-                    ? "安装双语学习 MOD？\n\n适用版本：2026-12-14 汉化精修整合包\n将备份原版 WA2.exe，从本机脚本生成字幕，再更新启动入口。\n不会修改游戏资源包或存档。"
-                    : "还原原版 WA2.exe 并移除本 MOD 的字幕文件？\n存档和旧版 WA2-Native 文件夹会保留。";
+                    ? "安装双语学习 MOD？\n\n适用版本：" + Edition + "\n将备份原版 " + Game + "，从本机脚本生成字幕，再更新启动入口。\n不会修改游戏资源包或存档。"
+                    : "还原原版 " + Game + " 并移除本 MOD 的字幕文件？\n存档和旧版 WA2-Native 文件夹会保留。";
                 if (MessageBox.Show(prompt + "\n\n" + Home, Title, MessageBoxButtons.YesNo,
                                     MessageBoxIcon.Question) != DialogResult.Yes) return 0;
             }
             if (installing) Install(temps); else Restore(temps);
             if (interactive) MessageBox.Show(installing
-                ? "安装成功。直接运行 WA2.exe。\n\nF5  中日切换\nF6  平假名\nF7  罗马音\nF8  查词、译文报错与注音反馈\n\n请保留备份及本安装器。再次运行安装器即可还原。"
+                ? "安装成功。直接运行 " + Game + "。\n\nF5  中日切换\nF6  平假名\nF7  罗马音\nF8  查词、译文报错与注音反馈\n\n请保留备份及本安装器。再次运行安装器即可还原。"
                 : "已还原原版 WA2.exe。可以移除本安装器。", Title);
             return 0;
         } catch (Exception e) {

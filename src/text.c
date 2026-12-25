@@ -15,12 +15,26 @@ typedef int (__cdecl *Text)(Args);
 typedef int (__cdecl *Loader)(FontArgs);
 typedef int (__cdecl *Quad)(B *,int);
 typedef void (__cdecl *Glyph)(Sprite,U,int,int,int,int,int,int,U,int);
+#ifdef WA2_CKGAL
+#include "ckgal.inc"
+#else
 #define ENGINE_TEXT ((Text)0x447f60)
 #define ENGINE_LOAD ((Loader)0x44b1d0)
 #define ENGINE_QUAD ((Quad)0xc50a00)
 #define ENGINE_GLYPH ((Glyph)0x447d70)
+#define ORIGINAL_ASSET ((Asset)0x438b00)
+#define FONT_NAMES {0x49fe84,0x49fe78,0x49fe68,0x49fe5c}
+#define LINE_COUNT 76534
+#define TEXTURE_BASE 0xa90ef8u
+#define STATE_BASE 0x4cfc60
+#define HISTORY_SCROLL 0x51e5f4
+#define CHAPTER_NAME 0xa370a0
+#define LINE_ID 0xa36148
+#define DIALOG_SLOT 0xa7f308
+#define DIALOG_VISIBLE 0xaf51f9
+#endif
 #define FONT 980
-#define SLOT(n) ((B*)(0xa90ef8u + ((n)*128u)))
+#define SLOT(n) ((B*)(TEXTURE_BASE + ((n)*128u)))
 #define EXPORT __declspec(dllexport) int __cdecl
 static WCHAR path[MAX_PATH];
 static void beside(const WCHAR *name) {
@@ -38,7 +52,7 @@ static void initData(void){
     FILE *f=_wfopen(path,L"rb");
     if(!f)return;
     U header[2];
-    if(fread(header,4,2,f)!=2||header[0]!=76534||header[1]>24000000){fclose(f);return;}
+    if(fread(header,4,2,f)!=2||header[0]!=LINE_COUNT||header[1]>24000000){fclose(f);return;}
     count=header[0];bytes=header[1];
     U size=count*sizeof(Index)+bytes;
     Index *p=HeapAlloc(GetProcessHeap(),0,size);
@@ -51,7 +65,7 @@ static int dbl(B c){return c>=0x81 && (c<=0x9f||c>=0xe0);}
 #include "backlog.inc"
 #include "latin.inc"
 static int loaded=0;
-static const U names[4]={0x49fe84,0x49fe78,0x49fe68,0x49fe5c};
+static const U names[4]=FONT_NAMES;
 static int ours(int i){
     B *s=SLOT(FONT+i);
     return s[0] && !strncmp((char*)s+5,(char*)names[i],32) && !strncmp((char*)s+0x45,"fnt",16);
@@ -96,8 +110,8 @@ static struct { int nominalX,center,top,width; } anchors[1024];
 static float originX,originY;
 static int total,bodyCount,novel;
 static int acceptsKeys(HWND hwnd){
-    return hwnd==GetForegroundWindow() && *(U*)0x4cfc60 &&
-           (*(U*)0x4cfc64==5 || *(B*)0xaf51f9);
+    return hwnd==GetForegroundWindow() && *(U*)STATE_BASE &&
+           (*(U*)(STATE_BASE+4)==5 || *(B*)DIALOG_VISIBLE);
 }
 #include "hotkeys.inc"
 // Observe Japanese glyphs only. The native renderer controls timing in both
@@ -285,22 +299,22 @@ static int paint(Args a,B *display,int history){
     return complete;
 }
 EXPORT WaBody(Args a){
-    int phase=*(int*)0x4cfc64;
-    U slot=a.v[24]-0xa7f308;
+    int phase=*(int*)(STATE_BASE+4);
+    U slot=a.v[24]-DIALOG_SLOT;
     int hist=phase==5 && slot>=3*52 && slot<=6*52 && slot%52==0;
     if(!hist&&(slot||phase==5||phase==6))return ENGINE_TEXT(a);
     if(a.v[18] || !*((B*)(a.v[24]-16)))keys();
-    if(!loaded||!*(U*)0x4cfc60||(!hist&& !*(B*)0xaf51f9))return ENGINE_TEXT(a);
-    const char *chapter=(const char*)0xa370a0;
-    U id=*(U*)0xa36148;
-    int size=*(int*)0x51e5f8;
-    const B *cn=hist?(const B*)a.v[11]:(const B*)0x4cfc9c;
+    if(!loaded||!*(U*)STATE_BASE||(!hist&& !*(B*)DIALOG_VISIBLE))return ENGINE_TEXT(a);
+    const char *chapter=(const char*)CHAPTER_NAME;
+    U id=*(U*)LINE_ID;
+    int size=*(int*)(HISTORY_SCROLL+4);
+    const B *cn=hist?(const B*)a.v[11]:(const B*)(STATE_BASE+0x3c);
     const B *jp;
     int age=0;
-    novel=hist?(a.v[3]==40||a.v[4]==15):*(U*)0x4cfc84!=0;
+    novel=hist?(a.v[3]==40||a.v[4]==15):*(U*)(STATE_BASE+0x24)!=0;
     if(hist){
         if(!cn)return ENGINE_TEXT(a);
-        jp=historyLine(slot/52-3,size,*(int*)0x51e5f4,novel,cn,chapter,id,&age);
+        jp=historyLine(slot/52-3,size,*(int*)HISTORY_SCROLL,novel,cn,chapter,id,&age);
     }else{
         const Index *entry=byId(chapter,id);
         jp=verified(entry,cn);
@@ -309,12 +323,12 @@ EXPORT WaBody(Args a){
     int translated=japanese && jp && ours(0)&&ours(1)&&ours(2)&&ours(3);
     // In the backlog use the newest visible row. Never reveal a later novel segment.
     if(wantLookup && (!hist || (int)(slot/52-3)==(novel?0:min(4,size)-1))){
-        int last=hist && (!novel||age) ? 1024 : max(0,*(int*)0x4cfc74-(phase==3||hist));
+        int last=hist && (!novel||age) ? 1024 : max(0,*(int*)(STATE_BASE+0x14)-(phase==3||hist));
         const Index *source=jp?(hist?recent[age]:byId(chapter,id)):NULL;
         updateLookup(cn,translated?jp:NULL,last,source,novel);
     }
     if(!translated)return ENGINE_TEXT(a);
-    int segment=hist&&novel&&!age ? max(0,*(int*)0x4cfc74-1):1024;
+    int segment=hist&&novel&&!age ? max(0,*(int*)(STATE_BASE+0x14)-1):1024;
     B display[2048];
     if(!sentence(display,jp,hist,segment))return ENGINE_TEXT(a);
     if(reading!=ORIGINAL&&!layout(jp))return ENGINE_TEXT(a);

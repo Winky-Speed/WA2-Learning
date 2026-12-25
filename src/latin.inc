@@ -1,7 +1,6 @@
 #include "latin.h"
 #define LATIN (FONT+4)
 typedef int (__cdecl *Asset)(const char*,const char*,B**);
-#define ORIGINAL_ASSET ((Asset)0x438b00)
 static const char *latinFiles[2]={"RomanFill.tga","RomanEdge.tga"};
 // Supply only our two in-memory type masks. The game owns the returned heap buffers.
 EXPORT WaLatin(const char *pack,const char *name,B **buffer){

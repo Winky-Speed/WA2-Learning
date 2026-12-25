@@ -30,6 +30,11 @@ static int decodeLine(WCHAR *out,const B *p,int cap,int jp,int lastSegment,B *fi
             ruby=1;p+=2;
         }else if(*p=='|' && ruby){
             annotation=1;p++;
+#ifdef WA2_CKGAL
+        }else if(!jp && *p=='<' && p+1<end && dbl(p[1])){
+            // Legacy 2002:234 has an empty font command before the second line.
+            p++;
+#endif
         }else if(*p=='>'){
             annotation=ruby=0;p++;
         }else if(*p=='<' && p+2<end && strchr("WwFS",p[1]) && p[2]>='0' && p[2]<='9'){
