@@ -131,44 +131,71 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def main():
-    if not __debug__:
-        raise SystemExit('Build verification requires Python assertions')
+def refined_profile(folder):
     hashes = json.loads((root / 'hashes.json').read_text('utf8'))
-    original = original_exe(g).read_bytes()
+    original = original_exe(folder).read_bytes()
     assert sha(original) == hashes['WA2.exe']
     for name, digest in hashes.items():
         if name not in ('WA2.exe', 'WA2Text.dat'):
-            assert sha((g / name).read_bytes()) == digest
+            assert sha((folder / name).read_bytes()) == digest
     modified = (build / 'WA2-Learn.exe').read_bytes()
     assert sha(modified) == MOD_SHA
-    make_recipe()
-    package_installer(original, modified, hashes, work, 'WA2-Learning-Setup', 'WA2-Learning-Mod')
+    return profile(original, modified, hashes, work)
 
 
-def package_installer(original, modified, hashes, work, setup_name, zip_name, legacy=False):
-    build = work / 'build'
-    cs = Path(__file__).with_name('ModSetup.cs').read_text('utf8')
-    cs = cs.replace('@EDITS@', local_edits(original, modified))
-    cs = cs.replace('@MOD@', sha(modified)).replace('@ORIGINAL@', sha(original))
-    for name in ('WA2Text.dll', 'WA2Text.dat'):
-        cs = cs.replace('@' + name + '@', sha((build / name).read_bytes()))
-    game = 'WA2_chs.exe' if legacy else 'WA2.exe'
-    cs = cs.replace('@FILES@', '\n'.join(k+'|'+v for k, v in hashes.items()
-                                        if k not in (game, 'WA2Text.dat')))
+def profile(original, modified, hashes, folder, legacy=False):
+    artifacts = folder / 'build'
+    # Only the two previously shipped renderer builds are accepted for migration.
     if legacy:
-        cs = '#define CKGAL\n' + cs
-    (work / 'ModCompiled.cs').write_text(cs, 'utf8')
+        key, title, count = 'ck', 'CK-GAL 旧版汉化', 71138
+        game, cn, jp = 'WA2_chs.exe', 'ck-gal.pak', 'script.pak'
+        previous = '0ce09b521492621fcb33ef87edd28cd0e8a62b77e90f46e46e97307736ed040e'
+    else:
+        key, title, count = 'refined', '2026-12-14 汉化精修整合包', 76534
+        game, cn, jp = 'WA2.exe', 'script_cn.pak', 'script_jp.pak'
+        previous = '552e5d6da758f1e4d24d5dabdd6f25ab8c30bd310a2a06bff071bd7068519dc8'
+    assert sha(original) == hashes[game]
+    files = '\n'.join(k+'|'+v for k, v in hashes.items() if k not in (game, 'WA2Text.dat'))
+    dll = artifacts / 'WA2Text.dll'
+    data = (artifacts / 'WA2Text.dat').read_bytes()
+    assert struct.unpack_from('<I', data)[0] == count
+    code = f'''new ModSetup {{
+        Prefix = "{key}", Edition = "{title}", Count = {count},
+        Game = "{game}", Chinese = "{cn}", Japanese = "{jp}", Files = @"{files}",
+        OriginalHash = "{sha(original)}", InstalledHash = "{sha(modified)}",
+        DataHash = "{sha(data)}", DllHash = "{sha(dll.read_bytes())}",
+        PreviousDllHash = "{previous}",
+        Patch = delegate(byte[] exe) {{
+        {local_edits(original, modified)}
+        return exe;
+        }}
+    }}'''
+    return code, {key+'.recipe': folder/'recipe.gz', key+'.renderer': dll}
+
+
+def package_installer(out, profiles, setup_name='WA2-Learning-Setup', zip_name='WA2-Learning-Mod'):
+    out.mkdir(parents=True, exist_ok=True)
+    cs = Path(__file__).with_name('ModSetup.cs').read_text('utf8')
+    cs = cs.replace('@PROFILES@', ',\n'.join(code for code, _ in profiles))
+    resources = {k: v for _, files in profiles for k, v in files.items()}
+    assert len(resources) == 2 * len(profiles)
+    generated = out / 'work'
+    generated.mkdir(exist_ok=True)
+    (generated / 'ModCompiled.cs').write_text(cs, 'utf8')
     compiler = Path(os.environ['SystemRoot']) / 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-    installer = work.parent / (setup_name + '.exe')
+    installer = out / (setup_name + '.exe')
     subprocess.run([str(compiler), '/nologo', '/target:winexe', '/optimize+', '/codepage:65001',
-                    '/resource:recipe.gz,recipe', '/resource:build/WA2Text.dll,renderer',
-                    '/out:' + str(installer), 'ModCompiled.cs'], cwd=work, check=True)
-    package = work.parent / (zip_name + '.zip')
+                    *['/resource:' + os.path.relpath(path, generated) + ',' + name
+                      for name, path in resources.items()],
+                    '/out:' + str(installer), 'ModCompiled.cs'], cwd=generated, check=True)
+    package = out / (zip_name + '.zip')
     with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(installer, installer.name)
     print(package, package.stat().st_size, 'bytes')
 
 
 if __name__ == '__main__':
-    main()
+    if not __debug__:
+        raise SystemExit('Build verification requires Python assertions')
+    make_recipe()
+    package_installer(work.parent, [refined_profile(g)])

@@ -8,31 +8,34 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
 
-internal static class ModSetup
+internal sealed class ModSetup
 {
-#if CKGAL
-    const string Title = "WA2 Learning · CK-GAL 旧版 · 第二轮 AI 精校";
-    const string Game = "WA2_chs.exe", Original = "WA2_chs.exe.wa2-original";
-    const string Chinese = "ck-gal.pak", Japanese = "script.pak", Edition = "CK-GAL 旧版汉化";
-    const int Count = 71138;
-#else
     const string Title = "WA2 Learning · 第二轮 AI 精校";
-    const string Game = "WA2.exe", Original = "WA2.exe.wa2-original";
-    const string Chinese = "script_cn.pak", Japanese = "script_jp.pak", Edition = "2026-12-14 汉化精修整合包";
-    const int Count = 76534;
-#endif
     const string Data = "WA2Text.dat", Dll = "WA2Text.dll";
-    const string OriginalHash = "@ORIGINAL@", InstalledHash = "@MOD@";
-    const string DataHash = "@WA2Text.dat@", DllHash = "@WA2Text.dll@";
-    const string Files = @"@FILES@";
-    static string Home = AppDomain.CurrentDomain.BaseDirectory;
+    string Game, Chinese, Japanese, Edition, Prefix, Files;
+    string OriginalHash, InstalledHash, DataHash, DllHash, PreviousDllHash;
+    int Count;
+    Func<byte[],byte[]> Patch;
+    string Original { get { return Game + ".wa2-original"; } }
+    static readonly string Home = AppDomain.CurrentDomain.BaseDirectory;
     static string Local(string name) { return Path.Combine(Home, name); }
     static void Require(bool ok, string reason) { if (!ok) throw new InvalidDataException(reason); }
+    static bool Present(string name) { return File.Exists(Local(name)) || Directory.Exists(Local(name)); }
+    static ModSetup Detect() {
+        // Both releases can contain script.pak and WA2.exe.
+        bool refined = Present("script_cn.pak") || Present("script_jp.pak") || Present("WA2.exe.wa2-original");
+        bool ck = Present("ck-gal.pak") || Present("WA2_chs.exe") || Present("WA2_chs.exe.wa2-original");
+        Require(!(refined && ck), "检测到两个版本的文件。请将两版游戏分开放置，安装器未作修改。");
+        Require(refined || ck, "未识别到支持的游戏。请将安装器放在游戏根目录。");
+        foreach (ModSetup p in new ModSetup[] { @PROFILES@ })
+            if (p.Game == (ck ? "WA2_chs.exe" : "WA2.exe")) return p;
+        throw new InvalidDataException("此安装器不支持当前游戏版本。");
+    }
     static string Digest(byte[] bytes) {
         using (var hash = SHA256.Create())
             return BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
     }
-    static byte[] Read(string name, string expected) {
+    byte[] Read(string name, string expected) {
         string path = Local(name);
         Require(File.Exists(path), "缺少 " + name + "。请把安装器放在 " + Game + " 同一目录。");
         Require((File.GetAttributes(path) & FileAttributes.ReparsePoint) == 0, "请使用本地普通文件 " + name);
@@ -40,9 +43,8 @@ internal static class ModSetup
         Require(Digest(bytes) == expected, name + " 版本不匹配或已被其他补丁修改。操作已停止。");
         return bytes;
     }
-    static byte[] MakeGame(byte[] exe) {
-        // Only the reviewed build of WA2.exe can reach these generated edits.
-        @EDITS@
+    byte[] MakeGame(byte[] exe) {
+        exe = Patch(exe);
         Require(Digest(exe) == InstalledHash, "生成的 " + Game + " 校验失败。");
         return exe;
     }
@@ -100,10 +102,10 @@ internal static class ModSetup
         }
     }
 
-    static Stream Resource(string name) {
-        return Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+    Stream Resource(string name) {
+        return Assembly.GetExecutingAssembly().GetManifestResourceStream(Prefix + "." + name);
     }
-    static byte[] Assemble(Scripts cn, Scripts jp) {
+    byte[] Assemble(Scripts cn, Scripts jp) {
         using (var r = new BinaryReader(new GZipStream(Resource("recipe"), CompressionMode.Decompress)))
         using (var output = new MemoryStream())
         using (var w = new BinaryWriter(output)) {
@@ -151,14 +153,27 @@ internal static class ModSetup
     }
 
     static void Idle() {
-        foreach (string name in new[]{Path.GetFileNameWithoutExtension(Game), "WA2", "WA2_JP", "WA2-Learn", "WA2-Native"})
-            Require(Process.GetProcessesByName(name).Length == 0, "请先关闭游戏和学习版启动器，然后重试。");
+        foreach (string name in new[]{"WA2_chs", "WA2", "WA2_JP", "WA2-Learn", "WA2-Native"}) {
+            foreach (Process process in Process.GetProcessesByName(name)) using (process) {
+                string path;
+                try {
+                    path = process.MainModule.FileName;
+                } catch (InvalidOperationException) {
+                    if (process.HasExited) continue;
+                    throw;
+                } catch (System.ComponentModel.Win32Exception) {
+                    throw new IOException("无法确认运行中的 " + name + ".exe 的位置。请先退出游戏再试。");
+                }
+                Require(!Path.GetFullPath(path).StartsWith(Home, StringComparison.OrdinalIgnoreCase),
+                        "请先退出此目录中的游戏和学习版启动器，再重试。");
+            }
+        }
     }
     static void Free(string name) {
         Require(!File.Exists(Local(name)) && !Directory.Exists(Local(name)),
                 "已有同名文件或文件夹 " + name + "。为避免覆盖，已停止。");
     }
-    static string Stage(string name, byte[] bytes, string hash, List<string> temps) {
+    string Stage(string name, byte[] bytes, string hash, List<string> temps) {
         string temp = name + "." + Guid.NewGuid().ToString("N") + ".tmp";
         using (var f = new FileStream(Local(temp), FileMode.CreateNew, FileAccess.Write)) {
             temps.Add(temp);
@@ -168,21 +183,26 @@ internal static class ModSetup
         Read(temp, hash);
         return Local(temp);
     }
-    static void RemoveOwned(string name, string hash) {
+    void RemoveOwned(string name, string hash) {
         if (!File.Exists(Local(name))) return;
         Read(name, hash);
         File.Delete(Local(name));
     }
-    static void Install(List<string> temps) {
-        Free(Original); Free(Data); Free(Dll);
-        byte[] original = Read(Game, OriginalHash);
-        Scripts cn = null, jp = null;
+    void CheckFiles(out Scripts cn, out Scripts jp) {
+        cn = null; jp = null;
         foreach (string row in Files.Split(new[]{'\r','\n'}, StringSplitOptions.RemoveEmptyEntries)) {
             string[] p = row.Split('|');
             byte[] bytes = Read(p[0], p[1]);
             if (p[0] == Chinese) cn = new Scripts(bytes);
             if (p[0] == Japanese) jp = new Scripts(bytes);
         }
+        Require(cn != null && jp != null, "缺少中日文脚本。");
+    }
+    void Install(List<string> temps) {
+        Free(Original); Free(Data); Free(Dll);
+        byte[] original = Read(Game, OriginalHash);
+        Scripts cn, jp;
+        CheckFiles(out cn, out jp);
         byte[] renderer;
         using (Stream resource = Resource("renderer"))
         using (var buf = new MemoryStream()) { resource.CopyTo(buf); renderer = buf.ToArray(); }
@@ -190,6 +210,7 @@ internal static class ModSetup
         string dll = Stage(Dll, renderer, DllHash, temps);
         string mod = Stage(Game, MakeGame(original), InstalledHash, temps);
         Idle();
+        Require(Detect().Game == Game, "目录内的版本已变化。");
         Read(Game, OriginalHash);
         bool addedData = false, addedDll = false;
         try {
@@ -208,13 +229,22 @@ internal static class ModSetup
         Verify();
     }
 
-    static void Verify() {
-        Read(Original, OriginalHash); Read(Game, InstalledHash);
-        Read(Data, DataHash); Read(Dll, DllHash);
+    string RendererHash() {
+        if (File.Exists(Local(Dll)) && Digest(File.ReadAllBytes(Local(Dll))) == PreviousDllHash)
+            return PreviousDllHash;
+        return DllHash;
     }
-    static void Restore(List<string> temps) {
+    void Verify() {
+        Read(Original, OriginalHash); Read(Game, InstalledHash);
+        Read(Data, DataHash); Read(Dll, RendererHash());
+    }
+    void Restore(List<string> temps) {
         byte[] original = Read(Original, OriginalHash);
-        var retained = new List<string>();
+        // Validate all existing components before replacing anything. Older separate
+        // installers have the same data and executable, but can have a different DLL.
+        string ownedDll = RendererHash();
+        if (Present(Dll)) Read(Dll, ownedDll);
+        if (Present(Data)) Read(Data, DataHash);
         if (File.Exists(Local(Game))) {
             string current = Digest(File.ReadAllBytes(Local(Game)));
             Require(current == OriginalHash || current == InstalledHash,
@@ -223,25 +253,25 @@ internal static class ModSetup
                 string copy = Stage(Game, original, OriginalHash, temps);
                 Read(Game, InstalledHash);
                 File.Replace(copy, Local(Game), null);
-            }
+            } else Read(Game, OriginalHash);
         } else {
             File.Move(Stage(Game, original, OriginalHash, temps), Local(Game));
         }
         Read(Game, OriginalHash);
-        foreach (string name in new[]{Data, Dll}) {
-            try { RemoveOwned(name, name == Data ? DataHash : DllHash); }
-            catch (Exception) { retained.Add(name); }
-        }
+        RemoveOwned(Data, DataHash);
+        RemoveOwned(Dll, ownedDll);
         RemoveOwned(Original, OriginalHash);
-        Require(retained.Count == 0, "已恢复原版，以下文件已变化或被占用，已保留：" + String.Join("、", retained));
     }
 
-    [STAThread]
-    static int Main(string[] args) {
+    int Run(string[] args) {
         bool interactive = args.Length == 0;
         var temps = new List<string>();
         try {
             string action = interactive ? (File.Exists(Local(Original)) ? "--restore" : "--install") : args[0];
+            if (action == "--verify" || action == "--restore" || interactive) {
+                Scripts cn, jp;
+                CheckFiles(out cn, out jp);
+            }
             if (action == "--verify") { Verify(); return 0; }
             Require(action == "--install" || action == "--restore", "未知操作。");
             bool installing = action == "--install";
@@ -250,21 +280,31 @@ internal static class ModSetup
                 if (installing) Read(Game, OriginalHash); else Read(Original, OriginalHash);
                 string prompt = installing
                     ? "安装双语学习 MOD？\n\n适用版本：" + Edition + "\n将备份原版 " + Game + "，从本机脚本生成字幕，再更新启动入口。\n不会修改游戏资源包或存档。"
-                    : "还原原版 " + Game + " 并移除本 MOD 的字幕文件？\n存档和旧版 WA2-Native 文件夹会保留。";
+                    : "检测到 " + Edition + "。\n还原原版 " + Game + " 并移除本 MOD 的字幕文件？\n存档和本机反馈会保留。";
                 if (MessageBox.Show(prompt + "\n\n" + Home, Title, MessageBoxButtons.YesNo,
                                     MessageBoxIcon.Question) != DialogResult.Yes) return 0;
             }
-            if (installing) Install(temps); else Restore(temps);
+            Require(Detect().Game == Game, "目录内的版本已变化。");
+            if (installing) Install(temps);
+            else { Idle(); Restore(temps); }
             if (interactive) MessageBox.Show(installing
                 ? "安装成功。直接运行 " + Game + "。\n\nF5  中日切换\nF6  平假名\nF7  罗马音\nF8  查词、译文报错与注音反馈\n\n请保留备份及本安装器。再次运行安装器即可还原。"
-                : "已还原原版 WA2.exe。可以移除本安装器。", Title);
+                : "已还原原版 " + Game + "。可以移除本安装器。", Title);
             return 0;
-        } catch (Exception e) {
-            if (interactive) MessageBox.Show(e.Message, Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            else Console.Error.WriteLine(e.Message);
-            return 1;
         } finally {
             foreach (string temp in temps) if (File.Exists(Local(temp))) File.Delete(Local(temp));
+        }
+    }
+
+    [STAThread]
+    static int Main(string[] args) {
+        try {
+            Require(args.Length <= 1, "未知操作。");
+            return Detect().Run(args);
+        } catch (Exception e) {
+            if (args.Length == 0) MessageBox.Show(e.Message, Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else Console.Error.WriteLine(e.Message);
+            return 1;
         }
     }
 }

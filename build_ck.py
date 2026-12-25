@@ -1,4 +1,4 @@
-"""Build the separate CK-GAL installer from local scripts and the reviewed baseline."""
+"""Build the CK-GAL components and optionally combine both supported releases."""
 import argparse
 import hashlib
 import os
@@ -17,6 +17,10 @@ BACKUP = GAME + '.wa2-original'
 SETUP = 'WA2-Learning-CK-Setup'
 PACKAGE = 'WA2-Learning-CK-Mod'
 COUNT = 71138
+MOD_SHA = '02b6362439072eebe2a7df133614f1ef787b96e90f7f940e742682520722d7b8'
+DATA_SHA = 'aeded18e04b84560dcc75356cf09e812415300bc6e43db440f0346278b4d351d'
+UNIVERSAL = ROOT / '.local/universal'
+UNIVERSAL_PACKAGE = 'WA2-Learning-Universal'
 HASHES = {
     'WA2.exe': 'c395d93f74695d2bb7a4fb2fe30486a5d37715b4c30bf20451883569bba3990b',
     GAME: '2f39343e7db7fc7e872687b1cef86d213d2e6902b22b36ef5517b7f6a115415f',
@@ -110,24 +114,44 @@ def subtitles():
         blob += a+b'\0'+labels+b'\0'+b+b'\0'
     assert changed == {('2030', 172), *(('5002', i) for i in (29, 30, 31, 32, 48))}
     data = struct.pack('<II', COUNT, len(blob)) + index + blob
-    assert mod.sha(data) == 'aeded18e04b84560dcc75356cf09e812415300bc6e43db440f0346278b4d351d'
+    assert mod.sha(data) == DATA_SHA
     print('CK-GAL subtitle data', mod.sha(data), flush=True)
     (BUILD/'WA2Text.dat').write_bytes(data)
     mod.write_recipe(data, rows, cn_refs, jp_refs, WORK/'recipe.gz', COUNT)
+
+
+def package(original, refined):
+    import mod
+    from build import ROUND2_SHA
+    modified = (BUILD/'WA2-Learn.exe').read_bytes()
+    assert mod.sha(modified) == MOD_SHA
+    assert mod.sha((BUILD/'WA2Text.dat').read_bytes()) == DATA_SHA
+    ck = mod.profile(original, modified, HASHES, WORK, legacy=True)
+    if refined:
+        assert mod.sha(BASELINE.read_bytes()) == ROUND2_SHA
+        mod.package_installer(UNIVERSAL, [mod.refined_profile(refined), ck],
+                              zip_name=UNIVERSAL_PACKAGE)
+    else:
+        mod.package_installer(WORK.parent, [ck], SETUP, PACKAGE)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('folder', type=Path)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--refined', type=Path, help='include the refined edition in a universal installer')
+    parser.add_argument('--package-only', action='store_true', help='reuse both previously built components')
     args = parser.parse_args()
     folder = args.folder.resolve()
     if not __debug__ or ROOT == folder or ROOT in folder.parents or folder in ROOT.parents:
         sys.exit('需要启用 Python 断言，并将游戏和项目分开放置。')
+    exe = folder/GAME
+    if exe.is_file() and hashlib.sha256(exe.read_bytes()).hexdigest() == MOD_SHA:
+        exe = folder/BACKUP
     for name, expected in HASHES.items():
-        path = folder/name
+        path = exe if name == GAME else folder/name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            sys.exit('需要未安装 MOD 的 CK-GAL 旧版，版本不匹配或缺少 '+name)
+            sys.exit('CK-GAL 旧版文件不匹配或缺少 '+name)
     if args.check:
         print('CK-GAL inputs verified')
         return
@@ -137,11 +161,14 @@ def main():
     os.environ.update(WA2_GAME=str(folder), ZIG_GLOBAL_CACHE_DIR=str(WORK/'cache'),
                       ZIG_LOCAL_CACHE_DIR=str(WORK/'zig-local'))
     sys.path.insert(0, str(ROOT/'src'))
-    import mod, prepare, ziglang
-    original = (folder/GAME).read_bytes()
+    original = exe.read_bytes()
+    if args.package_only:
+        package(original, args.refined)
+        return
+    import prepare, ziglang
     modified = prepare.link_renderer(original, HASHES[GAME], CALLS)
-    assert mod.sha(modified) == '02b6362439072eebe2a7df133614f1ef787b96e90f7f940e742682520722d7b8'
-    print('CK-GAL executable', mod.sha(modified), flush=True)
+    assert hashlib.sha256(modified).hexdigest() == MOD_SHA
+    print('CK-GAL executable', MOD_SHA, flush=True)
     (BUILD/'WA2-Learn.exe').write_bytes(modified)
     subtitles()
     src = ROOT/'src'
@@ -157,7 +184,7 @@ def main():
                        [src/(file+'.c'), '-o', out], cwd=WORK, check=True)
         if file!='text':
             subprocess.run([out], cwd=BUILD, check=True)
-    mod.package_installer(original, modified, HASHES, WORK, SETUP, PACKAGE, legacy=True)
+    package(original, args.refined)
 
 
 if __name__ == '__main__':

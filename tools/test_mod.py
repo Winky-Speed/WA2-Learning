@@ -1,4 +1,5 @@
 """Windows-only MOD round trip. Never install into the input game directory."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -19,17 +20,21 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def test(game, ck=False, cross=False):
+def test(game, ck=False, cross=False, universal=False):
     hashes = build_ck.HASHES if ck else json.loads((ROOT / 'hashes.json').read_text('utf8'))
     target = build_ck.GAME if ck else 'WA2.exe'
     backup = target + '.wa2-original'
     engine = build_ck.BUILD if ck else OUT / 'WA2-Native/engine'
     packages = [(OUT / 'WA2-Learning-Mod.zip', 'WA2-Learning-Setup.exe'),
                 (build_ck.WORK.parent / (build_ck.PACKAGE+'.zip'), build_ck.SETUP+'.exe')]
-    setup = packages[ck][1]
+    if universal:
+        selected = (build_ck.UNIVERSAL / (build_ck.UNIVERSAL_PACKAGE+'.zip'), 'WA2-Learning-Setup.exe')
+    else:
+        selected = packages[ck]
+    setup = selected[1]
     with tempfile.TemporaryDirectory(dir=OUT, prefix='MOD 测试 ') as tmp:
         folder = Path(tmp)
-        for package, installer in packages if cross else [packages[ck]]:
+        for package, installer in packages if cross else [selected]:
             with zipfile.ZipFile(package) as z:
                 assert z.namelist() == [installer]
                 z.extract(installer, folder)
@@ -45,8 +50,9 @@ def test(game, ck=False, cross=False):
         (folder / 'feedback.jsonl').write_bytes(b'{"action":"unsure"}\r\n')
 
         def run(action, expected=0, installer=setup):
-            result = subprocess.run([folder / installer, '--' + action], cwd=folder, timeout=60)
-            assert result.returncode == expected, action
+            result = subprocess.run([folder / installer, '--' + action], cwd=OUT, timeout=60,
+                                    capture_output=True)
+            assert result.returncode == expected, (action, result.stderr.decode('mbcs', errors='replace'))
 
         def snapshot():
             return {p.name: digest(p) for p in folder.iterdir()}
@@ -83,12 +89,102 @@ def test(game, ck=False, cross=False):
             if saved.exists():
                 saved.rename(path)
         assert snapshot() == initial
-        print(target, 'installation, reconstruction, conflict protection and restore verified. Cross checks:', cross)
+        print(target, 'installation, reconstruction, conflict protection and restore verified.')
+
+
+def isolation(refined, ck):
+    """Use the same installer in neighboring folders, including separate-installer backups."""
+    setup = 'WA2-Learning-Setup.exe'
+    archive = build_ck.UNIVERSAL / (build_ck.UNIVERSAL_PACKAGE+'.zip')
+    targets = ['WA2.exe', build_ck.GAME]
+    all_hashes = [json.loads((ROOT/'hashes.json').read_text('utf8')), build_ck.HASHES]
+    with tempfile.TemporaryDirectory(dir=OUT, prefix='双版本并存 ') as tmp:
+        folders = [Path(tmp)/'精修版', Path(tmp)/'CK 旧版']
+        def snapshot(i):
+            return {f.name: digest(f) for f in folders[i].iterdir()}
+
+        def run(i, action, reject=False):
+            before = snapshot(1-i)
+            own = snapshot(i)
+            # A different current directory may never redirect the installer.
+            r = subprocess.run([folders[i]/setup, '--'+action], cwd=folders[1-i],
+                               capture_output=True, timeout=60)
+            assert r.returncode == int(reject), (i, action, r.stderr.decode('mbcs', errors='replace'))
+            assert before == snapshot(1-i)
+            if reject or action == 'verify':
+                assert own == snapshot(i)
+
+        def conflict(i, name, data, action):
+            f = folders[i]/name
+            saved = f.read_bytes() if f.exists() else None
+            f.write_bytes(data)
+            run(i, action, True)
+            if saved is None:
+                f.unlink()
+            else:
+                f.write_bytes(saved)
+
+        for i, game in enumerate([refined, ck]):
+            folder, target = folders[i], targets[i]
+            folder.mkdir()
+            with zipfile.ZipFile(archive) as z:
+                z.extract(setup, folder)
+            for name, sha in all_hashes[i].items():
+                if name == 'WA2Text.dat':
+                    continue
+                source = game/name
+                if name == target and digest(source) != sha:
+                    source = game/(target+'.wa2-original')
+                assert digest(source) == sha
+                shutil.copyfile(source, folder/name)
+            if not i:
+                # This is also present in the actual extended edition.
+                (folder/'script.pak').write_bytes(b'not a CK-GAL marker')
+            for name in ['save_00.sav','feedback.jsonl','SYSTEM.ini']:
+                (folder/name).write_text(str(i))
+        originals = [snapshot(i) for i in range(2)]
+        for i in range(2):
+            other_backup = targets[1-i]+'.wa2-original'
+            conflict(i, other_backup, b'foreign', 'install')
+            conflict(i, ['ck-gal.pak','script_cn.pak'][i], b'mixed', 'install')
+            run(i, 'restore', True)
+            run(i, 'install')
+            run(i, 'verify')
+        for i in range(2):
+            conflict(i, targets[1-i]+'.wa2-original', b'wrong edition', 'restore')
+            conflict(i, targets[i]+'.wa2-original', b'corrupt', 'restore')
+            conflict(i, targets[i], b'unrecognized executable', 'restore')
+            conflict(i, ['ck-gal.pak','script_jp.pak'][i], b'mixed', 'restore')
+            for name in ['WA2Text.dat','WA2Text.dll']:
+                conflict(i, name, (folders[1-i]/name).read_bytes(), 'restore')
+        for i in (1,0):
+            run(i, 'restore')
+            assert snapshot(i) == originals[i]
+        for i, game in enumerate([refined,ck]):
+            backup = targets[i]+'.wa2-original'
+            if (game/backup).is_file():
+                for name in [backup, targets[i], 'WA2Text.dll', 'WA2Text.dat']:
+                    shutil.copyfile(game/name, folders[i]/name)
+                run(i, 'verify')
+                run(i, 'restore')
+                assert snapshot(i) == originals[i]
+                print(targets[i], 'existing backup restored in sandbox')
+        print('Isolation, mixed inputs, swapped components and backup validation passed')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (2, 3) or not __debug__:
-        sys.exit('python -X utf8 tools/test_mod.py "refined directory" ["CK-GAL directory"] (without -O)')
-    test(Path(sys.argv[1]).resolve(), cross=len(sys.argv)==3)
-    if len(sys.argv)==3:
-        test(Path(sys.argv[2]).resolve(), ck=True, cross=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('refined', type=Path)
+    parser.add_argument('ck', type=Path, nargs='?')
+    parser.add_argument('--universal', action='store_true')
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error('tests require Python assertions')
+    if args.universal and not args.ck:
+        parser.error('--universal requires both game directories')
+    cross = args.ck is not None and not args.universal
+    test(args.refined, cross=cross, universal=args.universal)
+    if args.ck:
+        test(args.ck, ck=True, cross=cross, universal=args.universal)
+    if args.universal:
+        isolation(args.refined, args.ck)
