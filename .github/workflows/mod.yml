@@ -31,5 +31,8 @@ jobs:
         with:
           persist-credentials: false
       - name: 安装与本机构建相同的编译器
-        run: python -m pip install --only-binary=:all: (Get-Content requirements.txt | Where-Object { $_ -match '^ziglang==' })
+        shell: pwsh
+        run: |
+          $compiler = Get-Content requirements.txt | Where-Object { $_ -match '^ziglang==' }
+          python -m pip install --only-binary=:all: $compiler
       - run: python -X utf8 tests/windows_smoke.py
