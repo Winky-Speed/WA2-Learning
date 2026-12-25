@@ -146,11 +146,17 @@ static void buildArt(HDC dc,int width,int height){
         brushColor(src,mixColor(RGB(32,42,53),RGB(43,69,89),100-r));
         Ellipse(src,hi(6-r),hi(18-r),hi(6+r),hi(18+r));
     }
-    const int specks[][2]={{27,86},{48,8},{71,77},{97,15},{108,71},{146,7},{165,41},{76,9},{64,51},{108,92}};
+    // C2 SVG coordinates and radii in hundredths of a logical pixel. Scale
+    // the full diameter before rounding so small specks stay distinct at 96 DPI.
+    static const struct { int x,y,r100; } specks[]={
+        {27,86,100},{48,8,100},{71,77,135},{97,15,130},{108,71,75},{146,7,70},
+        {165,41,110},{76,9,100},{188,88,90},{64,51,60},{108,92,85}
+    };
     brushColor(src,RGB(102,136,149));
     for(int i=0;i<(int)ARRAYSIZE(specks);i++){
-        int x=w-hi(211-specks[i][0]),y=hi(1+specks[i][1]),r=hi(1);
-        Ellipse(src,x-r,y-r,x+r,y+r);
+        int d=MulDiv(2*specks[i].r100*AA,lookupDpi,100*96);
+        int left=w-hi(211-specks[i].x)-d/2,top=hi(1+specks[i].y)-d/2;
+        Ellipse(src,left,top,left+d,top+d);
     }
     const int opacity=17;
     snowflake(src,0,w-hi(29),hi(20),hi(22),opacity);
