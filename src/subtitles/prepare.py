@@ -3,7 +3,6 @@ import struct,gzip,re,sys,shutil,hashlib,json
 base=Path(__file__).resolve().parent
 old=base
 from pak import g
-from version import original_exe
 import pefile
 out=base/'build'
 def link_renderer(original,expected,calls):
@@ -45,6 +44,7 @@ def link_renderer(original,expected,calls):
  assert [i.name for i in mod.DIRECTORY_ENTRY_IMPORT[-1].imports]==names
  return bytes(b)
 def exe():
+ from version import original_exe
  b=link_renderer(original_exe(g).read_bytes(),'69c7871b6dc38a140a7ed61836ddec6f35d10cfaa3819d0573bcac34dd333bcb',[
   (0x447f60,(0x444954,0x4449cd)),(0xc50a00,(0x447f46,)),
   (0x44b1d0,(0x417df0,0x424fb4,0x4257d5)),(0x438b00,(0x441cbe,0x442724))])

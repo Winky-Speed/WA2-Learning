@@ -125,7 +125,7 @@ def build(raw, records, texts, coverage):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--work', type=Path, default=ROOT/'.local/work')
+    parser.add_argument('--work', type=Path, default=ROOT/'.local/refined/work')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--write', action='store_true')
     options = parser.parse_args()

@@ -111,7 +111,7 @@ def export(keys, work, check_only, export_review):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('batch', nargs='+', help='C201 或 C201-C210')
-    p.add_argument('--work', type=Path, default=ROOT / '.local/work')
+    p.add_argument('--work', type=Path, default=ROOT / '.local/refined/work')
     mode = p.add_mutually_exclusive_group()
     mode.add_argument('--check-only', action='store_true', help='仅验证，不写入文件')
     mode.add_argument('--export-review', action='store_true', help='写入 proofreading/context，仅支持 all')

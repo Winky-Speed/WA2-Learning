@@ -10,17 +10,15 @@ import struct
 import subprocess
 import zipfile
 
-import pefile
-from pak import g, pak
-from version import MOD_SHA, original_exe
+from src.editions.refined.version import MOD_SHA, original_exe
+from src.editions.refined.adapter import HASHES, WORK as work
 
-root = Path(__file__).resolve().parents[1]
-work = root / '.local/work'
 build = work / 'build'
 mark = re.compile(r'\[([^|]+)\|([^/]+)/([^\]]+)\]')
 
 
 def references(language):
+    from src.subtitles.pak import pak
     return {name[:-4]: (i, data) for i, (name, data) in enumerate(pak('script_' + language))
             if name.endswith('.txt')}
 
@@ -111,6 +109,7 @@ def write_recipe(data, rows, cn, jp, destination, expected_count):
 
 def local_edits(original, modified):
     """Encode just the changes from prepare.exe(), never the original PE or its imports."""
+    import pefile
     pe = pefile.PE(data=original)
     imports = pe.OPTIONAL_HEADER.DATA_DIRECTORY[1]
     src = pe.get_offset_from_rva(imports.VirtualAddress)
@@ -132,7 +131,7 @@ def sha(data):
 
 
 def refined_profile(folder):
-    hashes = json.loads((root / 'hashes.json').read_text('utf8'))
+    hashes = HASHES
     original = original_exe(folder).read_bytes()
     assert sha(original) == hashes['WA2.exe']
     for name, digest in hashes.items():
@@ -197,6 +196,7 @@ def package_installer(out, profiles, setup_name='WA2-Learning-Setup', zip_name='
 
 
 if __name__ == '__main__':
+    from src.subtitles.pak import g
     if not __debug__:
         raise SystemExit('Build verification requires Python assertions')
     make_recipe()

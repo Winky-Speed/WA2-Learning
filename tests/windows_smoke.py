@@ -1,0 +1,90 @@
+"""Exercise the Windows builds without distributing game files or test binaries."""
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.engine.compiler import ROOT, SRC, compile_engine
+from src.installer.package import package_installer, sha, write_recipe
+
+
+def fixture(folder, key):
+    folder.mkdir()
+    ck = key == 'ck'
+    exe = 'WA2_chs.exe' if ck else 'WA2.exe'
+    cn, jp = ('ck-gal.pak', 'script.pak') if ck else ('script_cn.pak', 'script_jp.pak')
+    original, modified = key.encode(), key.encode() + b'!'
+    (folder/exe).write_bytes(original)
+    # One uncompressed record, hand-authored for this test.
+    def archive(name, word):
+        data = bytes(52) + struct.pack('<II', 60, len(word)) + word
+        (folder/name).write_bytes(data)
+        return sha(data)
+    a, b = key.encode(), '雪'.encode('cp932')
+    files = cn + '|' + archive(cn, a) + '\n' + jp + '|' + archive(jp, b)
+    row = a + b'\0' + '[雪|yuki/ゆき]'.encode('cp932') + b'\0' + b + b'\0'
+    data = struct.pack('<II16sII', 1, len(row), b'one', 1, 0) + row
+    recipe, renderer = folder/'recipe.gz', folder/'renderer'
+    write_recipe(data, [('one', 1, 1, a.hex(), '雪')], {'one': (0, a)}, {'one': (0, b)}, recipe, 1)
+    renderer.write_bytes(key.encode())
+    code = f'''new ModSetup {{
+        Prefix="{key}", Edition="{key}", Count=1, Game="{exe}",
+        Chinese="{cn}", Japanese="{jp}", Files=@"{files}",
+        OriginalHash="{sha(original)}", InstalledHash="{sha(modified)}",
+        DataHash="{sha(data)}", DllHash="{sha(renderer.read_bytes())}", PreviousDllHash="",
+        Patch=delegate(byte[] bytes) {{ return new byte[] {{ {','.join(map(str, modified))} }}; }}
+    }}'''
+    return code, {key+'.recipe': recipe, key+'.renderer': renderer}
+
+
+def test_installer(root):
+    hosts = [root/'refined', root/'ck']
+    package_installer(root, [fixture(f, f.name) for f in hosts])
+    for folder in hosts:
+        setup = folder/'WA2-Learning-Setup.exe'
+        shutil.copyfile(root/setup.name, setup)
+        (folder/'feedback.jsonl').write_bytes(b'{}\n')
+        def snapshot():
+            return {p.name: p.read_bytes() for p in folder.iterdir()}
+        def run(action, expected=0):
+            r = subprocess.run([setup, '--'+action], cwd=root, timeout=30)
+            assert r.returncode == expected, (folder, action, r.returncode)
+        initial = snapshot()
+        run('install')
+        run('verify')
+        installed = snapshot()
+        run('install', 1)
+        assert snapshot() == installed
+        target = 'WA2_chs.exe' if folder.name == 'ck' else 'WA2.exe'
+        assert target in (folder/'WA2-Learning-使用说明.txt').read_text('utf-8-sig')
+        run('restore')
+        assert snapshot() == initial
+        (folder/('script_cn.pak' if folder.name == 'ck' else 'ck-gal.pak')).touch()
+        mixed = snapshot()
+        run('install', 1)
+        assert snapshot() == mixed
+    print('Synthetic installer round trips, mixed inputs and guide checks passed.')
+
+
+if __name__ == '__main__':
+    if not __debug__ or os.name != 'nt':
+        sys.exit('Run on Windows with assertions enabled')
+    # CSC resources are relative to the build directory, on the source drive.
+    (ROOT/'.local').mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ROOT/'.local') as temp:
+        root = Path(temp)
+        for key in ('refined', 'ck'):
+            work = root / ('compile-' + key)
+            work.mkdir()
+            # CI only verifies compilation and hotkeys. Real masks require local Japanese fonts.
+            (work/'latin.h').write_text('static const unsigned char latin_fill[1]={0},'
+                'latin_edge[1]={0},advance[128]={0},latin_index[128]={0};\n', encoding='ascii')
+            compile_engine(work, ckgal=key == 'ck', smoke=True)
+        test_installer(root)
+        csc = Path(os.environ['SystemRoot'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+        subprocess.run([csc, '/nologo', '/target:winexe', '/codepage:65001',
+                        '/out:Launcher.exe', SRC/'launcher/Launcher.cs'], cwd=root, check=True)

@@ -12,7 +12,7 @@ def fmt(obj):
 def clean(v):
     return v.replace(r'\n','').replace(r'\k','').strip()
 def main(work):
-    sys.path.insert(0,str(ROOT/'src'))
+    sys.path.insert(0,str(ROOT/'src/subtitles'))
     from phase1 import mark,plain,protected_ranges
     raw=json.loads((work/'raw.json').read_text('utf8'))
     data=gzip.decompress((work/'stage1.gz').read_bytes())
@@ -126,4 +126,4 @@ def main(work):
     print(counts,len(meta['batches']))
 if __name__=='__main__':
     if not __debug__:sys.exit('Do not use -O')
-    main(ROOT/'.local/work')
+    main(ROOT/'.local/refined/work')

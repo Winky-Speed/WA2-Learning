@@ -1,0 +1,97 @@
+"""Portable checks for the developer entry point and repository links."""
+import contextlib
+import io
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import build
+
+
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name).resolve()
+        self.refined = self.base / '精修 版'
+        self.ck = self.base / 'CK-GAL'
+        for folder in (self.refined, self.ck):
+            folder.mkdir()
+            (folder/'WA2.exe').touch()
+            (folder/'script.pak').touch()
+        (self.refined/'script_cn.pak').touch()
+        (self.ck/'WA2_chs.exe').touch()
+
+    def test_detection(self):
+        self.assertEqual(build.detect(self.refined/'WA2.exe'), ('refined', self.refined))
+        self.assertEqual(build.detect(self.ck), ('ckgal', self.ck))
+        (self.ck/'script_jp.pak').touch()
+        for p in (self.ck, self.base, self.base/'missing', build.ROOT):
+            with self.assertRaises(ValueError):
+                build.detect(p)
+
+    def test_config_and_cli(self):
+        config = self.base/'games.json'
+        config.write_text('{"games":["CK-GAL","精修 版"]}', encoding='utf-8-sig')
+        with (patch.object(build, 'CONFIG', config),
+              patch.object(build.refined, 'check') as first,
+              patch.object(build.ck, 'check') as second,
+              patch.object(build.refined, 'build') as make_refined,
+              patch.object(build.ck, 'build') as make_ck,
+              patch.object(build.subprocess, 'run') as verify):
+            build.main(['--check'])
+            first.assert_called_once_with(self.refined)
+            second.assert_called_once_with(self.ck)
+            make_refined.assert_not_called()
+            make_ck.assert_not_called()
+            build.main(['--ckgal', str(self.ck)])
+            make_refined.assert_not_called()
+            make_ck.assert_called_once_with(self.ck, None)
+            verify.assert_not_called()
+            build.main([])
+            make_refined.assert_called_once_with(self.refined, baseline=False, pilot=False, launcher=False)
+            make_ck.assert_called_with(self.ck, self.refined)
+            self.assertIn('--universal', verify.call_args.args[0])
+        config.write_text('{"games":[]}', encoding='utf8')
+        with self.assertRaises(ValueError):
+            build.configured_games(config)
+
+    def test_invalid_inputs(self):
+        first, second = str(self.refined), str(self.ck)
+        with contextlib.redirect_stderr(io.StringIO()):
+            for args in ([first, first], ['--ckgal', first], [second, '--baseline'],
+                         [second, '--launcher'], [first, second, '--baseline']):
+                with self.assertRaises(SystemExit) as err:
+                    build.main(args)
+                self.assertEqual(err.exception.code, 2)
+
+    def test_missing_or_stale_refined_data(self):
+        data = self.base/'test.dat'
+        with patch.object(build.ck, 'BASELINE', data):
+            for _ in range(2):
+                with self.assertRaisesRegex(SystemExit, '精修版'):
+                    build.ck.require_baseline()
+                data.write_bytes(b'old')
+
+
+class DocumentationTest(unittest.TestCase):
+    def test_local_links(self):
+        for file in ('README.md', 'AGENTS.md', 'proofreading/GLOSSARY.md'):
+            doc = build.ROOT/file
+            text = doc.read_text('utf8')
+            links = re.findall(r'\]\(([^)\s]+)\)|<img\s+src="([^"]+)"', text)
+            self.assertTrue(links)
+            for link, img in links:
+                dst = link or img
+                if '://' in dst:
+                    continue
+                path, _, anchor = dst.partition('#')
+                target = doc.parent/path if path else doc
+                self.assertTrue(target.exists(), f'{file} -> {dst}')
+                if anchor and target.name == 'README.md':
+                    heads = re.findall(r'^#+ (.+)$', target.read_text('utf8'), re.M)
+                    slugs = {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in heads}
+                    self.assertIn(anchor, slugs, dst)

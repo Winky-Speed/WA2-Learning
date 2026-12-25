@@ -48,25 +48,33 @@ python -X utf8 proofreading/progress.py
 python -X utf8 -m unittest discover -s proofreading
 ```
 
-第一条只预览。要在本地刷新统计，先提交结果文件，再运行 `python -X utf8 proofreading/progress.py --write`。[GitHub Actions](.github/workflows/proofreading.yml) 在 PR 中预览，合入主分支后自动写回。CI 不运行游戏构建。
+第一条只预览。要在本地刷新统计，先提交结果文件，再运行 `python -X utf8 proofreading/progress.py --write`。[GitHub Actions](.github/workflows/proofreading.yml) 在 PR 中预览，合入主分支后自动写回。[MOD 检查](.github/workflows/mod.yml)验证源码、版本识别和文档链接，在 Windows 上编译两版渲染组件、检查快捷键，用模拟数据测试安装与还原。CI 不接触实际游戏文件，不发布安装包。
 
 ### 本地构建与定位
 
-[构建入口](build.py)按顺序执行下列步骤，输出留在 `.local/`。默认生成当前学习版。`--baseline` 仅用于复现精校前的第一阶段，两者共用输出目录。`--pilot` 额外导出 A、B 试校包。
+[构建入口](build.py)的命令和路径配置见[从源码构建](README.md#从源码构建)。两版的工作目录分别为 `.local/refined/work` 和 `.local/ckgal/work`。旧版依赖前者的 `build/WA2Text.dat`，必须通过第二轮 AI 精校数据的 SHA-256 校验。切换到新结构后请用新入口重新构建一次。
 
 | 环节 | 代码 | 核查重点 |
 | --- | --- | --- |
-| 提取与分词 | [extract.py](src/extract.py)、[dual.py](src/dual.py)、[phase1.py](src/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
-| 应用与打包 | [readings.py](src/readings.py)、[prepare.py](src/prepare.py)、[release.py](src/release.py) | 校验基线、两轮位置、续页和读音，保留脚本字节与等待控制，启动器和引擎成套 |
-| MOD 安装与还原 | [mod.py](src/mod.py)、[ModSetup.cs](src/ModSetup.cs)、[version.py](src/version.py) | 压缩包只放安装器。用本地脚本重建字幕，核对学习版程序和字幕库哈希，验证还原后文件与安装前一致 |
-| CK-GAL 旧版 | [build_ck.py](build_ck.py)、[ckgal.inc](src/ckgal.inc) | 旧版用本机脚本单独验证原文、续页和等待标记，组件输出到 `.local/ckgal`。传入 `--refined` 后将两套组件分开嵌入 `.local/universal` 下的同一个安装器 |
-| 渲染与历史 | [text.c](src/text.c)、[backlog.inc](src/backlog.inc)、[latin.py](src/latin.py) | 切换语言、逐字显示、背景切换和历史返回均不改变剧情进度 |
-| F8 查词 | [lookup.inc](src/lookup.inc)、[lookup_art.inc](src/lookup_art.inc)、[feedback.inc](src/feedback.inc)、[copytext.inc](src/copytext.inc)、[chinese.inc](src/chinese.inc) | 跟随实际显示语言，按原文位置保护指定注音。反馈位置按可见正文的 UTF-16 下标记录，从 0 起，结束位置不含在内。更换汉化版本时需重新核对中文字码与游戏字库的对应关系 |
-| 离线验证 | [verify_script.py](src/verify_script.py)、[layout_test.c](src/layout_test.c) | 脚本差异、排版跳过和越界均为零，注音数据库哈希匹配 |
+| 游戏识别 | [精修版](src/editions/refined/adapter.py)、[CK-GAL](src/editions/ckgal/adapter.py) | 初步识别后逐文件核对对应目录的 hashes.json，避免混装 |
+| 提取与分词 | [extract.py](src/subtitles/extract.py)、[dual.py](src/subtitles/dual.py)、[phase1.py](src/subtitles/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
+| 应用修正 | [readings.py](src/subtitles/readings.py)、[prepare.py](src/subtitles/prepare.py) | 保留脚本字节与等待控制，核对两轮修正与数据库摘要 |
+| MOD 安装与还原 | [package.py](src/installer/package.py)、[ModSetup.cs](src/installer/ModSetup.cs)、[Guide.txt](src/installer/Guide.txt) | 压缩包只放安装器。用本地脚本重建字幕，验证还原后文件与安装前一致 |
+| 渲染与历史 | [text.c](src/engine/text.c)、[backlog.inc](src/engine/backlog.inc)、[hotkeys.inc](src/engine/hotkeys.inc)、[ckgal.inc](src/editions/ckgal/ckgal.inc) | 切换语言、逐字显示、背景切换和历史返回均不改变剧情进度 |
+| F8 查词 | [界面和反馈](src/lookup/)、[中文字库](src/engine/chinese.inc) | 反馈位置按可见正文的 UTF-16 下标记录，从 0 起，结束位置不含在内。换汉化版本需重新核对字库映射 |
+| 独立启动器 | [launcher](src/launcher/) | 精修版使用 `--launcher` 额外生成，启动器与 engine 必须成套 |
+| 离线验证 | [verify_script.py](tests/verify_script.py)、[layout_test.c](tests/layout_test.c)、[test_mod.py](tests/test_mod.py) | 检查脚本差异、排版跳过和越界、安装与还原 |
 
-发布 MOD 前，关闭游戏，在完成默认构建后运行 `python -X utf8 tools/test_mod.py "D:\Games\WA2"`，将路径换成本机游戏目录。测试只在临时目录安装并还原，逐字节核对生成物和原版备份。
+`--pilot` 额外导出 A、B 试校包。`--baseline` 仅复现精修前的第一阶段和独立启动器，会覆盖精修版工作目录内的字幕库，之后应重新构建精修版。原有 [build_ck.py](build_ck.py) 命令保留，用 `--refined` 可组合此前构建的精修版与旧版，`--package-only` 复用已有组件。
 
-按首页构建统一安装包后，运行 `python -X utf8 tools/test_mod.py "D:\Games\WA2" "E:\Games\WA2-CK" --universal`。测试在两个临时目录中逐项核对安装、还原、混装拦截和跨目录隔离。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。去掉 `--universal` 时测试两份独立安装包，需先分别构建。
+统一构建会自动运行双版本隔离测试。也可在构建完成后独立复测。最后一条命令验证两个单版安装器相互拒绝混装，需先分别构建两个单版。测试在临时目录逐字节核对生成物和备份。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。
+
+```powershell
+python -X utf8 -m unittest discover -s tests
+python -X utf8 tests/windows_smoke.py
+python -X utf8 tests/test_mod.py "D:\Games\WA2" "E:\Games\WA2-CK" --universal
+python -X utf8 tests/test_mod.py "D:\Games\WA2" "E:\Games\WA2-CK"
+```
 
 需要回查原句时，先按首页说明完成本地构建，再在仓库根目录运行以下命令。定位表与完整文本只留本机。
 

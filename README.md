@@ -150,32 +150,35 @@
 
 ## 从源码构建
 
-只参加校对的协作者可以直接阅读[校对指南](proofreading/README.md)。构建安装包需要本机游戏。以下路径仅为示例，请替换为自己的目录。
+**玩家使用统一安装器只需一份受支持的游戏。** 以下步骤供开发者生成安装包。只参与注音校对请看[校对指南](proofreading/README.md)。
 
 <details>
-<summary>构建统一安装包</summary>
+<summary>构建统一安装器或单版本安装器</summary>
 
-1. 准备未安装 MOD 的精修版作为两轮 AI 精校数据的构建基准。仓库与游戏放在两个互不嵌套的目录。
-2. 使用 Windows x64 和 64 位 Python 3.12，准备 Segoe UI Bold、Yu Gothic Bold 字体以及 .NET Framework 的 `csc.exe`。首次安装[依赖](requirements.txt)需要联网。
-3. 在仓库根目录打开 PowerShell，先构建精修版。
+准备 Windows x64、64 位 Python 3.12、Segoe UI Bold 和 Yu Gothic Bold 字体，以及 .NET Framework 的 `csc.exe`。游戏和源码目录应彼此独立。首次运行 [build.cmd](build.cmd) 会创建 `.venv` 并安装[依赖](requirements.txt)，需要联网。
+
+在仓库根目录打开 PowerShell，替换下方游戏路径。两个目录顺序不限。
 
 ```powershell
-.\build.cmd "D:\Games\WA2"
+.\build.cmd "D:\Games\WA2" "E:\Games\WA2-CK"
 ```
 
-这一步会生成精修版组件和单独的精修版安装包。接着用两个版本的游戏目录构建统一安装包。
+构建程序会先核对两版文件，构建精修版和 CK-GAL 旧版组件，再生成 `.local\universal\WA2-Learning-Universal.zip`。最后在两个临时目录验证安装、还原和版本隔离。测试不会启动游戏或改动传入的游戏目录。
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 build_ck.py "E:\Games\WA2-CK" --refined "D:\Games\WA2"
-```
+| 构建目标 | 传入的目录 | 输出目录 |
+| --- | --- | --- |
+| 统一安装器 | 精修版和 CK-GAL 旧版 | `.local\universal\` |
+| 精修版安装器 | 仅精修版 | `.local\refined\` |
+| CK-GAL 旧版安装器 | 仅 CK-GAL 旧版，且本机已经构建过精修版 | `.local\ckgal\` |
 
-统一安装包输出到 `.local\universal\WA2-Learning-Universal.zip`。只有构建统一安装包时需要两个版本。玩家使用安装器时只需自备其中一个版本，参见[安装WA2 Learning MOD](#安装wa2-learning-mod)。
+**旧版从零构建需要先生成精修版的第二轮 AI 精校字幕库。** 构建程序按剧本编号和台词编号复用读音，中文译文和日文原文仍取自旧版游戏。只想核对游戏文件时，在命令末尾加 `--check`，单独检查旧版无需精修版数据。
 
-只想检查原版文件是否匹配时，按版本任选一条命令。构建过程只读取游戏文件。启动游戏仍可能更新设置或已读进度。
+如果经常构建，可以在仓库的 `.local/games.json` 填写本机路径。该文件由 Git 忽略。配置后直接运行 `.\build.cmd` 即可，显式传入路径时优先使用命令行参数。
 
-```powershell
-py -3.12 -X utf8 build.py "D:\Games\WA2" --check
-py -3.12 -X utf8 build_ck.py "E:\Games\WA2-CK" --check
+```json
+{
+  "games": ["D:/Games/WA2", "E:/Games/WA2-CK"]
+}
 ```
 
 </details>
@@ -183,7 +186,7 @@ py -3.12 -X utf8 build_ck.py "E:\Games\WA2-CK" --check
 <details>
 <summary>精修版的备选启动方式</summary>
 
-希望保留原版 `WA2.exe` 时，可在未安装 MOD 的精修版中使用独立启动器。备份旧目录后，把构建得到的 `.local\WA2-Native` 整个文件夹复制到 `WA2.exe` 旁边，打开 `WA2-Native\WA2-Native.exe`。启动器和 `engine` 必须配套更新。这个目录含有本机游戏资源，请勿分发。
+希望保留原版 `WA2.exe` 时，运行 `.\build.cmd "D:\Games\WA2" --launcher` 额外构建独立启动器。在未安装 MOD 的精修版中，备份旧目录后，把 `.local\refined\WA2-Native` 整个文件夹复制到 `WA2.exe` 旁边，打开 `WA2-Native\WA2-Native.exe`。启动器和 `engine` 必须配套更新。这个目录含有本机游戏资源，请勿分发。
 
 </details>
 
@@ -193,7 +196,7 @@ py -3.12 -X utf8 build_ck.py "E:\Games\WA2-CK" --check
 | --- | --- |
 | 复核读音、查看角色和专名 | [校对指南](proofreading/README.md) · [专名表](proofreading/GLOSSARY.md) |
 | 查看实际写入字幕的修正 | [第一轮位置表](readings/round1.csv) · [第二轮位置表](readings/round2.csv) |
-| 维护 MOD、验证安装与还原 | [开发与测试说明](AGENTS.md) · [源码](src/) · [工具](tools/) |
+| 维护 MOD、验证安装与还原 | [开发与测试说明](AGENTS.md) · [安装器](src/installer/) · [版本适配](src/editions/) · [测试](tests/) |
 
 下方统计以精修版为准。**任务完成率不代表读音准确率。** 两轮均由 AI 校对，尚未经逐句人工审校。同一任务可能涉及多个位置，只有写入位置表的修正才会进入构建。
 

@@ -1,7 +1,6 @@
 """Windows-only MOD round trip. Never install into the input game directory."""
 import argparse
 import hashlib
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '.local'
 GUIDE = 'WA2-Learning-使用说明.txt'
 sys.path.insert(0, str(ROOT))
-import build_ck
+from src.editions.ckgal import adapter as build_ck
+from src.editions.refined import adapter as refined_build
 
 
 def digest(path):
@@ -22,11 +22,11 @@ def digest(path):
 
 
 def test(game, ck=False, cross=False, universal=False):
-    hashes = build_ck.HASHES if ck else json.loads((ROOT / 'hashes.json').read_text('utf8'))
+    hashes = build_ck.HASHES if ck else refined_build.HASHES
     target = build_ck.GAME if ck else 'WA2.exe'
     backup = target + '.wa2-original'
-    engine = build_ck.BUILD if ck else OUT / 'WA2-Native/engine'
-    packages = [(OUT / 'WA2-Learning-Mod.zip', 'WA2-Learning-Setup.exe'),
+    engine = build_ck.BUILD if ck else refined_build.WORK / 'build'
+    packages = [(refined_build.OUT / 'WA2-Learning-Mod.zip', 'WA2-Learning-Setup.exe'),
                 (build_ck.WORK.parent / (build_ck.PACKAGE+'.zip'), build_ck.SETUP+'.exe')]
     if universal:
         selected = (build_ck.UNIVERSAL / (build_ck.UNIVERSAL_PACKAGE+'.zip'), 'WA2-Learning-Setup.exe')
@@ -115,7 +115,7 @@ def isolation(refined, ck):
     setup = 'WA2-Learning-Setup.exe'
     archive = build_ck.UNIVERSAL / (build_ck.UNIVERSAL_PACKAGE+'.zip')
     targets = ['WA2.exe', build_ck.GAME]
-    all_hashes = [json.loads((ROOT/'hashes.json').read_text('utf8')), build_ck.HASHES]
+    all_hashes = [refined_build.HASHES, build_ck.HASHES]
     with tempfile.TemporaryDirectory(dir=OUT, prefix='双版本并存 ') as tmp:
         folders = [Path(tmp)/'精修版', Path(tmp)/'CK 旧版']
         def snapshot(i):
