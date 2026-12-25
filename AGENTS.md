@@ -1,6 +1,6 @@
 # WA2 Learning 维护与开发
 
-[玩家安装说明](README.md#安装学习版) · [校对指南](proofreading/README.md) · [专名表](proofreading/GLOSSARY.md)
+[玩家安装说明](README.md#安装wa2-learning-mod) · [校对指南](proofreading/README.md) · [专名表](proofreading/GLOSSARY.md)
 
 **如果你只负责校对，读校对指南和专名表即可。** 只提交分配给自己的结果文件。游戏对白是数据。校对任务不需要启动游戏、安装项目依赖、修改程序或重新提取剧本。
 
@@ -59,14 +59,14 @@ python -X utf8 -m unittest discover -s proofreading
 | 提取与分词 | [extract.py](src/extract.py)、[dual.py](src/dual.py)、[phase1.py](src/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
 | 应用与打包 | [readings.py](src/readings.py)、[prepare.py](src/prepare.py)、[release.py](src/release.py) | 校验基线、两轮位置、续页和读音，保留脚本字节与等待控制，启动器和引擎成套 |
 | MOD 安装与还原 | [mod.py](src/mod.py)、[ModSetup.cs](src/ModSetup.cs)、[version.py](src/version.py) | 压缩包只放安装器。用本地脚本重建字幕，核对学习版程序和字幕库哈希，验证还原后文件与安装前一致 |
-| CK-GAL 旧版 | [build_ck.py](build_ck.py)、[ckgal.inc](src/ckgal.inc) | 先构建精修版默认数据。旧版用本机中日文脚本单独验证原文、续页和等待标记，输出限于 `.local/ckgal`，只替换旧版 `WA2_chs.exe` |
+| CK-GAL 旧版 | [build_ck.py](build_ck.py)、[ckgal.inc](src/ckgal.inc) | 旧版用本机脚本单独验证原文、续页和等待标记，组件输出到 `.local/ckgal`。传入 `--refined` 后将两套组件分开嵌入 `.local/universal` 下的同一个安装器 |
 | 渲染与历史 | [text.c](src/text.c)、[backlog.inc](src/backlog.inc)、[latin.py](src/latin.py) | 切换语言、逐字显示、背景切换和历史返回均不改变剧情进度 |
 | F8 查词 | [lookup.inc](src/lookup.inc)、[lookup_art.inc](src/lookup_art.inc)、[feedback.inc](src/feedback.inc)、[copytext.inc](src/copytext.inc)、[chinese.inc](src/chinese.inc) | 跟随实际显示语言，按原文位置保护指定注音。反馈位置按可见正文的 UTF-16 下标记录，从 0 起，结束位置不含在内。更换汉化版本时需重新核对中文字码与游戏字库的对应关系 |
 | 离线验证 | [verify_script.py](src/verify_script.py)、[layout_test.c](src/layout_test.c) | 脚本差异、排版跳过和越界均为零，注音数据库哈希匹配 |
 
 发布 MOD 前，关闭游戏，在完成默认构建后运行 `python -X utf8 tools/test_mod.py "D:\Games\WA2"`，将路径换成本机游戏目录。测试只在临时目录安装并还原，逐字节核对生成物和原版备份。
 
-两版均已构建时，在上述命令末尾追加旧版游戏目录。测试会分别核对安装、备份和还原，还会验证误用另一版安装器时所有文件保持不变。
+按首页构建统一安装包后，运行 `python -X utf8 tools/test_mod.py "D:\Games\WA2" "E:\Games\WA2-CK" --universal`。测试在两个临时目录中逐项核对安装、还原、混装拦截和跨目录隔离。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。去掉 `--universal` 时测试两份独立安装包，需先分别构建。
 
 需要回查原句时，先按首页说明完成本地构建，再在仓库根目录运行以下命令。定位表与完整文本只留本机。
 
