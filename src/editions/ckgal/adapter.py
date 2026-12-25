@@ -66,7 +66,7 @@ def adapt(key, tags):
 
 
 def subtitles():
-    from src.installer import package as mod
+    from src.installer import recipe as mod
     src = BASELINE.read_bytes()
     assert mod.sha(src) == ROUND2_SHA, '请先构建精修版第二轮 AI 精校数据'
     count, size = struct.unpack_from('<II', src)
@@ -114,20 +114,6 @@ def subtitles():
     mod.write_recipe(data, rows, cn_refs, jp_refs, WORK/'recipe.gz', COUNT)
 
 
-def package(original, refined):
-    from src.installer import package as mod
-    modified = (BUILD/'WA2-Learn.exe').read_bytes()
-    assert mod.sha(modified) == MOD_SHA
-    assert mod.sha((BUILD/'WA2Text.dat').read_bytes()) == DATA_SHA
-    ck = mod.profile(original, modified, HASHES, WORK, legacy=True)
-    if refined:
-        assert mod.sha(BASELINE.read_bytes()) == ROUND2_SHA
-        mod.package_installer(UNIVERSAL, [mod.refined_profile(refined), ck],
-                              zip_name=UNIVERSAL_PACKAGE)
-    else:
-        mod.package_installer(WORK.parent, [ck], SETUP, PACKAGE)
-
-
 def check(folder):
     exe = folder/GAME
     if exe.is_file() and hashlib.sha256(exe.read_bytes()).hexdigest() == MOD_SHA:
@@ -144,7 +130,12 @@ def require_baseline():
         sys.exit('缺少匹配的精修版第二轮 AI 精校数据。请先构建精修版，或同时提供两个游戏目录。')
 
 
-def build(folder, refined=None, *, package_only=False):
+def build(folder, refined=None, *, package_only=False, subtitles_only=False):
+    from src.installer.package import pack
+    from src.installer.recipe import prepare_profile
+    if package_only:
+        pack(None if refined else 'ckgal')
+        return
     require_baseline()
     exe = folder/GAME
     if hashlib.sha256(exe.read_bytes()).hexdigest() == MOD_SHA:
@@ -153,16 +144,16 @@ def build(folder, refined=None, *, package_only=False):
     os.environ.update(WA2_GAME=str(folder), PYTHONDONTWRITEBYTECODE='1')
     sys.path.insert(0, str(SRC/'subtitles'))
     original = exe.read_bytes()
-    if package_only:
-        package(original, refined)
-        return
     import prepare
     modified = prepare.link_renderer(original, HASHES[GAME], CALLS)
     assert hashlib.sha256(modified).hexdigest() == MOD_SHA
     print('CK-GAL executable', MOD_SHA, flush=True)
     (BUILD/'WA2-Learn.exe').write_bytes(modified)
     subtitles()
+    prepare_profile('ckgal', original)
+    if subtitles_only:
+        return
     shutil.copyfile(SRC/'subtitles/latin.py', WORK/'latin.py')
     subprocess.run([sys.executable, '-X', 'utf8', WORK/'latin.py'], check=True)
     compile_engine(WORK, ckgal=True)
-    package(original, refined)
+    pack(None if refined else 'ckgal')

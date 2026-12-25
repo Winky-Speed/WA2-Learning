@@ -59,7 +59,7 @@ python -X utf8 -m unittest discover -s proofreading
 | 游戏识别 | [精修版](src/editions/refined/adapter.py)、[CK-GAL](src/editions/ckgal/adapter.py) | 初步识别后逐文件核对对应目录的 hashes.json，避免混装 |
 | 提取与分词 | [extract.py](src/subtitles/extract.py)、[dual.py](src/subtitles/dual.py)、[phase1.py](src/subtitles/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
 | 应用修正 | [readings.py](src/subtitles/readings.py)、[prepare.py](src/subtitles/prepare.py) | 保留脚本字节与等待控制，核对两轮修正与数据库摘要 |
-| MOD 安装与还原 | [package.py](src/installer/package.py)、[ModSetup.cs](src/installer/ModSetup.cs)、[Guide.txt](src/installer/Guide.txt) | 压缩包只放安装器。用本地脚本重建字幕，验证还原后文件与安装前一致 |
+| MOD 安装与还原 | [字幕重建数据](src/installer/recipe.py)、[安装器打包](src/installer/package.py)、[ModSetup.cs](src/installer/ModSetup.cs)、[Guide.txt](src/installer/Guide.txt) | 压缩包只放安装器。用本地脚本重建字幕，验证还原后文件与安装前一致 |
 | 渲染与历史 | [text.c](src/engine/text.c)、[backlog.inc](src/engine/backlog.inc)、[hotkeys.inc](src/engine/hotkeys.inc)、[ckgal.inc](src/editions/ckgal/ckgal.inc) | 切换语言、逐字显示、背景切换和历史返回均不改变剧情进度 |
 | F8 查词 | [界面和反馈](src/lookup/)、[中文字库](src/engine/chinese.inc) | 反馈位置按可见正文的 UTF-16 下标记录，从 0 起，结束位置不含在内。换汉化版本需重新核对字库映射 |
 | 独立启动器 | [launcher](src/launcher/) | 精修版使用 `--launcher` 额外生成，启动器与 engine 必须成套 |
@@ -67,7 +67,11 @@ python -X utf8 -m unittest discover -s proofreading
 
 `--pilot` 额外导出 A、B 试校包。`--baseline` 仅复现精修前的第一阶段和独立启动器，会覆盖精修版工作目录内的字幕库，之后应重新构建精修版。原有 [build_ck.py](build_ck.py) 命令保留，用 `--refined` 可组合此前构建的精修版与旧版，`--package-only` 复用已有组件。
 
-统一构建会自动运行双版本隔离测试。也可在构建完成后独立复测。最后一条命令验证两个单版安装器相互拒绝混装，需先分别构建两个单版。测试在临时目录逐字节核对生成物和备份。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。
+独立构建时，[引擎目标](cmake/Engine.cmake)将字形、DLL、快捷键和排版测试分开。[打包目标](cmake/Installer.cmake)只读已准备的组件。`build.py --installer` 可先补齐缺失的组件。`build.py --package-only` 不读取游戏，不使用 CMake，也不会自动重建组件。
+
+每版的 `work` 目录内，`build/WA2Text.dll` 配套 `renderer.json`，`recipe.gz` 配套 `profile.json`。[组件校验](src/components.py)检查版本、来源和文件摘要。记录只留本机，勿使用他人提供的缓存。可在 `--engine` 后运行 `cmake --build .local/cmake --target test_hotkeys`。`test_layout` 另需先准备好两个版本的字幕库。
+
+双版本完整构建会自动运行隔离测试。独立编译或打包后，请按下列命令复测。最后一条命令验证两个单版安装器相互拒绝混装，需先分别构建两个单版。测试在临时目录逐字节核对生成物和备份。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。
 
 ```powershell
 python -X utf8 -m unittest discover -s tests

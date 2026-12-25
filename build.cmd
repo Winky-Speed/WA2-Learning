@@ -13,8 +13,13 @@ if errorlevel 1 exit /b 1
 for %%a in (%*) do if /i "%%~a"=="--check" exit /b 0
 if /i "%~1"=="--help" exit /b 0
 if /i "%~1"=="-h" exit /b 0
+for %%a in (%*) do if /i "%%~a"=="--package-only" goto run
 for %%a in (%*) do if /i "%%~a"=="--engine" goto engine
+for %%a in (%*) do if /i "%%~a"=="--subtitles" goto subtitles
 "%VENV%" -m pip install -r "%~dp0requirements.txt" || exit /b 1
+goto run
+:subtitles
+"%VENV%" -m pip install -c "%~dp0requirements.txt" pefile pykakasi SudachiPy SudachiDict-core || exit /b 1
 goto run
 :engine
 "%VENV%" -m pip install -c "%~dp0requirements.txt" Pillow ziglang || exit /b 1

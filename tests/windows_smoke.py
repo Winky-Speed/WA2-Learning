@@ -9,7 +9,8 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.engine.compiler import ROOT, SRC, compile_engine
-from src.installer.package import package_installer, sha, write_recipe
+from src.installer.package import package_installer
+from src.installer.recipe import sha, write_recipe
 
 
 def fixture(folder, key):

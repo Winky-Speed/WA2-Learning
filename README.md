@@ -184,6 +184,25 @@
 </details>
 
 <details>
+<summary>只编译引擎、准备字幕或重新打包</summary>
+
+普通玩家无需安装开发工具。原有完整构建命令仍可用。单独运行 `--engine` 或 `--installer` 时，还需将 CMake 3.20 及以上版本和 Ninja 加到 PATH。
+
+| 开发操作 | 在仓库根目录运行 |
+| --- | --- |
+| 只编译双版本 DLL，无需游戏资源 | `.\build.cmd --engine` |
+| 只编译 CK-GAL 版 DLL | `.\build.cmd --engine --edition ckgal` |
+| 从游戏生成字幕、重建索引和版本信息，不编译 DLL 或安装器 | `.\build.cmd --subtitles "D:\Games\WA2" "E:\Games\WA2-CK"` |
+| 只用已验证的本机组件打包，不读取游戏文件。组件缺失、损坏或过期时停止 | `.\build.cmd --package-only` |
+| 尝试补齐缺失或过期的组件后打包。重新生成字幕时需提供游戏目录 | `.\build.cmd --installer "D:\Games\WA2" "E:\Games\WA2-CK"` |
+
+引擎和打包命令默认面向两版。单独处理一版可加 `--edition refined` 或 `--edition ckgal`。`--subtitles` 按传入的游戏目录选择版本，旧版仍需精修版字幕库。
+
+首次使用时先完成一次完整构建，或分别运行 `--subtitles` 和 `--engine`。之后修改 F8 界面只需依次运行 `--engine` 和 `--package-only`。只修改图标、说明书模板或安装器弹窗时，直接运行 `--package-only`。独立打包不会自动运行真实游戏副本测试，分发前请按[开发指南](AGENTS.md)复测。
+
+</details>
+
+<details>
 <summary>精修版的备选启动方式</summary>
 
 希望保留原版 `WA2.exe` 时，运行 `.\build.cmd "D:\Games\WA2" --launcher` 额外构建独立启动器。在未安装 MOD 的精修版中，备份旧目录后，把 `.local\refined\WA2-Native` 整个文件夹复制到 `WA2.exe` 旁边，打开 `WA2-Native\WA2-Native.exe`。启动器和 `engine` 必须配套更新。这个目录含有本机游戏资源，请勿分发。

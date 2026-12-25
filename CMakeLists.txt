@@ -10,3 +10,4 @@ endif()
 # Explicit targets for now. The existing build.py remains the full build.
 set(wa2_python "${Python3_EXECUTABLE}" -B -X utf8 -m)
 include(cmake/Engine.cmake)
+include(cmake/Installer.cmake)

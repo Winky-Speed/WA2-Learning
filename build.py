@@ -10,7 +10,7 @@ import sys
 from src.editions.ckgal import adapter as ck
 from src.editions.refined import adapter as refined
 from src.engine.compiler import ROOT
-from src.components import EDITIONS, LOCAL
+from src.components import EDITIONS, LOCAL, checked
 
 CONFIG = ROOT / '.local/games.json'
 
@@ -56,6 +56,57 @@ def configured_games(path):
     return [path.parent / p for p in games]
 
 
+def prepare_subtitles(selected):
+    if 'refined' in selected:
+        refined.build(selected['refined'], subtitles_only=True)
+    if 'ckgal' in selected:
+        ck.build(selected['ckgal'], subtitles_only=True)
+
+
+def installer(args, parser):
+    from src.installer.package import pack, profile
+    from src.installer.recipe import read_edits
+    editions = (args.edition,) if args.edition else EDITIONS
+    if args.package_only:
+        if args.games or args.refined or args.ckgal:
+            parser.error('--package-only 不读取游戏目录。指定单版请用 --edition。')
+        if args.check:
+            for edition in editions:
+                profile(edition)
+        else:
+            pack(args.edition)
+        return
+
+    # Only the explicit installer entry point can fill missing components.
+    cmake_target('installer', args.edition, check=True)
+    missing_data, missing_engine = [], []
+    for edition in editions:
+        try:
+            read_edits(edition)
+        except ValueError:
+            missing_data.append(edition)
+        try:
+            checked(edition, 'renderer', 'build/WA2Text.dll')
+        except ValueError:
+            missing_engine.append(edition)
+    if missing_data:
+        games = resolve_games(args, parser)
+        # A fresh legacy build may also need the refined baseline.
+        if 'ckgal' in missing_data and 'refined' in games and 'refined' not in missing_data:
+            if not ck.BASELINE.is_file() or refined.sha(ck.BASELINE) != refined.ROUND2_SHA:
+                missing_data.append('refined')
+        for edition in missing_data:
+            if edition not in games:
+                parser.error(f'缺少 {edition} 字幕组件，请提供对应游戏目录或先运行 --subtitles。')
+        if not args.check:
+            prepare_subtitles({key: games[key] for key in missing_data})
+    if args.check:
+        return
+    if missing_engine:
+        cmake_target('engine', None if len(missing_engine) == 2 else missing_engine[0])
+    cmake_target('installer', args.edition)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('games', type=Path, nargs='*', help='one or both game folders')
@@ -67,16 +118,43 @@ def main(argv=None):
     parser.add_argument('--pilot', action='store_true', help='also export the private A/B assignments')
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--engine', action='store_true', help='build only the renderer DLLs without game files')
+    modes.add_argument('--subtitles', action='store_true', help='prepare subtitle data and edition profiles only')
+    modes.add_argument('--installer', action='store_true', help='prepare missing components and package the installer')
+    modes.add_argument('--package-only', action='store_true', help='package validated components without game files')
     parser.add_argument('--edition', choices=EDITIONS, help='limit a component build to one edition')
     args = parser.parse_args(argv)
     if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
         parser.error('请关闭 Python 优化，以执行完整校验。')
+    if (args.subtitles or args.installer or args.package_only) and (args.launcher or args.baseline or args.pilot):
+        parser.error('独立构建不能与 --launcher、--baseline 或 --pilot 混用。')
     if args.engine:
         if args.games or args.refined or args.ckgal or args.launcher or args.baseline or args.pilot:
             parser.error('--engine 无需游戏目录。指定单版请用 --edition。')
         return cmake_target('engine', args.edition, args.check)
+    if args.installer or args.package_only:
+        try:
+            return installer(args, parser)
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.edition:
-        parser.error('--edition 仅适用于独立组件构建。')
+        parser.error('--edition 仅适用于 --engine、--installer 或 --package-only。')
+    selected = resolve_games(args, parser)
+    if args.check:
+        return
+    if args.subtitles:
+        return prepare_subtitles(selected)
+    first, second = selected.get('refined'), selected.get('ckgal')
+    if first:
+        refined.build(first, baseline=args.baseline, pilot=args.pilot,
+                      launcher=args.launcher or args.baseline)
+    if second:
+        ck.build(second, first)
+    if first and second:
+        subprocess.run([sys.executable, '-X', 'utf8', ROOT/'tests/test_mod.py',
+                        first, second, '--universal'], check=True)
+
+
+def resolve_games(args, parser):
     selected = {}
     paths = [(None, p) for p in args.games]
     paths.extend((k, getattr(args, k)) for k in ('refined', 'ckgal') if getattr(args, k))
@@ -101,16 +179,7 @@ def main(argv=None):
         refined.check(first)
     if second:
         ck.check(second)
-    if args.check:
-        return
-    if first:
-        refined.build(first, baseline=args.baseline, pilot=args.pilot,
-                      launcher=args.launcher or args.baseline)
-    if second:
-        ck.build(second, first)
-    if first and second:
-        subprocess.run([sys.executable, '-X', 'utf8', ROOT/'tests/test_mod.py',
-                        first, second, '--universal'], check=True)
+    return selected
 
 
 if __name__ == '__main__':

@@ -33,12 +33,13 @@ def check(g):
     print('Game files match the supported version.',flush=True)
 
 
-def build(g, *, baseline=False, pilot=False, launcher=False):
+def build(g, *, baseline=False, pilot=False, launcher=False, subtitles_only=False):
     if sys.flags.optimize or os.getenv('PYTHONOPTIMIZE'):
         sys.exit('Please disable Python optimization for the verification steps.')
-    win=Path(os.environ['SystemRoot'])
-    for path in ['Fonts/segoeuib.ttf','Fonts/YuGothB.ttc','Microsoft.NET/Framework64/v4.0.30319/csc.exe']:
-        if not (win/path).exists(): sys.exit('系统缺少 '+path)
+    if not subtitles_only:
+        win=Path(os.environ['SystemRoot'])
+        for path in ['Fonts/segoeuib.ttf','Fonts/YuGothB.ttc','Microsoft.NET/Framework64/v4.0.30319/csc.exe']:
+            if not (win/path).exists(): sys.exit('系统缺少 '+path)
     WORK.mkdir(parents=True,exist_ok=True)
     os.environ.update(WA2_GAME=str(g), PYTHONDONTWRITEBYTECODE='1')
     # Legacy subtitle scripts read and write relative to __file__. Only stage
@@ -56,6 +57,8 @@ def build(g, *, baseline=False, pilot=False, launcher=False):
         for table in ('round1.csv', 'round2.csv'):
             shutil.copyfile(ROOT/'readings'/table, WORK/table)
     for step in ('latin.py','extract.py','dual.py','prepare.py','verify_script.py'):
+        if subtitles_only and step == 'latin.py':
+            continue
         print('Running',step,flush=True)
         if baseline and step == 'prepare.py':
             python(step, '--baseline')
@@ -66,12 +69,17 @@ def build(g, *, baseline=False, pilot=False, launcher=False):
     if digest != (HASHES['WA2Text.dat'] if baseline else ROUND2_SHA):
         sys.exit(f'{edition} 注音数据库校验失败，实际 SHA-256 为 {digest}')
     print(edition, '注音数据库校验通过', digest, flush=True)
+    if not baseline:
+        run(sys.executable,'-X','utf8','-m','src.installer.recipe',cwd=ROOT)
+    if subtitles_only:
+        return
     compile_engine(WORK)
     if launcher:
         python('release.py')
         print('Local launcher:',OUT/'WA2-Native')
     if not baseline:
-        run(sys.executable,'-X','utf8','-m','src.installer.package',cwd=ROOT)
+        from src.installer.package import pack
+        pack('refined')
     if pilot:
         folder=OUT/'WA2-Review'
         folder.mkdir(exist_ok=True)
