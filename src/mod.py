@@ -151,7 +151,7 @@ def profile(original, modified, hashes, folder, legacy=False):
         game, cn, jp = 'WA2_chs.exe', 'ck-gal.pak', 'script.pak'
         previous = '0ce09b521492621fcb33ef87edd28cd0e8a62b77e90f46e46e97307736ed040e'
     else:
-        key, title, count = 'refined', '2026-12-14 汉化精修整合包', 76534
+        key, title, count = 'refined', '2026-12-14 汉化精修版', 76534
         game, cn, jp = 'WA2.exe', 'script_cn.pak', 'script_jp.pak'
         previous = '552e5d6da758f1e4d24d5dabdd6f25ab8c30bd310a2a06bff071bd7068519dc8'
     assert sha(original) == hashes[game]
@@ -179,12 +179,14 @@ def package_installer(out, profiles, setup_name='WA2-Learning-Setup', zip_name='
     cs = cs.replace('@PROFILES@', ',\n'.join(code for code, _ in profiles))
     resources = {k: v for _, files in profiles for k, v in files.items()}
     assert len(resources) == 2 * len(profiles)
+    resources['guide'] = Path(__file__).with_name('Guide.txt')
     generated = out / 'work'
     generated.mkdir(exist_ok=True)
     (generated / 'ModCompiled.cs').write_text(cs, 'utf8')
     compiler = Path(os.environ['SystemRoot']) / 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
     installer = out / (setup_name + '.exe')
     subprocess.run([str(compiler), '/nologo', '/target:winexe', '/optimize+', '/codepage:65001',
+                    '/win32icon:' + str(Path(__file__).with_name('Learning.ico').resolve()),
                     *['/resource:' + os.path.relpath(path, generated) + ',' + name
                       for name, path in resources.items()],
                     '/out:' + str(installer), 'ModCompiled.cs'], cwd=generated, check=True)

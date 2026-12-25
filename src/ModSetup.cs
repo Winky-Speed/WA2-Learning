@@ -10,7 +10,8 @@ using System.Windows.Forms;
 
 internal sealed class ModSetup
 {
-    const string Title = "WA2 Learning · 第二轮 AI 精校";
+    const string Title = "WA2 Learning MOD";
+    const string Guide = "WA2-Learning-使用说明.txt";
     const string Data = "WA2Text.dat", Dll = "WA2Text.dll";
     string Game, Chinese, Japanese, Edition, Prefix, Files;
     string OriginalHash, InstalledHash, DataHash, DllHash, PreviousDllHash;
@@ -147,7 +148,7 @@ internal sealed class ModSetup
             }
             Require(output.Length == size + header && r.BaseStream.ReadByte() == -1, "重建字幕长度不符。");
             byte[] data = output.ToArray();
-            Require(Digest(data) == DataHash, "重建字幕与第二轮 AI 精校基准不一致，未安装。");
+            Require(Digest(data) == DataHash, "字幕数据库校验失败，未安装。");
             return data;
         }
     }
@@ -198,7 +199,26 @@ internal sealed class ModSetup
         }
         Require(cn != null && jp != null, "缺少中日文脚本。");
     }
-    void Install(List<string> temps) {
+    byte[] GuideBytes() {
+        bool ck = Prefix == "ck";
+        string template;
+        using (var input = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("guide"),
+                                            Encoding.UTF8))
+            template = input.ReadToEnd().Replace("\r\n", "\n");
+        string text = String.Format(template, Edition, Game + (ck ? " 启动学习版" : " 开始游戏"),
+            ck ? "\nWA2.exe 仍会启动原生日文版。要使用 F5 至 F8，请打开 " + Game + "。" : "",
+            Path.GetFileName(Assembly.GetExecutingAssembly().Location), Original);
+        return Encoding.UTF8.GetBytes("\uFEFF" + text.Replace("\n", "\r\n"));
+    }
+    bool SameGuide(byte[] guide) {
+        try {
+            var info = new FileInfo(Local(Guide));
+            return info.Exists && (info.Attributes & FileAttributes.ReparsePoint) == 0 &&
+                   info.Length == guide.Length && Digest(File.ReadAllBytes(info.FullName)) == Digest(guide);
+        } catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
+    bool Install(List<string> temps) {
         Free(Original); Free(Data); Free(Dll);
         byte[] original = Read(Game, OriginalHash);
         Scripts cn, jp;
@@ -209,13 +229,16 @@ internal sealed class ModSetup
         string data = Stage(Data, Assemble(cn, jp), DataHash, temps);
         string dll = Stage(Dll, renderer, DllHash, temps);
         string mod = Stage(Game, MakeGame(original), InstalledHash, temps);
+        byte[] guide = GuideBytes();
+        string manual = Present(Guide) ? null : Stage(Guide, guide, Digest(guide), temps);
         Idle();
         Require(Detect().Game == Game, "目录内的版本已变化。");
         Read(Game, OriginalHash);
-        bool addedData = false, addedDll = false;
+        bool addedData = false, addedDll = false, addedGuide = false;
         try {
             File.Move(data, Local(Data)); addedData = true;
             File.Move(dll, Local(Dll)); addedDll = true;
+            if (manual != null) { File.Move(manual, Local(Guide)); addedGuide = true; }
             Free(Original);
             // The same-volume replacement creates a byte-exact backup of the old game.
             File.Replace(mod, Local(Game), Local(Original));
@@ -223,10 +246,12 @@ internal sealed class ModSetup
             if (File.Exists(Local(Game)) && Digest(File.ReadAllBytes(Local(Game))) == OriginalHash) {
                 if (addedDll) RemoveOwned(Dll, DllHash);
                 if (addedData) RemoveOwned(Data, DataHash);
+                if (addedGuide && SameGuide(guide)) RemoveOwned(Guide, Digest(guide));
             }
             throw;
         }
         Verify();
+        return addedGuide || SameGuide(guide);
     }
 
     string RendererHash() {
@@ -261,6 +286,12 @@ internal sealed class ModSetup
         RemoveOwned(Data, DataHash);
         RemoveOwned(Dll, ownedDll);
         RemoveOwned(Original, OriginalHash);
+        // Personal notes, older guides and locked files must not block restoration.
+        if (SameGuide(GuideBytes())) {
+            try { File.Delete(Local(Guide)); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
     }
 
     int Run(string[] args) {
@@ -285,11 +316,19 @@ internal sealed class ModSetup
                                     MessageBoxIcon.Question) != DialogResult.Yes) return 0;
             }
             Require(Detect().Game == Game, "目录内的版本已变化。");
-            if (installing) Install(temps);
-            else { Idle(); Restore(temps); }
-            if (interactive) MessageBox.Show(installing
-                ? "安装成功。直接运行 " + Game + "。\n\nF5  中日切换\nF6  平假名\nF7  罗马音\nF8  查词、译文报错与注音反馈\n\n请保留备份及本安装器。再次运行安装器即可还原。"
-                : "已还原原版 " + Game + "。可以移除本安装器。", Title);
+            if (installing) {
+                bool hasGuide = Install(temps);
+                if (interactive) MessageBox.Show(
+                    "安装成功！请运行 " + Game + " 启动游戏。\n\n" +
+                    "F5  中日切换\nF6  平假名\nF7  罗马音\nF8  查词与纠错\n\n" +
+                    "请勿删除安装器和原版备份文件。\n再次运行安装器即可还原游戏。\n\n" +
+                    (hasGuide ? "详细使用方法请查看游戏目录下的\n" + Guide
+                              : "目录中已有同名文件，未覆盖：\n" + Guide), Title);
+            } else {
+                Idle();
+                Restore(temps);
+                if (interactive) MessageBox.Show("已还原原版 " + Game + "。可以移除本安装器。", Title);
+            }
             return 0;
         } finally {
             foreach (string temp in temps) if (File.Exists(Local(temp))) File.Delete(Local(temp));

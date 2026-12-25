@@ -11,6 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '.local'
+GUIDE = 'WA2-Learning-使用说明.txt'
 sys.path.insert(0, str(ROOT))
 import build_ck
 
@@ -63,6 +64,12 @@ def test(game, ck=False, cross=False, universal=False):
             assert snapshot() == initial
         run('install')
         run('verify')
+        raw = (folder / GUIDE).read_bytes()
+        assert raw.startswith(b'\xef\xbb\xbf') and b'\n' not in raw.replace(b'\r\n', b'')
+        guide = raw.decode('utf-8-sig')
+        assert ('CK-GAL 旧版汉化' if ck else '2026-12-14 汉化精修版') in guide
+        assert '双击 '+target in guide and backup in guide and setup in guide
+        assert 'feedback.jsonl' in guide and '{0}' not in guide
         assert digest(folder / backup) == hashes[target]
         for name in (target, 'WA2Text.dll', 'WA2Text.dat'):
             ref = 'WA2-Learn.exe' if name == target else name
@@ -76,6 +83,17 @@ def test(game, ck=False, cross=False, universal=False):
         assert snapshot() == installed
         run('restore')
         assert snapshot() == initial
+        # A saved note survives restoration and must not be overwritten on reinstall.
+        run('install')
+        (folder/GUIDE).write_bytes(raw + '我的笔记'.encode())
+        notes = digest(folder/GUIDE)
+        run('restore')
+        assert snapshot() == {**initial, GUIDE:notes}
+        run('install')
+        assert digest(folder/GUIDE) == notes
+        run('restore')
+        assert snapshot() == {**initial, GUIDE:notes}
+        (folder/GUIDE).unlink()
         for name in ('WA2Text.dll', backup, 'WA2Text.dat', *(k for k in hashes if k != 'WA2Text.dat')):
             path = folder / name
             saved = folder / 'saved'
