@@ -1,14 +1,17 @@
 """Compile both Windows renderers from the same sources, with separate output trees."""
+import argparse
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 
-ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / 'src'
+from src.components import EDITIONS, LOCAL, ROOT, SRC, record, workspace
+
 TESTS = ROOT / 'tests'
 
 
-def compile_engine(work, *, ckgal=False, smoke=False):
+def compile_engine(work, *, ckgal=False, smoke=False, target='all'):
     import ziglang
     build = work / 'build'
     build.mkdir(parents=True, exist_ok=True)
@@ -24,10 +27,39 @@ def compile_engine(work, *, ckgal=False, smoke=False):
     def run(*cmd, cwd=work):
         subprocess.run(cmd, cwd=cwd, env=env, check=True)
 
-    run(*cc, '-shared', SRC/'engine/text.c', *libs, '-o', build/'WA2Text.dll')
-    run(*cc, TESTS/'layout_test.c', *libs, '-o', work/'layout_test.exe')
-    run(*cc, TESTS/'hotkey_test.c', *libs[:2], '-o', work/'hotkey_test.exe')
-    run(work/'hotkey_test.exe')
-    # Layout checks require an actual, locally reconstructed database.
-    if not smoke:
-        run(work/'layout_test.exe', cwd=build)
+    if target in ('all', 'engine'):
+        run(*cc, '-shared', SRC/'engine/text.c', *libs, '-o', build/'WA2Text.dll')
+        edition = 'ckgal' if ckgal else 'refined'
+        if not smoke and work == workspace(edition):
+            record(edition, 'renderer', 'build/WA2Text.dll')
+    if target in ('all', 'hotkeys'):
+        run(*cc, TESTS/'hotkey_test.c', *libs[:2], '-o', work/'hotkey_test.exe')
+        run(work/'hotkey_test.exe')
+    if target in ('all', 'layout'):
+        run(*cc, TESTS/'layout_test.c', *libs, '-o', work/'layout_test.exe')
+        if not smoke:
+            run(work/'layout_test.exe', cwd=build)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('target', choices=('fonts', 'engine', 'hotkeys', 'layout'))
+    parser.add_argument('edition', nargs='?', choices=EDITIONS)
+    args = parser.parse_args()
+    fonts = LOCAL/'fonts'
+    if args.target == 'fonts':
+        fonts.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SRC/'subtitles/latin.py', fonts/'latin.py')
+        subprocess.run([sys.executable, '-X', 'utf8', fonts/'latin.py'], check=True)
+        return
+    work = workspace(args.edition)
+    work.mkdir(parents=True, exist_ok=True)
+    if args.target != 'hotkeys':
+        shutil.copyfile(fonts/'latin.h', work/'latin.h')
+    if args.target == 'layout' and not (work/'build/WA2Text.dat').is_file():
+        parser.error('排版测试需要先生成对应版本的字幕数据库。')
+    compile_engine(work, ckgal=args.edition == 'ckgal', target=args.target)
+
+
+if __name__ == '__main__':
+    main()

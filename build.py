@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -9,8 +10,24 @@ import sys
 from src.editions.ckgal import adapter as ck
 from src.editions.refined import adapter as refined
 from src.engine.compiler import ROOT
+from src.components import EDITIONS, LOCAL
 
 CONFIG = ROOT / '.local/games.json'
+
+
+def cmake_target(name, edition=None, check=False):
+    cmake = shutil.which('cmake')
+    ninja = shutil.which('ninja')
+    if not cmake or not ninja:
+        sys.exit('独立组件构建需要 CMake 3.20+ 和 Ninja，请检查 PATH。')
+    if check:
+        return
+    folder = LOCAL/'cmake'
+    target = f'{name}_{edition}' if edition else name
+    subprocess.run([cmake, '-S', ROOT, '-B', folder, '-G', 'Ninja',
+                    f'-DCMAKE_MAKE_PROGRAM={Path(ninja).as_posix()}',
+                    f'-DPython3_EXECUTABLE={Path(sys.executable).as_posix()}'], check=True)
+    subprocess.run([cmake, '--build', folder, '--target', target], check=True)
 
 
 def detect(path):
@@ -48,7 +65,18 @@ def main(argv=None):
     parser.add_argument('--launcher', action='store_true', help='also build the optional refined launcher')
     parser.add_argument('--baseline', action='store_true', help='reproduce the pre-review refined build')
     parser.add_argument('--pilot', action='store_true', help='also export the private A/B assignments')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--engine', action='store_true', help='build only the renderer DLLs without game files')
+    parser.add_argument('--edition', choices=EDITIONS, help='limit a component build to one edition')
     args = parser.parse_args(argv)
+    if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
+        parser.error('请关闭 Python 优化，以执行完整校验。')
+    if args.engine:
+        if args.games or args.refined or args.ckgal or args.launcher or args.baseline or args.pilot:
+            parser.error('--engine 无需游戏目录。指定单版请用 --edition。')
+        return cmake_target('engine', args.edition, args.check)
+    if args.edition:
+        parser.error('--edition 仅适用于独立组件构建。')
     selected = {}
     paths = [(None, p) for p in args.games]
     paths.extend((k, getattr(args, k)) for k in ('refined', 'ckgal') if getattr(args, k))
@@ -69,8 +97,6 @@ def main(argv=None):
     first, second = selected.get('refined'), selected.get('ckgal')
     if args.baseline and second or not first and (args.launcher or args.pilot):
         parser.error('--baseline 仅支持单独构建精修版，--launcher 和 --pilot 需要精修版。')
-    if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
-        parser.error('请关闭 Python 优化，以执行完整校验。')
     if first:
         refined.check(first)
     if second:

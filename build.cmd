@@ -13,6 +13,11 @@ if errorlevel 1 exit /b 1
 for %%a in (%*) do if /i "%%~a"=="--check" exit /b 0
 if /i "%~1"=="--help" exit /b 0
 if /i "%~1"=="-h" exit /b 0
+for %%a in (%*) do if /i "%%~a"=="--engine" goto engine
 "%VENV%" -m pip install -r "%~dp0requirements.txt" || exit /b 1
+goto run
+:engine
+"%VENV%" -m pip install -c "%~dp0requirements.txt" Pillow ziglang || exit /b 1
+:run
 "%VENV%" -X utf8 "%~dp0build.py" %*
 exit /b %errorlevel%
