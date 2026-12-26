@@ -14,7 +14,8 @@ internal sealed class ModSetup
     const string Guide = "WA2-Learning-使用说明.txt";
     const string Data = "WA2Text.dat", Dll = "WA2Text.dll";
     string Game, Chinese, Japanese, Edition, Prefix, Files;
-    string OriginalHash, InstalledHash, DataHash, DllHash, PreviousDllHash;
+    string OriginalHash, InstalledHash, DataHash, DllHash;
+    string[] PreviousDllHashes;
     int Count;
     Func<byte[],byte[]> Patch;
     string Original { get { return Game + ".wa2-original"; } }
@@ -255,8 +256,10 @@ internal sealed class ModSetup
     }
 
     string RendererHash() {
-        if (File.Exists(Local(Dll)) && Digest(File.ReadAllBytes(Local(Dll))) == PreviousDllHash)
-            return PreviousDllHash;
+        if (File.Exists(Local(Dll))) {
+            string hash = Digest(File.ReadAllBytes(Local(Dll)));
+            if (Array.IndexOf(PreviousDllHashes, hash) >= 0) return hash;
+        }
         return DllHash;
     }
     void Verify() {

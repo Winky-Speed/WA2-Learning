@@ -19,10 +19,12 @@ def profile(edition):
         key, title = 'ck', 'CK-GAL 旧版汉化'
         cn, jp = 'ck-gal.pak', 'script.pak'
         previous = '0ce09b521492621fcb33ef87edd28cd0e8a62b77e90f46e46e97307736ed040e'
+        magpie_preview = 'dc9c9e83c7d16363d0effe0afb98aa22d09f31835cc06b0ca63dba6b20d96e8a'
     else:
         key, title = 'refined', '2026-12-14 汉化精修版'
         cn, jp = 'script_cn.pak', 'script_jp.pak'
         previous = '552e5d6da758f1e4d24d5dabdd6f25ab8c30bd310a2a06bff071bd7068519dc8'
+        magpie_preview = 'c5e4be2f34cf49da84acf755217c8fc08e10519bc87597d121515417e026ac15'
     files = '\n'.join(k+'|'+v for k, v in hashes.items() if k not in (game, 'WA2Text.dat'))
     dll = folder/'build/WA2Text.dll'
     code = f'''new ModSetup {{
@@ -30,7 +32,7 @@ def profile(edition):
         Game = "{game}", Chinese = "{cn}", Japanese = "{jp}", Files = @"{files}",
         OriginalHash = "{hashes[game]}", InstalledHash = "{installed_hash}",
         DataHash = "{data_hash}", DllHash = "{renderer['sha256']}",
-        PreviousDllHash = "{previous}",
+        PreviousDllHashes = new string[] {{ "{previous}", "{magpie_preview}" }},
         Patch = delegate(byte[] exe) {{
         {edits}
         return exe;

@@ -39,7 +39,8 @@ def fixture(folder, key):
         Prefix="{key}", Edition="{key}", Count=1, Game="{exe}",
         Chinese="{cn}", Japanese="{jp}", Files=@"{files}",
         OriginalHash="{sha(original)}", InstalledHash="{sha(modified)}",
-        DataHash="{sha(data)}", DllHash="{sha(renderer.read_bytes())}", PreviousDllHash="",
+        DataHash="{sha(data)}", DllHash="{sha(renderer.read_bytes())}",
+        PreviousDllHashes=new string[] {{ "{sha(b'legacy-'+a)}", "{sha(b'preview-'+a)}" }},
         Patch=delegate(byte[] bytes) {{ return new byte[] {{ {','.join(map(str, modified))} }}; }}
     }}'''
     return code, {key+'.recipe': recipe, key+'.renderer': renderer}
@@ -81,7 +82,16 @@ def test_installer(root):
         run('install', 1)
         assert snapshot() == installed
         target = 'WA2_chs.exe' if folder.name == 'ck' else 'WA2.exe'
-        assert target in (folder/'WA2-Learning-使用说明.txt').read_text('utf-8-sig')
+        guide = (folder/'WA2-Learning-使用说明.txt').read_text('utf-8-sig')
+        assert target in guide and 'Magpie' in guide and 'releases/latest' in guide
+        dll = folder/'WA2Text.dll'
+        dll.write_bytes(b'preview-' + (b'ck' if folder.name == 'refined' else b'refined'))
+        wrong = snapshot()
+        run('restore', 1)
+        assert snapshot() == wrong
+        for prefix in [b'legacy-', b'preview-']:
+            dll.write_bytes(prefix + folder.name.encode())
+            run('verify')
         run('restore')
         assert snapshot() == initial
         (folder/('script_cn.pak' if folder.name == 'ck' else 'ck-gal.pak')).touch()
@@ -108,4 +118,5 @@ if __name__ == '__main__':
         test_installer(root)
         csc = Path(os.environ['SystemRoot'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
         subprocess.run([csc, '/nologo', '/target:winexe', '/codepage:65001',
-                        '/out:Launcher.exe', SRC/'launcher/Launcher.cs'], cwd=root, check=True)
+                        '/out:Launcher.exe', SRC/'launcher/Launcher.cs'], cwd=root, check=True,
+                       env=dict(os.environ, TEMP=str(root), TMP=str(root)))
