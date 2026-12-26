@@ -23,7 +23,7 @@ jobs:
         run: python3 -X utf8 -m unittest discover -v -s tests
 
   windows:
-    name: 双版本编译、快捷键与模拟安装还原
+    name: 两套引擎编译、快捷键与三种汉化模拟安装还原
     needs: check
     runs-on: windows-2022
     timeout-minutes: 15

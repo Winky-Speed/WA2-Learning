@@ -74,7 +74,7 @@ def make_recipe():
     write_recipe(data, rows, cn, jp, work / 'recipe.gz', 76534)
 
 
-def write_recipe(data, rows, cn, jp, destination, expected_count):
+def write_recipe(data, rows, cn, jp, destination, expected_count, *, cn_fields=None):
     count, size = struct.unpack_from('<II', data)
     body = 8 + count * 24
     assert count == expected_count and len(data) == body + size
@@ -92,12 +92,19 @@ def write_recipe(data, rows, cn, jp, destination, expected_count):
             assert prev_cn + b'\\k' + a == chinese and prev_jp + b'\\k' + b == original
         prev_cn, prev_jp = chinese, original
         out.write(struct.pack('<I16sIB', row, name.encode('ascii'), n, not mode))
-        source_ref(out, cn[name], a)
+        if cn_fields is None:
+            source_ref(out, cn[name], a)
+        else:
+            # CK variants share BNR field numbers, even where byte offsets or
+            # duplicate strings differ. Never infer this number by text search.
+            out.write(struct.pack('<HI', cn[name][0], cn_fields[name, seq]))
         source_ref(out, jp[name], b)
         annotate(out, original, annotated.decode('cp932'), readings)
 
     with gzip.open(destination, 'wb', compresslevel=6) as f:
-        f.write(struct.pack('<4sIIH', b'WA2R', count, size, len(readings)))
+        # The CK payload length depends on the player's local translation.
+        signature, length = (b'WA2R', size) if cn_fields is None else (b'WA2F', 0)
+        f.write(struct.pack('<4sIIH', signature, count, length, len(readings)))
         for sound in readings:
             value = sound.encode('cp932')
             f.write(struct.pack('B', len(value)) + value)
@@ -151,24 +158,29 @@ def edition_info(edition):
     raise ValueError(edition)
 
 
+def valid_database(edition, actual, primary):
+    return actual == primary or (edition == 'ckgal' and actual == ck.REVISION_DATA_SHA)
+
+
 def prepare_profile(edition, original):
     """Only preparation reads the game. Never persist an executable or source in JSON."""
     folder = workspace(edition)
     hashes, game, installed_hash, data_hash, count = edition_info(edition)
     modified = (folder/'build/WA2-Learn.exe').read_bytes()
     data = (folder/'build/WA2Text.dat').read_bytes()
+    actual = sha(data)
     if (sha(original) != hashes[game] or sha(modified) != installed_hash or
-            sha(data) != data_hash or struct.unpack_from('<I', data)[0] != count):
+            not valid_database(edition, actual, data_hash) or struct.unpack_from('<I', data)[0] != count):
         raise ValueError(f'{edition} 游戏版本或字幕数据不匹配')
     edits = local_edits(original, modified)
     render_edits(edits)
-    record(edition, 'profile', 'recipe.gz', edits=edits, database=data_hash, installed=installed_hash)
+    record(edition, 'profile', 'recipe.gz', edits=edits, database=actual, installed=installed_hash)
 
 
 def read_edits(edition):
     meta = checked(edition, 'profile', 'recipe.gz')
     _, _, installed_hash, data_hash, _ = edition_info(edition)
-    if meta.get('database') != data_hash or meta.get('installed') != installed_hash:
+    if not valid_database(edition, meta.get('database'), data_hash) or meta.get('installed') != installed_hash:
         raise ValueError(f'{edition} 版本已变化，请重新生成字幕组件。')
     return render_edits(meta.get('edits'))
 

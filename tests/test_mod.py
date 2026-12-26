@@ -22,7 +22,7 @@ def digest(path):
 
 
 def test(game, ck=False, cross=False, universal=False):
-    hashes = build_ck.HASHES if ck else refined_build.HASHES
+    hashes, database = build_ck.variant(game) if ck else (refined_build.HASHES, None)
     target = build_ck.GAME if ck else 'WA2.exe'
     backup = target + '.wa2-original'
     engine = build_ck.BUILD if ck else refined_build.WORK / 'build'
@@ -68,12 +68,14 @@ def test(game, ck=False, cross=False, universal=False):
         assert raw.startswith(b'\xef\xbb\xbf') and b'\n' not in raw.replace(b'\r\n', b'')
         guide = raw.decode('utf-8-sig')
         assert ('CK-GAL 旧版汉化' if ck else '2026-12-14 汉化精修版') in guide
+        assert ('电弧之雨修正版' in guide) == (database == build_ck.REVISION_DATA_SHA)
         assert '双击 '+target in guide and backup in guide and setup in guide
         assert 'feedback.jsonl' in guide and '{0}' not in guide
         assert digest(folder / backup) == hashes[target]
         for name in (target, 'WA2Text.dll', 'WA2Text.dat'):
             ref = 'WA2-Learn.exe' if name == target else name
-            assert digest(folder / name) == digest(engine / ref)
+            expected = database if ck and name == 'WA2Text.dat' else digest(engine / ref)
+            assert digest(folder / name) == expected
         installed = snapshot()
         assert all(installed[name] == value for name, value in initial.items() if name != target)
         if cross:
@@ -115,7 +117,7 @@ def isolation(refined, ck):
     setup = 'WA2-Learning-Setup.exe'
     archive = build_ck.UNIVERSAL / (build_ck.UNIVERSAL_PACKAGE+'.zip')
     targets = ['WA2.exe', build_ck.GAME]
-    all_hashes = [refined_build.HASHES, build_ck.HASHES]
+    all_hashes = [refined_build.HASHES, build_ck.variant(ck)[0]]
     with tempfile.TemporaryDirectory(dir=OUT, prefix='双版本并存 ') as tmp:
         folders = [Path(tmp)/'精修版', Path(tmp)/'CK 旧版']
         def snapshot(i):

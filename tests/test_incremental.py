@@ -39,6 +39,7 @@ class IncrementalTest(unittest.TestCase):
         self.enterContext(patch.object(inc.ck, 'BASELINE', c.workspace('refined')/'build/WA2Text.dat'))
         self.enterContext(patch.object(inc.ck, 'ROUND2_SHA', recipe.sha(b'refined')))
         self.enterContext(patch.object(recipe, 'edition_info', self.info))
+        self.enterContext(patch.object(inc.ck, 'variant', return_value=({}, recipe.sha(b'ckgal'))))
         for adapter in (inc.ck, inc.refined):
             self.enterContext(patch.object(adapter, 'build', self.prepare))
         self.enterContext(patch.object(inc, 'make_fonts', self.fonts))

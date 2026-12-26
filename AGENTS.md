@@ -65,6 +65,8 @@ python -X utf8 -m unittest discover -s proofreading
 | 独立启动器 | [launcher](src/launcher/) | 精修版使用 `--launcher` 额外生成，启动器与 engine 必须成套 |
 | 离线验证 | [verify_script.py](tests/verify_script.py)、[layout_test.c](tests/layout_test.c)、[test_mod.py](tests/test_mod.py) | 检查脚本差异、排版跳过和越界、安装与还原 |
 
+两种 CK-GAL 汉化共用同一套日文和引擎。构建时任选其一。中文索引按 BNR 指令中的文本字段编号定位，由安装器从玩家本机的剧本取文。校验时分别检查两份中文包和各自生成的字幕库摘要。更换汉化后请重新验证本地排版和安装还原。
+
 ### 常用构建命令
 
 初次准备环境和运行命令见[从源码构建](README.md#从源码构建)。脚本通过 `py -3.12` 或 `python` 创建 `.venv`，使用其中的 pip 安装依赖。系统组件缺失时，可在 PowerShell 核对以下文件。三项应当都返回 `True`。

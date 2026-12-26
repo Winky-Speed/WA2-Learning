@@ -29,17 +29,27 @@ def fixture(folder, key):
         (folder/name).write_bytes(data)
         return sha(data)
     a, b = key.encode(), '雪'.encode('cp932')
-    files = cn + '|' + archive(cn, a) + '\n' + jp + '|' + archive(jp, b)
-    row = a + b'\0' + '[雪|yuki/ゆき]'.encode('cp932') + b'\0' + b + b'\0'
-    data = struct.pack('<II16sII', 1, len(row), b'one', 1, 0) + row
+    def database(text):
+        row = text + b'\0' + '[雪|yuki/ゆき]'.encode('cp932') + b'\0' + b + b'\0'
+        return struct.pack('<II16sII', 1, len(row), b'one', 1, 0) + row
+    # Duplicate words in the base translation diverge in the revision.
+    revision = ''
+    if ck:
+        h = archive('revision.pak', b'long prefix,,updated')
+        revision = f'RevisionHash="{h}", RevisionDataHash="{sha(database(b"updated"))}",'
+    original_cn = a+b',,'+a if ck else a
+    files = cn + '|' + archive(cn, original_cn) + '\n' + jp + '|' + archive(jp, b)
+    data = database(a)
     recipe, renderer = folder/'recipe.gz', folder/'renderer'
-    write_recipe(data, [('one', 1, 1, a.hex(), '雪')], {'one': (0, a)}, {'one': (0, b)}, recipe, 1)
+    write_recipe(data, [('one', 1, 1, a.hex(), '雪')], {'one': (0, original_cn)},
+                 {'one': (0, b)}, recipe, 1, cn_fields={('one', 1): 2} if ck else None)
     renderer.write_bytes(key.encode())
     code = f'''new ModSetup {{
         Prefix="{key}", Edition="{key}", Count=1, Game="{exe}",
         Chinese="{cn}", Japanese="{jp}", Files=@"{files}",
         OriginalHash="{sha(original)}", InstalledHash="{sha(modified)}",
         DataHash="{sha(data)}", DllHash="{sha(renderer.read_bytes())}",
+        {revision}
         PreviousDllHashes=new string[] {{ "{sha(b'legacy-'+a)}", "{sha(b'preview-'+a)}" }},
         Patch=delegate(byte[] bytes) {{ return new byte[] {{ {','.join(map(str, modified))} }}; }}
     }}'''
@@ -94,6 +104,27 @@ def test_installer(root):
             run('verify')
         run('restore')
         assert snapshot() == initial
+        if folder.name == 'ck':
+            cn = folder/'ck-gal.pak'
+            cn.write_bytes((folder/'revision.pak').read_bytes())
+            revised = snapshot()
+            run('install')
+            run('verify')
+            assert '电弧之雨修正版' in (folder/'WA2-Learning-使用说明.txt').read_text('utf-8-sig')
+            assert (folder/'WA2Text.dat').read_bytes()[32:].startswith(b'updated\0')
+            cn.write_bytes(initial[cn.name])
+            crossed = snapshot()
+            run('verify', 1)
+            run('restore', 1)
+            assert snapshot() == crossed
+            cn.write_bytes(revised[cn.name])
+            run('restore')
+            assert snapshot() == revised
+            cn.write_bytes(b'unknown revision')
+            bad = snapshot()
+            run('install', 1)
+            assert snapshot() == bad
+            cn.write_bytes(initial[cn.name])
         (folder/('script_cn.pak' if folder.name == 'ck' else 'ck-gal.pak')).touch()
         mixed = snapshot()
         run('install', 1)

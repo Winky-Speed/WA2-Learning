@@ -1,5 +1,6 @@
 """Portable checks for the developer entry point and repository links."""
 import contextlib
+import hashlib
 import io
 from pathlib import Path
 import re
@@ -62,6 +63,23 @@ class BuildTest(unittest.TestCase):
         config.write_text('{"games":[]}', encoding='utf8')
         with self.assertRaises(ValueError):
             build.configured_games(config)
+
+    def test_translation_hashes_are_separate(self):
+        pak = self.ck/'ck-gal.pak'
+        original = hashlib.sha256(b'base').hexdigest()
+        revised = hashlib.sha256(b'updated').hexdigest()
+        with (patch.dict(build.ck.HASHES, {'ck-gal.pak': original}),
+              patch.object(build.ck, 'REVISION_SHA', revised)):
+            pak.write_bytes(b'base')
+            hashes, data = build.ck.variant(self.ck)
+            self.assertEqual((hashes['ck-gal.pak'], data), (original, build.ck.DATA_SHA))
+            pak.write_bytes(b'updated')
+            hashes, data = build.ck.variant(self.ck)
+            self.assertEqual((hashes['ck-gal.pak'], data), (revised, build.ck.REVISION_DATA_SHA))
+            self.assertEqual(build.ck.HASHES['ck-gal.pak'], original)
+            pak.write_bytes(b'unknown')
+            with self.assertRaisesRegex(ValueError, 'ck-gal'):
+                build.ck.variant(self.ck)
 
     def test_invalid_inputs(self):
         first, second = str(self.refined), str(self.ck)

@@ -21,6 +21,8 @@ PACKAGE = 'WA2-Learning-CK-Mod'
 COUNT = 71138
 MOD_SHA = '02b6362439072eebe2a7df133614f1ef787b96e90f7f940e742682520722d7b8'
 DATA_SHA = 'aeded18e04b84560dcc75356cf09e812415300bc6e43db440f0346278b4d351d'
+REVISION_SHA = '71f44e0b9e4e21426acf92c335f81605241dcbda7f921835b560390bcb83ee7c'
+REVISION_DATA_SHA = 'c8886bfaf9bb8dcedc66952a5b4dfe34d21d0a630a00667e2bff6b8a4a201521'
 UNIVERSAL = ROOT / '.local/universal'
 UNIVERSAL_PACKAGE = 'WA2-Learning-Universal'
 HASHES = json.loads(Path(__file__).with_name('hashes.json').read_text('utf8'))
@@ -32,7 +34,17 @@ CALLS = [
 ]
 
 
-def scripts(archive):
+def variant(folder):
+    """The translation changes, but the engine, Japanese text and BNR field IDs agree."""
+    actual = hashlib.sha256((folder/'ck-gal.pak').read_bytes()).hexdigest()
+    if actual == REVISION_SHA:
+        return {**HASHES, 'ck-gal.pak': actual}, REVISION_DATA_SHA
+    if actual != HASHES['ck-gal.pak']:
+        raise ValueError('ck-gal.pak 未匹配 CK-GAL 原版或电弧之雨修正版')
+    return HASHES, DATA_SHA
+
+
+def scripts(archive, fields=None):
     from src.subtitles.pak import pak
     files = {k: (i, v) for i, (k, v) in enumerate(pak(archive))}
     refs, lines = {}, {}
@@ -50,6 +62,8 @@ def scripts(archive):
                 key = name, a[i-4]
                 assert key not in lines
                 lines[key] = a[i-1], parts[a[i-7]]
+                if fields is not None:
+                    fields[key] = a[i-7]
     return lines, refs
 
 
@@ -65,7 +79,7 @@ def adapt(key, tags):
     return tags
 
 
-def subtitles():
+def subtitles(expected):
     from src.installer import recipe as mod
     src = BASELINE.read_bytes()
     assert mod.sha(src) == ROUND2_SHA, '请先构建精修版第二轮 AI 精校数据'
@@ -74,7 +88,8 @@ def subtitles():
     assert len(src) == start + size
     reviewed = {(name.rstrip(b'\0').decode(), n): start+offset
                 for name, n, offset in struct.iter_unpack('<16sII', src[8:start])}
-    cn, cn_refs = scripts('ck-gal')
+    fields = {}
+    cn, cn_refs = scripts('ck-gal', fields)
     jp, jp_refs = scripts('script')
     assert jp.keys() == cn.keys()
     # LF3 consists of developer test strings with no published review counterpart.
@@ -108,21 +123,25 @@ def subtitles():
         blob += a+b'\0'+labels+b'\0'+b+b'\0'
     assert changed == {('2030', 172), *(('5002', i) for i in (29, 30, 31, 32, 48))}
     data = struct.pack('<II', COUNT, len(blob)) + index + blob
-    assert mod.sha(data) == DATA_SHA
+    assert mod.sha(data) == expected
     print('CK-GAL subtitle data', mod.sha(data), flush=True)
     (BUILD/'WA2Text.dat').write_bytes(data)
-    mod.write_recipe(data, rows, cn_refs, jp_refs, WORK/'recipe.gz', COUNT)
+    mod.write_recipe(data, rows, cn_refs, jp_refs, WORK/'recipe.gz', COUNT, cn_fields=fields)
 
 
 def check(folder):
+    try:
+        hashes, _ = variant(folder)
+    except (OSError, ValueError) as e:
+        sys.exit(str(e))
     exe = folder/GAME
     if exe.is_file() and hashlib.sha256(exe.read_bytes()).hexdigest() == MOD_SHA:
         exe = folder/BACKUP
-    for name, expected in HASHES.items():
+    for name, expected in hashes.items():
         path = exe if name == GAME else folder/name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             sys.exit('CK-GAL 旧版文件不匹配或缺少 '+name)
-    print('CK-GAL inputs verified')
+    print('已核对 CK-GAL', '电弧之雨修正版' if hashes['ck-gal.pak']==REVISION_SHA else '原版汉化')
 
 
 def require_baseline():
@@ -149,7 +168,7 @@ def build(folder, refined=None, *, package_only=False, subtitles_only=False):
     assert hashlib.sha256(modified).hexdigest() == MOD_SHA
     print('CK-GAL executable', MOD_SHA, flush=True)
     (BUILD/'WA2-Learn.exe').write_bytes(modified)
-    subtitles()
+    subtitles(variant(folder)[1])
     prepare_profile('ckgal', original)
     if subtitles_only:
         return

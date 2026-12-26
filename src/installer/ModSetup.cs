@@ -8,6 +8,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
 
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyProduct("WA2 Learning MOD")]
+
 internal sealed class ModSetup
 {
     const string Title = "WA2 Learning MOD";
@@ -15,6 +18,7 @@ internal sealed class ModSetup
     const string Data = "WA2Text.dat", Dll = "WA2Text.dll";
     string Game, Chinese, Japanese, Edition, Prefix, Files;
     string OriginalHash, InstalledHash, DataHash, DllHash;
+    string RevisionHash = null, RevisionDataHash = null, selectedChineseHash;
     string[] PreviousDllHashes;
     int Count;
     Func<byte[],byte[]> Patch;
@@ -42,7 +46,18 @@ internal sealed class ModSetup
         Require(File.Exists(path), "缺少 " + name + "。请把安装器放在 " + Game + " 同一目录。");
         Require((File.GetAttributes(path) & FileAttributes.ReparsePoint) == 0, "请使用本地普通文件 " + name);
         byte[] bytes = File.ReadAllBytes(path);
-        Require(Digest(bytes) == expected, name + " 版本不匹配或已被其他补丁修改。操作已停止。");
+        string actual = Digest(bytes);
+        if (name == Chinese && RevisionHash != null) {
+            Require(selectedChineseHash == null || actual == selectedChineseHash,
+                    "确认期间中文剧本发生了变化，请重新运行安装器。");
+            if (actual == RevisionHash) {
+                expected = RevisionHash;
+                Edition = "CK-GAL 旧版汉化 · 电弧之雨修正版";
+                DataHash = RevisionDataHash;
+            }
+            selectedChineseHash = actual;
+        }
+        Require(actual == expected, name + " 版本不匹配或已被其他补丁修改。操作已停止。");
         return bytes;
     }
     byte[] MakeGame(byte[] exe) {
@@ -88,10 +103,24 @@ internal sealed class ModSetup
             Require(dest == text.Length, "本地脚本解压失败。");
             return text;
         }
-        public byte[] Line(BinaryReader recipe, byte[] previous) {
-            int id = recipe.ReadUInt16(), start = recipe.ReadInt32(), length = recipe.ReadUInt16();
+        readonly Dictionary<int, List<int>> fields = new Dictionary<int, List<int>>();
+        public byte[] Line(BinaryReader recipe, byte[] previous, bool byField = false) {
+            int id = recipe.ReadUInt16(), start = recipe.ReadInt32(), length;
             byte[] entry;
             if (!entries.TryGetValue(id, out entry)) entries.Add(id, entry = Extract(id));
+            if (byField) {
+                List<int> offsets;
+                if (!fields.TryGetValue(id, out offsets)) {
+                    offsets = new List<int> { 0 };
+                    for (int i=0; i<entry.Length; i++)
+                        if (entry[i] == 44) offsets.Add(i+1);
+                    offsets.Add(entry.Length+1);
+                    fields.Add(id, offsets);
+                }
+                Require(start >= 0 && start < offsets.Count-1, "中文台词索引超出范围。");
+                length = offsets[start+1] - offsets[start] - 1;
+                start = offsets[start];
+            } else length = recipe.ReadUInt16();
             int offset = previous == null ? 0 : previous.Length + 2;
             byte[] line = new byte[offset + length];
             if (previous != null) {
@@ -111,9 +140,10 @@ internal sealed class ModSetup
         using (var r = new BinaryReader(new GZipStream(Resource("recipe"), CompressionMode.Decompress)))
         using (var output = new MemoryStream())
         using (var w = new BinaryWriter(output)) {
-            Require(Encoding.ASCII.GetString(r.ReadBytes(4)) == "WA2R", "注音索引格式有误。");
+            bool byField = RevisionHash != null;
+            Require(Encoding.ASCII.GetString(r.ReadBytes(4)) == (byField ? "WA2F" : "WA2R"), "注音索引格式有误。");
             int count = r.ReadInt32(), size = r.ReadInt32();
-            Require(count == Count && size > 0 && size < 24000000, "注音索引长度有误。");
+            Require(count == Count && (byField ? size == 0 : size > 0 && size < 24000000), "注音索引长度有误。");
             byte[][] readings = new byte[r.ReadUInt16()][];
             for (int i=0; i<readings.Length; i++) readings[i] = r.ReadBytes(r.ReadByte());
             int header = 8 + 24*count;
@@ -129,7 +159,7 @@ internal sealed class ModSetup
                 w.Write(body - header);
                 output.Position = body;
                 bool append = r.ReadBoolean();
-                chinese = cn.Line(r, append ? chinese : null);
+                chinese = cn.Line(r, append ? chinese : null, byField);
                 japanese = jp.Line(r, append ? japanese : null);
                 w.Write(chinese); w.Write((byte)0);
                 byte op;
@@ -146,6 +176,12 @@ internal sealed class ModSetup
                     }
                 }
                 w.Write((byte)0); w.Write(japanese); w.Write((byte)0);
+            }
+            if (byField) {
+                size = checked((int)output.Length - header);
+                Require(size > 0 && size < 24000000, "中文剧本长度有误。");
+                output.Position = 4;
+                w.Write(size);
             }
             Require(output.Length == size + header && r.BaseStream.ReadByte() == -1, "重建字幕长度不符。");
             byte[] data = output.ToArray();
@@ -208,7 +244,8 @@ internal sealed class ModSetup
             template = input.ReadToEnd().Replace("\r\n", "\n");
         string text = String.Format(template, Edition, Game + (ck ? " 启动学习版" : " 开始游戏"),
             ck ? "\nWA2.exe 仍会启动原生日文版。要使用 F5 至 F8，请打开 " + Game + "。" : "",
-            Path.GetFileName(Assembly.GetExecutingAssembly().Location), Original);
+            Path.GetFileName(Assembly.GetExecutingAssembly().Location), Original,
+            Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
         return Encoding.UTF8.GetBytes("\uFEFF" + text.Replace("\n", "\r\n"));
     }
     bool SameGuide(byte[] guide) {

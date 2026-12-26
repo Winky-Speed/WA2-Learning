@@ -17,11 +17,15 @@ def profile(edition):
     hashes, game, installed_hash, data_hash, count = edition_info(edition)
     if edition == 'ckgal':
         key, title = 'ck', 'CK-GAL 旧版汉化'
+        revision = f'RevisionHash = "{ck.REVISION_SHA}", RevisionDataHash = "{ck.REVISION_DATA_SHA}",'
+        released = '81ca9ebc75e0c7ca354971097e6734d701a910b35ca9c143668c0f8d58bec9fc'
         cn, jp = 'ck-gal.pak', 'script.pak'
         previous = '0ce09b521492621fcb33ef87edd28cd0e8a62b77e90f46e46e97307736ed040e'
         magpie_preview = 'dc9c9e83c7d16363d0effe0afb98aa22d09f31835cc06b0ca63dba6b20d96e8a'
     else:
         key, title = 'refined', '2026-12-14 汉化精修版'
+        revision = ''
+        released = '30baab6d5df08bba4d5b771532891e88881685f9023c266365e9d57af256625b'
         cn, jp = 'script_cn.pak', 'script_jp.pak'
         previous = '552e5d6da758f1e4d24d5dabdd6f25ab8c30bd310a2a06bff071bd7068519dc8'
         magpie_preview = 'c5e4be2f34cf49da84acf755217c8fc08e10519bc87597d121515417e026ac15'
@@ -32,7 +36,8 @@ def profile(edition):
         Game = "{game}", Chinese = "{cn}", Japanese = "{jp}", Files = @"{files}",
         OriginalHash = "{hashes[game]}", InstalledHash = "{installed_hash}",
         DataHash = "{data_hash}", DllHash = "{renderer['sha256']}",
-        PreviousDllHashes = new string[] {{ "{previous}", "{magpie_preview}" }},
+        {revision}
+        PreviousDllHashes = new string[] {{ "{previous}", "{magpie_preview}", "{released}" }},
         Patch = delegate(byte[] exe) {{
         {edits}
         return exe;

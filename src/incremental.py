@@ -115,7 +115,7 @@ def verify(games, archive, force):
         folder = games[edition]
         args.append(folder)
         hashes, game, *_ = recipe.edition_info(edition)
-        inputs[edition] = hashes
+        inputs[edition] = ck.variant(folder)[0] if edition == 'ckgal' else hashes
         if both:
             # Isolation tests also exercise pre-existing installations.
             backup = game+'.wa2-original'
@@ -137,9 +137,15 @@ def build(games, force=False):
     for edition, adapter in [('refined', refined), ('ckgal', ck)]:
         if edition not in games:
             continue
+        refresh = force
         if edition == 'ckgal':
             ck.require_baseline()
-        component(edition, 'profile', lambda: adapter.build(games[edition], subtitles_only=True), force)
+            # One installer serves both translations, but the local layout and
+            # reconstruction tests must follow the selected Chinese script.
+            database = c.workspace(edition)/'build/WA2Text.dat'
+            if database.is_file() and c.digest(database) != ck.variant(games[edition])[1]:
+                refresh = True
+        component(edition, 'profile', lambda: adapter.build(games[edition], subtitles_only=True), refresh)
         engine(edition, fonts, force)
     if len(games) == 2:
         # Keep the existing additional refined installer from a two-game build.
