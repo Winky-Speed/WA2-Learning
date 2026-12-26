@@ -216,10 +216,15 @@ static void positionLookup(HWND owner){
                      SWP_NOZORDER|SWP_NOACTIVATE);
     }
 }
+#include "magpie.inc"
 static int hitButton(POINT point){
     return PtInRect(&buttons[1],point)?1:PtInRect(&buttons[2],point)?2:0;
 }
 static LRESULT CALLBACK lookupProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
+    if(magpieChanged && msg==magpieChanged){
+        checkScaler(hwnd);
+        return 0;
+    }
     switch(msg){
     case WM_ERASEBKGND:return 1;
     case WM_SIZE:{
@@ -315,10 +320,12 @@ static LRESULT CALLBACK lookupProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         if(((DRAWITEMSTRUCT*)l)->CtlType==ODT_MENU){drawMenuItem((DRAWITEMSTRUCT*)l);return TRUE;}
         break;
     case WM_TIMER:
+        if(w==MAGPIE_TIMER)checkScaler(hwnd);
         if(w==1){KillTimer(hwnd,1);statusText[0]=0;InvalidateRect(hwnd,NULL,FALSE);}
         return 0;
     case WM_CLOSE:DestroyWindow(hwnd);return 0;
     case WM_DESTROY:
+        unwatchScaler(hwnd);
         wantLookup=0;lookup=NULL;editBox=NULL;lookupLanguage=-1;currentLine[0]=0;
         hoverButton=pressedButton=statusText[0]=0;lineSource=NULL;lineTags=NULL;
         clearArt();
@@ -396,5 +403,8 @@ static void updateLookup(const B *cn,const B *annotated,int segment,const Index 
     if(languageChange)clearArt();
     // Restore both the old text footprint and the newly centred viewport.
     RedrawWindow(lookup,NULL,NULL,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN|RDW_UPDATENOW);
-    if(fresh)ShowWindow(lookup,SW_SHOWNOACTIVATE);
+    if(fresh){
+        watchScaler(lookup);
+        ShowWindow(lookup,SW_SHOWNOACTIVATE);
+    }
 }

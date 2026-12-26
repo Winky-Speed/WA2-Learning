@@ -93,7 +93,73 @@ static int testNovelRows(void){
     }
     return 1;
 }
+// Exercise real HWND relationships without Magpie, the game or a visible UI.
+static int testScaling(){
+    HWND owner=CreateWindowExW(WS_EX_TOOLWINDOW,L"STATIC",L"",WS_POPUP,
+        30,220,860,500,NULL,NULL,NULL,NULL);
+    HWND scale=CreateWindowExW(WS_EX_TOOLWINDOW|WS_EX_LAYERED|WS_EX_NOACTIVATE|
+        WS_EX_TRANSPARENT|WS_EX_TOPMOST,L"STATIC",L"",WS_POPUP,
+        0,0,1280,720,NULL,NULL,NULL,NULL);
+    if(!owner || !scale || !SetLayeredWindowAttributes(scale,0,0,LWA_ALPHA))return 40;
+    ShowWindow(scale,SW_SHOWNOACTIVATE);
+    if(!openLookup(owner))return 41;
+    watchScaler(lookup);
+    if(!GetPropW(lookup,L"Magpie.ToolWindow") || !magpieChanged)return 42;
+    RECT before,active,after;
+    GetWindowRect(lookup,&before);
+    SetPropW(scale,L"Magpie.SrcHWND",scale);
+    syncScaler(lookup,scale,owner);
+    if(overlay.scaler || isTopmost(lookup))return 43;
+    SetPropW(scale,L"Magpie.SrcHWND",owner);
+    SetPropW(scale,L"Magpie.Windowed",(HANDLE)1);
+    syncScaler(lookup,scale,owner);
+    if(overlay.scaler || isTopmost(lookup))return 44;
+    RemovePropW(scale,L"Magpie.Windowed");
+    syncScaler(lookup,scale,owner);
+    GetWindowRect(lookup,&active);
+    if(overlay.scaler!=scale || !isTopmost(lookup) || isTopmost(owner) ||
+       scalerAbove(lookup,scale) || active.top>=120)return 45;
+    // Magpie can reclaim the top of the band when the game regains focus.
+    SetWindowPos(scale,HWND_TOP,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);
+    syncScaler(lookup,scale,owner);
+    if(scalerAbove(lookup,scale))return 51;
+    HWND report=CreateWindowExW(WS_EX_TOOLWINDOW,L"STATIC",L"",WS_POPUP,
+        0,0,50,50,lookup,NULL,NULL,NULL);
+    if(!report)return 52;
+    syncScaler(lookup,scale,report);
+    if(!isTopmost(lookup))return 53;
+    DestroyWindow(report);
+    OffsetRect(&active,5,10);
+    SetWindowPos(lookup,NULL,active.left,active.top,0,0,SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE);
+    SetWindowTextW(editBox,L"WA2");
+    SendMessageW(editBox,EM_SETSEL,1,3);
+    syncScaler(lookup,scale,lookup);
+    GetWindowRect(lookup,&after);
+    if(!EqualRect(&active,&after) || !isTopmost(lookup))return 46;
+    syncScaler(lookup,scale,NULL);
+    if(isTopmost(lookup))return 47;
+    syncScaler(lookup,scale,owner);
+    if(!isTopmost(lookup) || SendMessageW(editBox,EM_GETSEL,0,0)!=MAKELONG(1,3))return 48;
+    RemovePropW(scale,L"Magpie.SrcHWND");
+    syncScaler(lookup,scale,owner);
+    GetWindowRect(lookup,&after);
+    if(!EqualRect(&before,&after) || isTopmost(lookup))return 49;
+    SetWindowPos(lookup,HWND_TOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);
+    SetPropW(scale,L"Magpie.SrcHWND",owner);
+    syncScaler(lookup,scale,owner);
+    syncScaler(lookup,NULL,owner);
+    if(!isTopmost(lookup))return 54;
+    syncScaler(lookup,scale,owner);
+    closeLookup();
+    if(overlay.scaler || overlay.raised || isTopmost(owner))return 50;
+    DestroyWindow(scale);
+    DestroyWindow(owner);
+    return 0;
+}
 int main(){
+    int scaling=testScaling();
+    if(scaling)return scaling;
+    puts("F8 Magpie simulation: source, fullscreen, focus, selection, drag and restore passed");
     if(!testNovelRows())return 26;
     puts("15 novel rows, outline/fill alignment and split words verified for kana and romaji");
     WCHAR text[LINE_CHARS];
