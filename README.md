@@ -150,68 +150,41 @@
 
 ## 从源码构建
 
-**玩家使用统一安装器只需一份受支持的游戏。** 以下步骤供开发者生成安装包。只参与注音校对请看[校对指南](proofreading/README.md)。
+**已有 MOD 安装器？** 直接看[安装与还原](#安装wa2-learning-mod)。如果想自己生成安装器，准备好下面几项后只需运行一条命令。
 
-<details>
-<summary>构建统一安装器或单版本安装器</summary>
+### 准备好电脑和游戏
 
-准备 Windows x64、64 位 Python 3.12、Segoe UI Bold 和 Yu Gothic Bold 字体，以及 .NET Framework 的 `csc.exe`。游戏和源码目录应彼此独立。首次运行 [build.cmd](build.cmd) 会创建 `.venv` 并安装[依赖](requirements.txt)，需要联网。
+| 需要准备 | 具体要求 |
+| --- | --- |
+| Windows | 64 位 Windows（x64），用 PowerShell 运行命令。 |
+| Python | 安装 **64 位 Python 3.12**，保留 pip 和 Python 启动器。可在 [Python 官网](https://www.python.org/downloads/release/python-31210/)选择 `Windows installer (64-bit)`。已装好 64 位 3.12 的用户无需重装。 |
+| 系统组件 | 需要 .NET Framework 的 C# 编译器 `csc.exe`，以及 Segoe UI Bold 和 Yu Gothic Bold 两种字体。系统已有就无需另装。 |
+| 项目源码 | 下载并解压整个仓库，找到包含 [build.cmd](build.cmd) 的文件夹。源码和游戏请放在互不嵌套的目录中。 |
+| 游戏文件 | 构建**统一安装器**要同时准备[精修版和 CK-GAL 旧版](#适配的游戏版本)。只有精修版也能生成精修版专用安装器。 |
 
-在仓库根目录打开 PowerShell，替换下方游戏路径。两个目录顺序不限。
+首次构建请联网。`build.cmd` 会自动安装 Zig 编译器、日语词典和[其他依赖](requirements.txt)。按下面的步骤构建，无需另装 Git、Visual Studio、CMake 或 Ninja。
+
+### 运行一键构建
+
+打开 `build.cmd` 所在文件夹，在文件资源管理器地址栏输入 `powershell` 并按回车。把下面两个示例路径换成你电脑上**包含 `WA2.exe` 的游戏目录**，保留双引号，运行这一条命令即可。两版的顺序不限。
 
 ```powershell
 .\build.cmd "D:\Games\WA2" "E:\Games\WA2-CK"
 ```
 
-首次构建会核对游戏文件，生成两版字幕和引擎，打包到 `.local\universal\WA2-Learning-Universal.zip`，再用两个临时副本验证安装、还原和版本隔离。测试不会启动游戏或改动传入的游戏目录。
+脚本会自动识别版本、生成字幕、编译、打包，并用临时副本测试安装和还原。整个过程不会启动游戏或改动游戏目录。
 
-| 构建目标 | 传入的目录 | 输出目录 |
-| --- | --- | --- |
-| 统一安装器 | 精修版和 CK-GAL 旧版 | `.local\universal\` |
-| 精修版安装器 | 仅精修版 | `.local\refined\` |
-| CK-GAL 旧版安装器 | 仅 CK-GAL 旧版，且本机已经构建过精修版 | `.local\ckgal\` |
-
-**旧版从零构建需要先生成精修版的第二轮 AI 精校字幕库。** 构建程序按剧本编号和台词编号复用读音，中文译文和日文原文仍取自旧版游戏。只想核对游戏文件时，在命令末尾加 `--check`，单独检查旧版无需精修版数据。
-
-如果经常构建，可以在仓库的 `.local/games.json` 填写本机路径。该文件由 Git 忽略。配置后直接运行 `.\build.cmd` 即可，显式传入路径时优先使用命令行参数。
-
-```json
-{
-  "games": ["D:/Games/WA2", "E:/Games/WA2-CK"]
-}
-```
-
-**日常开发只需运行 `.\build.cmd`。** 每次仍会校验游戏版本。构建日志用「执行」和「复用」标明各步骤。修改 F8 界面会重编受影响的 DLL，修改安装器图标或说明书只会重新打包并验证。字幕数据和已有测试结果符合校验条件时可以复用。
-
-发布前建议运行 `.\build.cmd --full`，强制重建所选版本并重跑测试。没有配置文件时，在命令后加上游戏目录。构建缓存保存在本机的 `.local`，无需提交。
-
-</details>
+看到「已验证」后，按提示打开生成的 ZIP。统一安装包在源码目录下的 **`.local\universal\WA2-Learning-Universal.zip`**，里面是 `WA2-Learning-Setup.exe`。
 
 <details>
-<summary>只编译引擎、准备字幕或重新打包</summary>
+<summary>电脑上只有一版游戏，能自己构建吗？</summary>
 
-普通玩家无需安装开发工具。单独运行 `--engine` 或 `--installer` 时，还需将 CMake 3.20 及以上版本和 Ninja 加到 PATH。
-
-| 开发操作 | 在仓库根目录运行 |
-| --- | --- |
-| 只编译双版本 DLL，无需游戏资源 | `.\build.cmd --engine` |
-| 只编译 CK-GAL 版 DLL | `.\build.cmd --engine --edition ckgal` |
-| 从游戏生成字幕、重建索引和版本信息，不编译 DLL 或安装器 | `.\build.cmd --subtitles "D:\Games\WA2" "E:\Games\WA2-CK"` |
-| 只用已验证的本机组件打包，不读取游戏文件。组件缺失、损坏或过期时停止 | `.\build.cmd --package-only` |
-| 尝试补齐缺失或过期的组件后打包。重新生成字幕时需提供游戏目录 | `.\build.cmd --installer "D:\Games\WA2" "E:\Games\WA2-CK"` |
-
-引擎和打包命令默认面向两版。单独处理一版可加 `--edition refined` 或 `--edition ckgal`。`--subtitles` 按传入的游戏目录选择版本，旧版仍需精修版字幕库。
-
-独立打包需先完成一次默认构建，或分别运行 `--subtitles` 和 `--engine`。这类单独打包命令不会自动运行游戏副本测试，分发前请按[开发指南](AGENTS.md)复测。
+- **只有精修版**可以直接运行 `.\build.cmd "D:\Games\WA2"`，生成 `.local\refined\WA2-Learning-Mod.zip`。
+- **只有 CK-GAL 旧版**时，首次构建还需要精修版生成的注音数据库。没有这份数据就无法从零构建旧版。使用现成的统一安装器游玩旧版只需旧版游戏。
 
 </details>
 
-<details>
-<summary>精修版的备选启动方式</summary>
-
-希望保留原版 `WA2.exe` 时，运行 `.\build.cmd "D:\Games\WA2" --launcher` 额外构建独立启动器。在未安装 MOD 的精修版中，备份旧目录后，把 `.local\refined\WA2-Native` 整个文件夹复制到 `WA2.exe` 旁边，打开 `WA2-Native\WA2-Native.exe`。启动器和 `engine` 必须配套更新。这个目录含有本机游戏资源，请勿分发。
-
-</details>
+以后修改源码，重新运行同一条命令即可。脚本会复用没有变化的部分。想保存游戏路径、只运行 `.\build.cmd`，或了解单独编译和打包的命令，请看[开发指南](AGENTS.md#常用构建命令)。
 
 ## 参与校对与开发
 

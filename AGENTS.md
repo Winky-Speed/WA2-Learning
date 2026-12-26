@@ -52,7 +52,7 @@ python -X utf8 -m unittest discover -s proofreading
 
 ### 本地构建与定位
 
-[构建入口](build.py)的命令和路径配置见[从源码构建](README.md#从源码构建)。两版的工作目录分别为 `.local/refined/work` 和 `.local/ckgal/work`。旧版依赖前者的 `build/WA2Text.dat`，必须通过第二轮 AI 精校数据的 SHA-256 校验。切换到新结构后请用新入口重新构建一次。
+[构建入口](build.py)按[本机路径配置](#常用构建命令)或命令行参数选择版本。两版的工作目录分别为 `.local/refined/work` 和 `.local/ckgal/work`。旧版依赖前者的 `build/WA2Text.dat`，必须通过第二轮 AI 精校数据的 SHA-256 校验。
 
 | 环节 | 代码 | 核查重点 |
 | --- | --- | --- |
@@ -65,7 +65,44 @@ python -X utf8 -m unittest discover -s proofreading
 | 独立启动器 | [launcher](src/launcher/) | 精修版使用 `--launcher` 额外生成，启动器与 engine 必须成套 |
 | 离线验证 | [verify_script.py](tests/verify_script.py)、[layout_test.c](tests/layout_test.c)、[test_mod.py](tests/test_mod.py) | 检查脚本差异、排版跳过和越界、安装与还原 |
 
+### 常用构建命令
+
+初次准备环境和运行命令见[从源码构建](README.md#从源码构建)。脚本通过 `py -3.12` 或 `python` 创建 `.venv`，使用其中的 pip 安装依赖。系统组件缺失时，可在 PowerShell 核对以下文件。三项应当都返回 `True`。
+
+```powershell
+Test-Path "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+Test-Path "$env:SystemRoot\Fonts\segoeuib.ttf"
+Test-Path "$env:SystemRoot\Fonts\YuGothB.ttc"
+```
+
+重复构建时，可在源码目录的 `.local/games.json` 中保存本机路径。Git 会忽略这个文件。示例使用正斜杠，只有精修版时删去第二个路径即可。
+
+```json
+{
+  "games": ["D:/Games/WA2", "E:/Games/WA2-CK"]
+}
+```
+
+配置后运行 `.\build.cmd`。命令行传入的路径优先于配置文件。首次构建也可直接在命令后加游戏路径。日志中的「执行」和「复用」分别表示本次运行和沿用已有结果。
+
+| 任务 | 在仓库根目录运行 |
+| --- | --- |
+| 只检查游戏版本，无需预先生成精修版字幕 | `.\build.cmd --check` |
+| 发布前强制重建并复测 | `.\build.cmd --full` |
+| 已有精修版字幕库时单独构建旧版，输出到 `.local\ckgal\` | `.\build.cmd "E:\Games\WA2-CK"` |
+| 只编译两版 DLL，无需游戏文件 | `.\build.cmd --engine` |
+| 只编译 CK-GAL 版 DLL | `.\build.cmd --engine --edition ckgal` |
+| 只生成字幕、重建索引和版本信息 | `.\build.cmd --subtitles "D:\Games\WA2" "E:\Games\WA2-CK"` |
+| 只用已验证的本机组件打包，组件缺失、损坏或过期时停止 | `.\build.cmd --package-only` |
+| 补齐缺失或过期的组件后打包，重新生成字幕时需要游戏目录 | `.\build.cmd --installer "D:\Games\WA2" "E:\Games\WA2-CK"` |
+
+`--engine` 和 `--installer` 需要在 PATH 中提供 CMake 3.20 或以上版本及 Ninja。这两个选项和 `--package-only` 默认面向两版，可加 `--edition refined` 或 `--edition ckgal` 选择单版。`--subtitles` 按游戏目录选择版本。首次使用 `--package-only` 前，先完成默认构建，或分别运行 `--subtitles` 和 `--engine`。
+
+**精修版独立启动器**仅用于保留原版入口的本地测试。运行 `.\build.cmd "D:\Games\WA2" --launcher`，将生成的 `.local\refined\WA2-Native` 整个文件夹复制到未安装 MOD 的精修版游戏根目录，打开 `WA2-Native\WA2-Native.exe`。启动器和 `engine` 必须配套更新。目录中包含本机游戏资源，请勿分发。
+
 `--pilot` 额外导出 A、B 试校包。`--baseline` 仅复现精修前的第一阶段和独立启动器，会覆盖精修版工作目录内的字幕库，之后应重新构建精修版。原有 [build_ck.py](build_ck.py) 命令保留，用 `--refined` 可组合此前构建的精修版与旧版，`--package-only` 复用已有组件。
+
+### 组件校验与测试
 
 独立构建时，[引擎目标](cmake/Engine.cmake)将字形、DLL、快捷键和排版测试分开。[打包目标](cmake/Installer.cmake)只读已准备的组件。`build.py --installer` 可先补齐缺失的组件。`build.py --package-only` 不读取游戏，不使用 CMake，也不会自动重建组件。
 
