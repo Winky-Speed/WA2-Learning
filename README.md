@@ -18,7 +18,7 @@
 
 **[下载最新版统一安装器 WA2-Learning-Setup.exe](https://github.com/Winky-Speed/WA2-Learning/releases/latest/download/WA2-Learning-Setup.exe)** · [查看版本说明和 SHA-256 校验值](https://github.com/Winky-Speed/WA2-Learning/releases/latest)
 
-两个版本共用一个安装器。下载后即可离线安装，无需 Python 或 Magpie。想自己生成安装器，请看[从源码构建](#从源码构建)。
+两个版本共用一个安装器，下载后即可离线安装。想自己生成安装器，请看[从源码构建](#从源码构建)。
 
 ### 适配的游戏版本
 
