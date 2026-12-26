@@ -7,7 +7,7 @@ if(NOT Python3_EXECUTABLE)
   find_package(Python3 3.12 REQUIRED COMPONENTS Interpreter)
 endif()
 
-# Explicit targets for now. The existing build.py remains the full build.
+# Explicit component targets. build.py manages the default incremental build.
 set(wa2_python "${Python3_EXECUTABLE}" -B -X utf8 -m)
 include(cmake/Engine.cmake)
 include(cmake/Installer.cmake)

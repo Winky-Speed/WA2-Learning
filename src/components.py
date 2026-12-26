@@ -1,7 +1,10 @@
 """Component files shared by the Python and CMake entry points."""
 import hashlib
+from importlib import metadata
 import json
+import os
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
@@ -23,8 +26,9 @@ def digest(path):
 def inputs(edition, kind):
     # Detect a stale hand-off. No timestamps or machine-specific absolute paths.
     if kind == 'renderer':
-        paths = [SRC/'engine/compiler.py', SRC/'subtitles/latin.py', SRC/'engine/text.c',
-                 *(SRC/'engine').glob('*.inc'), *(SRC/'lookup').glob('*.inc')]
+        paths = [SRC/'engine/compiler.py', SRC/'subtitles/latin.py',
+                 *(p for part in ('engine', 'lookup') for p in (SRC/part).iterdir()
+                   if p.suffix in ('.inc', '.c', '.h'))]
         if edition == 'ckgal':
             paths.append(SRC/'editions/ckgal/ckgal.inc')
     elif kind == 'profile':
@@ -39,6 +43,30 @@ def inputs(edition, kind):
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}
 
 
+def toolchain(kind):
+    """Compare the generating environment only when rebuilding is possible.
+
+    Offline packaging deliberately requires neither Zig nor the dictionaries.
+    """
+    tools = {'python': sys.version}
+    for line in (ROOT/'requirements.txt').read_text('utf8').splitlines():
+        name, sep, pin = line.partition('==')
+        if not sep or (name in ('Pillow', 'ziglang')) != (kind == 'renderer'):
+            continue
+        try:
+            version = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            version = None
+        tools[name] = [pin, version]
+    if kind == 'renderer':
+        for font in ('segoeuib.ttf', 'YuGothB.ttc'):
+            path = Path(os.environ.get('SystemRoot', ''))/'Fonts'/font
+            tools[font] = digest(path) if path.is_file() else None
+    else:
+        tools['verify_script'] = digest(ROOT/'tests/verify_script.py')
+    return tools
+
+
 def checksum(meta):
     return hashlib.sha256(json.dumps(meta, sort_keys=True).encode()).hexdigest()
 
@@ -46,7 +74,7 @@ def checksum(meta):
 def record(edition, kind, artifact, **extra):
     folder = workspace(edition)
     path = folder / (kind + '.json')
-    meta = dict(schema=1, edition=edition, inputs=inputs(edition, kind),
+    meta = dict(schema=1, edition=edition, inputs=inputs(edition, kind), tools=toolchain(kind),
                 sha256=digest(folder / artifact), **extra)
     meta['checksum'] = checksum(meta)
     tmp = path.with_suffix('.json.tmp')

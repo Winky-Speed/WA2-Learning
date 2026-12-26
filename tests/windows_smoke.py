@@ -6,9 +6,12 @@ import struct
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
+import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.engine.compiler import ROOT, SRC, compile_engine
+from src import components, incremental
 from src.installer.package import package_installer
 from src.installer.recipe import sha, write_recipe
 
@@ -44,7 +47,24 @@ def fixture(folder, key):
 
 def test_installer(root):
     hosts = [root/'refined', root/'ck']
-    package_installer(root, [fixture(f, f.name) for f in hosts])
+    profiles = [fixture(f, f.name) for f in hosts]
+    archive = root/'WA2-Learning-Mod.zip'
+    exe = root/'WA2-Learning-Setup.exe'
+
+    def build():
+        package_installer(root, profiles)
+
+    # Keep synthetic receipts inside this temporary test directory.
+    with patch.object(components, 'LOCAL', root):
+        def cached():
+            return incremental.step('smoke', {}, [exe, archive], build)
+        assert cached()
+        assert not cached()
+        archive.write_bytes(b'truncated')
+        assert cached()
+        assert not cached()
+        with zipfile.ZipFile(archive) as z:
+            assert z.read(exe.name) == exe.read_bytes()
     for folder in hosts:
         setup = folder/'WA2-Learning-Setup.exe'
         shutil.copyfile(root/setup.name, setup)

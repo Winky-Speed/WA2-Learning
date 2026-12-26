@@ -66,16 +66,20 @@ def package_installer(out, profiles, setup_name='WA2-Learning-Setup', zip_name='
     print(package, package.stat().st_size, 'bytes')
 
 
-def pack(edition=None):
+def destination(edition):
     if edition == 'refined':
-        package_installer(work.parent, [profile(edition)])
-    elif edition == 'ckgal':
-        package_installer(ck.WORK.parent, [profile(edition)], ck.SETUP, ck.PACKAGE)
-    elif edition is None:
-        package_installer(ck.UNIVERSAL, [profile(e) for e in EDITIONS],
-                          zip_name=ck.UNIVERSAL_PACKAGE)
-    else:
-        raise ValueError(edition)
+        return work.parent, 'WA2-Learning-Setup', 'WA2-Learning-Mod'
+    if edition == 'ckgal':
+        return ck.WORK.parent, ck.SETUP, ck.PACKAGE
+    if edition is None:
+        return ck.UNIVERSAL, 'WA2-Learning-Setup', ck.UNIVERSAL_PACKAGE
+    raise ValueError(edition)
+
+
+def pack(edition=None):
+    folder, setup, archive = destination(edition)
+    editions = EDITIONS if edition is None else (edition,)
+    package_installer(folder, [profile(e) for e in editions], setup, archive)
 
 
 if __name__ == '__main__':

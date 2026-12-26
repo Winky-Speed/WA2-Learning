@@ -41,7 +41,7 @@ class BuildTest(unittest.TestCase):
               patch.object(build.ck, 'check') as second,
               patch.object(build.refined, 'build') as make_refined,
               patch.object(build.ck, 'build') as make_ck,
-              patch.object(build.subprocess, 'run') as verify):
+              patch('src.incremental.build') as incremental):
             build.main(['--check'])
             first.assert_called_once_with(self.refined)
             second.assert_called_once_with(self.ck)
@@ -49,12 +49,16 @@ class BuildTest(unittest.TestCase):
             make_ck.assert_not_called()
             build.main(['--ckgal', str(self.ck)])
             make_refined.assert_not_called()
-            make_ck.assert_called_once_with(self.ck, None)
-            verify.assert_not_called()
+            make_ck.assert_not_called()
+            incremental.assert_called_once_with({'ckgal': self.ck}, force=False)
             build.main([])
-            make_refined.assert_called_once_with(self.refined, baseline=False, pilot=False, launcher=False)
-            make_ck.assert_called_with(self.ck, self.refined)
-            self.assertIn('--universal', verify.call_args.args[0])
+            games = {'ckgal': self.ck, 'refined': self.refined}
+            incremental.assert_called_with(games, force=False)
+            build.main(['--full'])
+            incremental.assert_called_with(games, force=True)
+            build.main([str(self.refined), '--launcher'])
+            make_refined.assert_called_once_with(self.refined, baseline=False, pilot=False, launcher=True)
+            self.assertEqual(incremental.call_count, 3)
         config.write_text('{"games":[]}', encoding='utf8')
         with self.assertRaises(ValueError):
             build.configured_games(config)

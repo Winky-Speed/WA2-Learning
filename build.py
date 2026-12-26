@@ -77,7 +77,7 @@ def installer(args, parser):
             pack(args.edition)
         return
 
-    # Only the explicit installer entry point can fill missing components.
+    # Standalone packaging can run without complete game workspaces.
     cmake_target('installer', args.edition, check=True)
     missing_data, missing_engine = [], []
     for edition in editions:
@@ -117,6 +117,7 @@ def main(argv=None):
     parser.add_argument('--baseline', action='store_true', help='reproduce the pre-review refined build')
     parser.add_argument('--pilot', action='store_true', help='also export the private A/B assignments')
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--full', action='store_true', help='rebuild all selected components and repeat verification')
     modes.add_argument('--engine', action='store_true', help='build only the renderer DLLs without game files')
     modes.add_argument('--subtitles', action='store_true', help='prepare subtitle data and edition profiles only')
     modes.add_argument('--installer', action='store_true', help='prepare missing components and package the installer')
@@ -143,6 +144,10 @@ def main(argv=None):
         return
     if args.subtitles:
         return prepare_subtitles(selected)
+    if not (args.launcher or args.baseline or args.pilot):
+        from src import incremental
+        return incremental.build(selected, force=args.full)
+    # Legacy exports need additional intermediates. Always regenerate those.
     first, second = selected.get('refined'), selected.get('ckgal')
     if first:
         refined.build(first, baseline=args.baseline, pilot=args.pilot,

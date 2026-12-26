@@ -71,7 +71,9 @@ python -X utf8 -m unittest discover -s proofreading
 
 每版的 `work` 目录内，`build/WA2Text.dll` 配套 `renderer.json`，`recipe.gz` 配套 `profile.json`。[组件校验](src/components.py)检查版本、来源和文件摘要。记录只留本机，勿使用他人提供的缓存。可在 `--engine` 后运行 `cmake --build .local/cmake --target test_hotkeys`。`test_layout` 另需先准备好两个版本的字幕库。
 
-双版本完整构建会自动运行隔离测试。独立编译或打包后，请按下列命令复测。最后一条命令验证两个单版安装器相互拒绝混装，需先分别构建两个单版。测试在临时目录逐字节核对生成物和备份。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。
+[默认构建](src/incremental.py)先核对游戏文件，再按内容摘要判断字形、字幕、引擎、测试和安装器能否复用。更换字体、编译器或词典版本也会触发相应步骤。组件记录在各版 `work` 下，其他步骤的成功记录在 `.local/state`。新增输入时同步更新对应的依赖列表和[增量测试](tests/test_incremental.py)。`--full` 强制重跑所选版本全部步骤。`--launcher`、`--pilot`、`--baseline` 保留原有的完整导出流程。
+
+双版本默认构建会在统一安装包、验证脚本或已有安装状态变化时运行隔离测试。独立编译或打包后，请按下列命令复测。最后一条命令验证两个单版安装器相互拒绝混装，需先分别构建两个单版。测试在临时目录逐字节核对生成物和备份。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。
 
 ```powershell
 python -X utf8 -m unittest discover -s tests

@@ -195,13 +195,16 @@ if __name__ == '__main__':
     parser.add_argument('refined', type=Path)
     parser.add_argument('ck', type=Path, nargs='?')
     parser.add_argument('--universal', action='store_true')
+    parser.add_argument('--ck-only', action='store_true', help='test only the CK-GAL installer')
     args = parser.parse_args()
     if not __debug__:
         parser.error('tests require Python assertions')
     if args.universal and not args.ck:
         parser.error('--universal requires both game directories')
+    if args.ck_only and args.ck:
+        parser.error('--ck-only takes just the CK-GAL game directory')
     cross = args.ck is not None and not args.universal
-    test(args.refined, cross=cross, universal=args.universal)
+    test(args.refined, ck=args.ck_only, cross=cross, universal=args.universal)
     if args.ck:
         test(args.ck, ck=True, cross=cross, universal=args.universal)
     if args.universal:

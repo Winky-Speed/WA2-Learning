@@ -16,7 +16,9 @@ def compile_engine(work, *, ckgal=False, smoke=False, target='all'):
     build = work / 'build'
     build.mkdir(parents=True, exist_ok=True)
     zig = Path(ziglang.__file__).with_name('zig.exe')
-    env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(ROOT/'.local/cache'),
+    # Zig needs writable scratch space even when its persistent cache is empty.
+    temp = str(work.resolve())
+    env = dict(os.environ, TEMP=temp, TMP=temp, ZIG_GLOBAL_CACHE_DIR=str(ROOT/'.local/cache'),
                ZIG_LOCAL_CACHE_DIR=str(work/'zig-local'))
     cc = [zig, 'cc', '-target', 'x86-windows-gnu', '-O2', '-s', '-fno-strict-aliasing',
           '-I', SRC/'engine', '-I', SRC/'lookup', '-I', work]
@@ -41,6 +43,12 @@ def compile_engine(work, *, ckgal=False, smoke=False, target='all'):
             run(work/'layout_test.exe', cwd=build)
 
 
+def make_fonts(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SRC/'subtitles/latin.py', folder/'latin.py')
+    subprocess.run([sys.executable, '-X', 'utf8', folder/'latin.py'], check=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('target', choices=('fonts', 'engine', 'hotkeys', 'layout'))
@@ -48,9 +56,7 @@ def main():
     args = parser.parse_args()
     fonts = LOCAL/'fonts'
     if args.target == 'fonts':
-        fonts.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SRC/'subtitles/latin.py', fonts/'latin.py')
-        subprocess.run([sys.executable, '-X', 'utf8', fonts/'latin.py'], check=True)
+        make_fonts(fonts)
         return
     work = workspace(args.edition)
     work.mkdir(parents=True, exist_ok=True)

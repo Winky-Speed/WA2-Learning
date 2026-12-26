@@ -19,7 +19,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m compileall -q build.py build_ck.py src tools tests
-      - run: python3 -X utf8 -m unittest discover -s tests
+      - name: 验证版本识别、增量构建、损坏恢复和文档链接
+        run: python3 -X utf8 -m unittest discover -v -s tests
 
   windows:
     name: 双版本编译、快捷键与模拟安装还原
@@ -35,4 +36,9 @@ jobs:
         run: |
           $compiler = Get-Content requirements.txt | Where-Object { $_ -match '^ziglang==' }
           python -m pip install --only-binary=:all: $compiler
-      - run: python -X utf8 tests/windows_smoke.py
+      - name: 检查 Windows 路径与增量构建
+        run: python -X utf8 -m unittest discover -v -s tests
+      - name: 通过 CMake 和 Ninja 运行两版快捷键测试
+        run: python -X utf8 -c "import build; build.cmake_target('test_hotkeys')"
+      - name: 验证引擎编译、安装器复用、损坏重建和模拟安装还原
+        run: python -X utf8 tests/windows_smoke.py
