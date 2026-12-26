@@ -157,7 +157,7 @@
 | 需要准备 | 具体要求 |
 | --- | --- |
 | Windows | 64 位 Windows（x64），用 PowerShell 运行命令。 |
-| Python | 安装 **64 位 Python 3.12**，保留 pip 和 Python 启动器。可在 [Python 官网](https://www.python.org/downloads/release/python-31210/)选择 `Windows installer (64-bit)`。已装好 64 位 3.12 的用户无需重装。 |
+| Python | **构建脚本 `build.cmd` 目前只接受 64 位 Python 3.12.x**。其他版本尚未通过完整的构建兼容性验证。已安装 64 位 3.12.x 的用户无需重装。首次安装可在 [Python 官网](https://www.python.org/downloads/release/python-31210/)选择 `Windows installer (64-bit)`，保留 pip 和 Python 启动器。 |
 | 系统组件 | 需要 .NET Framework 的 C# 编译器 `csc.exe`，以及 Segoe UI Bold 和 Yu Gothic Bold 两种字体。系统已有就无需另装。 |
 | 项目源码 | 下载并解压整个仓库，找到包含 [build.cmd](build.cmd) 的文件夹。源码和游戏请放在互不嵌套的目录中。 |
 | 游戏文件 | 构建**统一安装器**要同时准备[精修版和 CK-GAL 旧版](#适配的游戏版本)。只有精修版也能生成精修版专用安装器。 |
