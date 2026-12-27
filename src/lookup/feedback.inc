@@ -3,7 +3,7 @@
 enum { UNSURE, CORRECTION, TRANSLATION };
 typedef struct {
     const Index *source;
-    int start,end,wordStart,wordEnd,locked,segment;
+    int start,end,wordStart,wordEnd,locked,segment,language;
     WCHAR kana[128];
 } Selection;
 
@@ -45,13 +45,17 @@ static void selectionReading(Selection *s,const B *p,const WCHAR *line){
 }
 
 static Selection currentSelection(void){
-    DWORD a,b;
-    SendMessageW(editBox,EM_GETSEL,(WPARAM)&a,(LPARAM)&b);
-    Selection s={.source=lineSource,.start=(int)a,.end=(int)b,.segment=lineSegment};
-    if(b>wcslen(currentLine)||a>=b){s.start=s.end=0;return s;}
-    if(lookupLanguage==1){
-        s.locked=memchr(lineLocked+a,1,b-a)!=NULL;
-        selectionReading(&s,lineTags,currentLine);
+    LookupPane *pane=&panes[activeLanguage];
+    DWORD a=0,b=0;
+    SendMessageW(pane->box,EM_GETSEL,(WPARAM)&a,(LPARAM)&b);
+    Selection s={.source=lineSource,.segment=lineSegment,.language=activeLanguage};
+    if(!pane->valid || b>(DWORD)(pane->end-pane->start)||a>=b)return s;
+    // Keep feedback offsets relative to the original visible page prefix.
+    s.start=pane->start+(int)a;
+    s.end=pane->start+(int)b;
+    if(activeLanguage){
+        s.locked=memchr(lineLocked+s.start,1,s.end-s.start)!=NULL;
+        selectionReading(&s,lineTags,pane->text);
     }
     return s;
 }
@@ -71,10 +75,11 @@ static WCHAR *quoteText(WCHAR *out,const WCHAR *src,int length){
 }
 
 static int canReport(const Selection *s,int edit){
-    if(!lineValid || s->source!=lineSource || s->start<0 || s->end<=s->start ||
-       s->end>(int)wcslen(currentLine))return 0;
-    if(edit==TRANSLATION)return lookupLanguage==0;
-    return lookupLanguage==1 && s->source && (edit==UNSURE || (edit==CORRECTION && !s->locked));
+    const LookupPane *pane=&panes[activeLanguage];
+    if(s->language!=activeLanguage || !pane->valid || s->source!=lineSource ||
+       s->segment!=lineSegment || s->start<pane->start || s->end<=s->start || s->end>pane->end)return 0;
+    if(edit==TRANSLATION)return activeLanguage==0;
+    return activeLanguage==1 && s->source && (edit==UNSURE || (edit==CORRECTION && !s->locked));
 }
 static int writeFeedback(const Selection *s,int edit,const WCHAR *suggestion){
     int cn=edit==TRANSLATION;
@@ -97,13 +102,14 @@ static int writeFeedback(const Selection *s,int edit,const WCHAR *suggestion){
         location,s->segment,cn?L"translation":edit?L"correction":L"unsure",cn?L"zh":L"ja",
         s->start,s->end,s->locked?L"true":L"false");
     if(n<=0)return 0;
+    const WCHAR *currentLine=panes[s->language].text;
     WCHAR *q=quoteText(json+n,currentLine+s->start,s->end-s->start);
     #define FIELD(key,str,sz) do{const WCHAR name[]=L",\"" key L"\":"; \
         lstrcpyW(q,name);q=quoteText(q+ARRAYSIZE(name)-1,str,sz);}while(0)
     FIELD(L"word",currentLine+s->wordStart,s->wordEnd-s->wordStart);
     FIELD(L"kana",s->kana,lstrlenW(s->kana));
     FIELD(L"suggestion",suggestion,lstrlenW(suggestion));
-    FIELD(L"line",currentLine,lstrlenW(currentLine));
+    FIELD(L"line",currentLine,panes[s->language].end);
     if(cn && s->source){
         const B *tags=verified(s->source,data+s->source->offset);
         WCHAR original[LINE_CHARS];
@@ -144,7 +150,7 @@ static INT_PTR CALLBACK reportProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l){
         SetWindowTextW(hwnd,cn?L"WA2 · 译文报错":r->edit?L"WA2 · 注音纠错":L"WA2 · 标记存疑");
         WCHAR excerpt[200];
         swprintf(excerpt,ARRAYSIZE(excerpt),L"「%.*ls」%ls%ls",min(40,s->end-s->start),
-                 currentLine+s->start,s->end-s->start>40?L"…":L"",s->kana);
+                 panes[s->language].text+s->start,s->end-s->start>40?L"…":L"",s->kana);
         for(WCHAR *p=excerpt;*p;p++)if(*p=='\r'||*p=='\n')*p=' ';
         reportField(hwnd,-1,L"STATIC",excerpt,SS_NOPREFIX|SS_ENDELLIPSIS,16,364,24,18,r->font);
         if(cn){

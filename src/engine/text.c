@@ -109,8 +109,8 @@ static B letterFade[1024];
 static struct { int nominalX,center,top,width; } anchors[1024];
 static float originX,originY;
 static int total,bodyCount,novel;
-static int acceptsKeys(HWND hwnd){
-    return hwnd==GetForegroundWindow() && *(U*)STATE_BASE &&
+static int dialogueActive(void){
+    return *(U*)STATE_BASE &&
            (*(U*)(STATE_BASE+4)==5 || *(B*)DIALOG_VISIBLE);
 }
 #include "hotkeys.inc"
@@ -325,7 +325,10 @@ EXPORT WaBody(Args a){
     if(wantLookup && (!hist || (int)(slot/52-3)==(novel?0:min(4,size)-1))){
         int last=hist && (!novel||age) ? 1024 : max(0,*(int*)(STATE_BASE+0x14)-(phase==3||hist));
         const Index *source=jp?(hist?recent[age]:byId(chapter,id)):NULL;
-        updateLookup(cn,translated?jp:NULL,last,source,novel);
+        // The backlog can omit wait delimiters. Use the matched original
+        // row for aligned bilingual paragraph boundaries, never a guessed ID.
+        const B *lookupCN=settings.bilingual && hist && source && jp?data+source->offset:cn;
+        updateLookup(lookupCN,jp,last,source,novel,translated,hist);
     }
     if(!translated)return ENGINE_TEXT(a);
     int segment=hist&&novel&&!age ? max(0,*(int*)(STATE_BASE+0x14)-1):1024;

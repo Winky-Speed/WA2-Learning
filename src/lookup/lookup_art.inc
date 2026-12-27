@@ -162,12 +162,18 @@ static void buildArt(HDC dc,int width,int height){
     snowflake(src,0,w-hi(29),hi(20),hi(22),opacity);
     snowflake(src,1,w-hi(90),hi(17),hi(34),opacity);
     snowflake(src,2,w-hi(71),hi(70),hi(54),opacity);
-    int cx=hi(27),cy=h/2-hi(10);
-    for(int i=0;i<6;i++){
-        static const Vertex lines[]={{0,0},{0,-10},{0,-5},{-3,-8},{0,-5},{3,-8}};
-        POINT pts[6];
-        project(pts,lines,6,cx,cy,(float)hi(10)/10,i*3.14159265/3,0);
-        strokePath(src,pts,6,hi(2),RGB(172,235,255));
+    if(paired){
+        RECT divider={hi(18),h/2-AA/2,w-hi(51),h/2-AA/2+AA};
+        SetDCBrushColor(src,RGB(56,79,97));FillRect(src,&divider,GetStockObject(DC_BRUSH));
+    }
+    for(int row=0;row<=paired;row++){
+        int cx=hi(27),cy=(paired?(1+2*row)*h/4:h/2)-hi(10);
+        for(int i=0;i<6;i++){
+            static const Vertex lines[]={{0,0},{0,-10},{0,-5},{-3,-8},{0,-5},{3,-8}};
+            POINT pts[6];
+            project(pts,lines,6,cx,cy,(float)hi(10)/10,i*3.14159265/3,0);
+            strokePath(src,pts,6,hi(2),RGB(172,235,255));
+        }
     }
     for(int i=1;i<=2;i++){
         RECT r=buttons[i];r.left*=AA;r.top*=AA;r.right*=AA;r.bottom*=AA;
@@ -181,8 +187,17 @@ static void buildArt(HDC dc,int width,int height){
     StretchBlt(dst,0,0,width,height,src,0,0,w,h,SRCCOPY);
     SetBkMode(dst,TRANSPARENT);SetTextColor(dst,RGB(180,216,234));
     HGDIOBJ prev=SelectObject(dst,badgeFont);
-    RECT tag={0,height/2+px(3),px(54),height};
-    DrawTextW(dst,lookupLanguage==1?L"JP":L"中",-1,&tag,DT_CENTER|DT_SINGLELINE);
+    for(int row=0;row<=paired;row++){
+        int cy=paired?(1+2*row)*height/4:height/2;
+        RECT tag={0,cy+px(3),px(54),height};
+        DrawTextW(dst,(lookupLanguage^row)?L"JP":L"中",-1,&tag,DT_CENTER|DT_SINGLELINE);
+    }
+    if(paired && partCount>1){
+        WCHAR position[24];
+        swprintf(position,ARRAYSIZE(position),L"%d/%d",partIndex+1,partCount);
+        RECT page={width-px(56),height-px(28),width-px(3),height};
+        DrawTextW(dst,position,-1,&page,DT_CENTER|DT_SINGLELINE);
+    }
     SelectObject(dst,prev);
     SelectObject(src,a);SelectObject(dst,b);
     paper=CreatePatternBrush(backdrop);

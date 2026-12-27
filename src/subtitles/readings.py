@@ -80,9 +80,9 @@ def protect(text, spans, changes, key):
 
 
 class ReviewedReadings:
-    def __init__(self, folder):
+    def __init__(self, folder, baseline=BASELINE):
         with gzip.open(folder/'stage1.gz', 'rb') as stream:
-            if hashlib.file_digest(stream, 'sha256').hexdigest() != BASELINE:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != baseline:
                 raise ValueError('第一轮 AI 精校所需的分词基线不匹配')
         self.rows = {}
         self.applied = self.restored = 0

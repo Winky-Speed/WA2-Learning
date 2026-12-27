@@ -2,7 +2,7 @@ add_custom_target(font_assets
   COMMAND ${wa2_python} src.engine.compiler fonts
   WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" VERBATIM)
 
-foreach(edition IN ITEMS refined ckgal)
+foreach(edition IN ITEMS refined ckgal ultimate)
   foreach(step IN ITEMS engine hotkeys layout)
     add_custom_target(${step}_${edition}
       COMMAND ${wa2_python} src.engine.compiler ${step} ${edition}
@@ -13,8 +13,8 @@ foreach(edition IN ITEMS refined ckgal)
 endforeach()
 
 add_custom_target(engine ALL)
-add_dependencies(engine engine_refined engine_ckgal)
+add_dependencies(engine engine_refined engine_ckgal engine_ultimate)
 add_custom_target(test_hotkeys)
-add_dependencies(test_hotkeys hotkeys_refined hotkeys_ckgal)
+add_dependencies(test_hotkeys hotkeys_refined hotkeys_ckgal hotkeys_ultimate)
 add_custom_target(test_layout)
-add_dependencies(test_layout layout_refined layout_ckgal)
+add_dependencies(test_layout layout_refined layout_ckgal layout_ultimate)

@@ -11,7 +11,9 @@ from src.components import EDITIONS, LOCAL, ROOT, SRC, record, workspace
 TESTS = ROOT / 'tests'
 
 
-def compile_engine(work, *, ckgal=False, smoke=False, target='all'):
+def compile_engine(work, *, ckgal=False, ultimate=False, smoke=False, target='all'):
+    if ckgal and ultimate:
+        raise ValueError('不能混用 CK-GAL 和终极整合版的字库')
     import ziglang
     build = work / 'build'
     build.mkdir(parents=True, exist_ok=True)
@@ -24,6 +26,8 @@ def compile_engine(work, *, ckgal=False, smoke=False, target='all'):
           '-I', SRC/'engine', '-I', SRC/'lookup', '-I', work]
     if ckgal:
         cc += ['-DWA2_CKGAL', '-I', SRC/'editions/ckgal']
+    if ultimate:
+        cc += ['-DWA2_ULTIMATE']
     libs = ['-luser32', '-lcomctl32', '-lgdi32']
 
     def run(*cmd, cwd=work):
@@ -31,7 +35,7 @@ def compile_engine(work, *, ckgal=False, smoke=False, target='all'):
 
     if target in ('all', 'engine'):
         run(*cc, '-shared', SRC/'engine/text.c', *libs, '-o', build/'WA2Text.dll')
-        edition = 'ckgal' if ckgal else 'refined'
+        edition = 'ckgal' if ckgal else 'ultimate' if ultimate else 'refined'
         if not smoke and work == workspace(edition):
             record(edition, 'renderer', 'build/WA2Text.dll')
     if target in ('all', 'hotkeys'):
@@ -64,7 +68,7 @@ def main():
         shutil.copyfile(fonts/'latin.h', work/'latin.h')
     if args.target == 'layout' and not (work/'build/WA2Text.dat').is_file():
         parser.error('排版测试需要先生成对应版本的字幕数据库。')
-    compile_engine(work, ckgal=args.edition == 'ckgal', target=args.target)
+    compile_engine(work, ckgal=args.edition == 'ckgal', ultimate=args.edition == 'ultimate', target=args.target)
 
 
 if __name__ == '__main__':

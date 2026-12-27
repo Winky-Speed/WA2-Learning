@@ -79,6 +79,12 @@ static const WCHAR chineseGlyphs[] =
     L"砺罅";
 
 static WCHAR chineseGlyph(unsigned code){
+#ifdef WA2_ULTIMATE
+    // v1.9 changed two groups of slots in fon.pak. Only F8 decodes them.
+    if(code>=0x9bd6 && code<=0x9bed)return L"蜗濒畿龛兹祛鲔昆舀逍沌吏荧雾娄霍芜枫税债鸬鹚勿牧"[code-0x9bd6];
+    if(code>=0x9c5c && code<=0x9c67)return L"馁缥缈蹚埼铠龟捋蛰锃隣誉"[code-0x9c5c];
+    if(code==0x9c4b)return L'勿';
+#endif
 #ifdef WA2_CKGAL
     if(code==0x9bd6)return L'嶷';
 #endif

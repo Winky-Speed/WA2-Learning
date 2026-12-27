@@ -23,7 +23,7 @@ jobs:
         run: python3 -X utf8 -m unittest discover -v -s tests
 
   windows:
-    name: 两套引擎编译、快捷键与三种汉化模拟安装还原
+    name: 三套引擎编译、快捷键与四种汉化模拟安装还原
     needs: check
     runs-on: windows-2022
     timeout-minutes: 15
@@ -38,7 +38,7 @@ jobs:
           python -m pip install --only-binary=:all: $compiler
       - name: 检查 Windows 路径与增量构建
         run: python -X utf8 -m unittest discover -v -s tests
-      - name: 通过 CMake 和 Ninja 运行两版快捷键测试
+      - name: 通过 CMake 和 Ninja 运行三版快捷键测试
         run: python -X utf8 -c "import build; build.cmake_target('test_hotkeys')"
       - name: 验证引擎编译、安装器复用、损坏重建和模拟安装还原
         run: python -X utf8 tests/windows_smoke.py

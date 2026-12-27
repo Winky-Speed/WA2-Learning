@@ -38,7 +38,7 @@ class ComponentTest(unittest.TestCase):
                 self.fixture(key)
             with patch.object(package, 'package_installer') as emit:
                 build.main(['--package-only'])
-                self.assertEqual(len(emit.call_args.args[1]), 2)
+                self.assertEqual(len(emit.call_args.args[1]), 3)
                 build.main(['--package-only', '--edition', 'refined'])
                 self.assertEqual(len(emit.call_args.args[1]), 1)
             build.main(['--installer'])
@@ -71,6 +71,7 @@ class ComponentTest(unittest.TestCase):
 
     def test_only_request_missing_engine(self):
         self.fixture('refined')
+        self.fixture('ultimate')
         ck = self.fixture('ckgal')
         (ck/'build/WA2Text.dll').unlink()
         with (patch.object(build, 'resolve_games', side_effect=AssertionError),

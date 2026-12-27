@@ -9,9 +9,8 @@ import struct
 from src.components import checked, record, workspace
 from src.editions.ckgal import adapter as ck
 from src.editions.refined.version import MOD_SHA, original_exe
-from src.editions.refined.adapter import HASHES, ROUND2_SHA, WORK as work
-
-build = work / 'build'
+from src.editions.refined.adapter import HASHES, ROUND2_SHA
+from src.editions.ultimate import version as ultimate
 mark = re.compile(r'\[([^|]+)\|([^/]+)/([^\]]+)\]')
 
 
@@ -67,9 +66,9 @@ def annotate(out, original, text, readings):
     out.write(b'\0')
 
 
-def make_recipe():
+def make_recipe(work):
     cn, jp = references('cn'), references('jp')
-    data = (build / 'WA2Text.dat').read_bytes()
+    data = (work / 'build/WA2Text.dat').read_bytes()
     rows = json.loads((work / 'raw.json').read_text('utf8'))
     write_recipe(data, rows, cn, jp, work / 'recipe.gz', 76534)
 
@@ -151,6 +150,8 @@ def sha(data):
 
 
 def edition_info(edition):
+    if edition == 'ultimate':
+        return ultimate.HASHES, 'WA2.exe', ultimate.MOD_SHA, ultimate.ROUND2_SHA, 76534
     if edition == 'ckgal':
         return ck.HASHES, ck.GAME, ck.MOD_SHA, ck.DATA_SHA, ck.COUNT
     if edition == 'refined':
@@ -189,5 +190,10 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Build verification requires Python assertions')
     from src.subtitles.pak import g
-    make_recipe()
-    prepare_profile('refined', original_exe(g).read_bytes())
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('edition', nargs='?', default='refined', choices=('refined', 'ultimate'))
+    edition = parser.parse_args().edition
+    make_recipe(workspace(edition))
+    resolve = ultimate.original_exe if edition == 'ultimate' else original_exe
+    prepare_profile(edition, resolve(g).read_bytes())

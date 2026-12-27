@@ -131,15 +131,15 @@ static int testScaling(){
     DestroyWindow(report);
     OffsetRect(&active,5,10);
     SetWindowPos(lookup,NULL,active.left,active.top,0,0,SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE);
-    SetWindowTextW(editBox,L"WA2");
-    SendMessageW(editBox,EM_SETSEL,1,3);
+    SetWindowTextW(panes[0].box,L"WA2");
+    SendMessageW(panes[0].box,EM_SETSEL,1,3);
     syncScaler(lookup,scale,lookup);
     GetWindowRect(lookup,&after);
     if(!EqualRect(&active,&after) || !isTopmost(lookup))return 46;
     syncScaler(lookup,scale,NULL);
     if(isTopmost(lookup))return 47;
     syncScaler(lookup,scale,owner);
-    if(!isTopmost(lookup) || SendMessageW(editBox,EM_GETSEL,0,0)!=MAKELONG(1,3))return 48;
+    if(!isTopmost(lookup) || SendMessageW(panes[0].box,EM_GETSEL,0,0)!=MAKELONG(1,3))return 48;
     RemovePropW(scale,L"Magpie.SrcHWND");
     syncScaler(lookup,scale,owner);
     GetWindowRect(lookup,&after);
@@ -156,13 +156,155 @@ static int testScaling(){
     DestroyWindow(owner);
     return 0;
 }
+static int checkPane(int lang,const WCHAR *expected){
+    WCHAR buf[LINE_CHARS];
+    GetWindowTextW(panes[lang].box,buf,LINE_CHARS);
+    return !wcscmp(buf,expected);
+}
+static int firstRow(HWND box){
+    return (int)SendMessageW(box,EM_GETFIRSTVISIBLELINE,0,0);
+}
+static int testNovelScroll(void){
+    HWND owner=CreateWindowExW(WS_EX_TOOLWINDOW,L"STATIC",L"",WS_POPUP,
+                               30,220,860,500,NULL,NULL,NULL,NULL);
+    if(!owner || !openLookup(owner))return 80;
+    // Exercise the visible EDIT paint path without placing a window on the desktop.
+    SetWindowPos(lookup,NULL,-20000,-20000,0,0,SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE);
+    ShowWindow(lookup,SW_SHOWNOACTIVATE);
+    wantLookup=1;
+    settings.bilingual=0;
+    static const B cn[]="a\\kb\\kc\\kd\\ke\\kf\\kg\\kh\\ki\\kj\\kk\\kl\\km";
+    static const B jp[]="tag\0A\\kB\\kC\\kD\\kE\\kF\\kG\\kH\\kI\\kJ\\kK\\kL\\kM";
+    Index row={.id=13},other={.id=14};
+    for(int lang=0;lang<2;lang++){
+        HWND box=panes[lang].box;
+        updateLookup(cn,jp,0,&row,1,lang,0);
+        if(firstRow(box)!=0)return 81;
+        HBITMAP background=backdrop;
+        HBRUSH brush=paper;
+        updateLookup(cn,jp,8,&row,1,lang,0);
+        int tail=firstRow(box);
+        if(tail<=2 || SendMessageW(box,EM_GETLINECOUNT,0,0)!=9)return 82;
+        updateLookup(cn,jp,9,&row,1,lang,0);
+        if(firstRow(box)!=tail+1)return 83;
+        // Recorded at sentence completion: N, N-1, N. The intermediate
+        // state must not reach the control, even for a single paint.
+        updateLookup(cn,jp,8,&row,1,lang,0);
+        if(visibleSegment!=9 || firstRow(box)!=tail+1 || SendMessageW(box,EM_GETLINECOUNT,0,0)!=10)return 94;
+        updateLookup(cn,jp,9,&row,1,lang,0);
+        scrollPane(lang,WHEEL_DELTA);
+        int back=firstRow(box);
+        if(back!=tail-1)return 84;
+        int pos=(int)SendMessageW(box,EM_LINEINDEX,back,0);
+        SendMessageW(box,EM_SETSEL,pos,pos+1);
+        updateLookup(cn,jp,10,&row,1,lang,0);
+        updateLookup(cn,jp,9,&row,1,lang,0);
+        updateLookup(cn,jp,10,&row,1,lang,0);
+        if(firstRow(box)!=back || SendMessageW(box,EM_GETSEL,0,0)!=MAKELONG(pos,pos+1))return 85;
+        SendMessageW(box,EM_SETSEL,0,0);
+        scrollPane(lang,-8*WHEEL_DELTA);
+        if(firstRow(box)!=tail+2)return 86;
+        updateLookup(cn,jp,11,&row,1,lang,0);
+        if(firstRow(box)!=tail+3)return 87;
+        scrollPane(lang,8*WHEEL_DELTA);
+        updateLookup(cn,jp,12,&row,1,lang,0);
+        if(firstRow(box)!=0)return 88;
+        if(!background || !brush || backdrop!=background || paper!=brush || novelRefresh)return 93;
+        updateLookup(cn,jp,8,&other,1,lang,0);
+        if(firstRow(box)!=tail)return 89;
+        updateLookup(cn,jp,7,&other,1,lang,1);
+        if(visibleSegment!=7)return 95;
+        updateLookup(cn,jp,6,&other,1,lang,0);
+        if(visibleSegment!=6)return 96;
+        updateLookup(cn,jp,5,&row,1,lang,0);
+        if(visibleSegment!=5)return 97;
+        updateLookup(cn,jp,8,&other,0,lang,0);
+        if(firstRow(box)!=0)return 90;
+        // Let the EDIT wrap the text, with no script line breaks. The last
+        // character must actually be inside the viewport after layout.
+        B wrapped[640]="tag";
+        memset(wrapped+4,'W',600);
+        memcpy(wrapped+604,"\\kEND",6);
+        updateLookup(wrapped+4,wrapped,1,&row,1,lang,0);
+        int length=GetWindowTextLengthW(box);
+        LRESULT xy=SendMessageW(box,EM_POSFROMCHAR,length-1,0);
+        RECT client;
+        GetClientRect(box,&client);
+        if(length!=605 || firstRow(box)<=0 || xy==-1 ||
+           GET_Y_LPARAM(xy)<0 || GET_Y_LPARAM(xy)>=client.bottom)return 91;
+        scrollPane(lang,WHEEL_DELTA);
+        updateLookup(wrapped+4,wrapped,0,&row,1,lang,0);
+        Sleep(85);
+        updateLookup(wrapped+4,wrapped,0,&row,1,lang,0);
+        if(GetWindowTextLengthW(box)!=600 || firstRow(box)<=0)return 92;
+    }
+    closeLookup();DestroyWindow(owner);
+    return 0;
+}
+static int testBilingual(void){
+    HWND owner=CreateWindowExW(WS_EX_TOOLWINDOW,L"STATIC",L"",WS_POPUP,
+                               30,220,860,500,NULL,NULL,NULL,NULL);
+    if(!owner || !openLookup(owner))return 60;
+    wantLookup=1;
+    settings.bilingual=1;
+    static const B cn[]="CN1\\k\\n\\kCN2\\kCN3";
+    static const B jp[]="JP1\1\1[J|ka/\x82\xa9]P2\1JP3\0JP1\\k\\n\\k<RJ|xx>P2\\kJP3";
+    Index row={.id=12};
+    updateLookup(cn,jp,2,&row,1,0,0);
+    if(!paired||partCount!=2||lineSegment!=2||!checkPane(0,L"CN2")||!checkPane(1,L"JP2"))return 61;
+    RECT a,b;
+    GetWindowRect(panes[0].box,&a);GetWindowRect(panes[1].box,&b);
+    if(IsRectEmpty(&a)||IsRectEmpty(&b)||a.bottom>b.top)return 62;
+    activatePane(1);
+    SendMessageW(panes[1].box,EM_SETSEL,0,1);
+    Selection sel=currentSelection();
+    if(sel.start!=5 || sel.segment!=2 || !sel.locked || wcscmp(sel.kana,L"か") ||
+       canReport(&sel,CORRECTION)||canReport(&sel,TRANSLATION)||!canReport(&sel,UNSURE))return 63;
+    scrollPane(1,120);
+    if(lineSegment!=0||!checkPane(0,L"CN1")||!checkPane(1,L"JP1")||canReport(&sel,UNSURE))return 64;
+    updateLookup(cn,jp,1,&row,1,0,0);
+    updateLookup(cn,jp,2,&row,1,0,0);
+    if(visibleSegment!=2 || lineSegment!=0 || !checkPane(1,L"JP1"))return 98;
+    updateLookup(cn,jp,2,&row,1,1,0);
+    GetWindowRect(panes[0].box,&a);GetWindowRect(panes[1].box,&b);
+    if(a.top<b.bottom||lineSegment!=0||lookupLanguage!=1)return 65;
+    scrollPane(0,-120);scrollPane(0,-120);
+    if(lineSegment!=2 || !checkPane(0,L"CN2")||!checkPane(1,L"JP2"))return 66;
+    activatePane(0);
+    SendMessageW(panes[0].box,EM_SETSEL,0,2);
+    sel=currentSelection();
+    if(sel.start!=5||!canReport(&sel,TRANSLATION)||canReport(&sel,UNSURE))return 67;
+    updateLookup(cn,jp,3,&row,1,1,0);
+    if(!checkPane(0,L"CN3")||!checkPane(1,L"JP3"))return 68;
+    updateLookup(cn,jp,2,&row,0,0,0);
+    if(partCount||!checkPane(0,L"CN1\r\nCN2")||!checkPane(1,L"JP1\r\nJP2"))return 69;
+    updateLookup(cn,NULL,0,NULL,0,0,0);
+    if(paired||!checkPane(0,L"CN1")||(GetWindowLongW(panes[1].box,GWL_STYLE)&WS_VISIBLE))return 70;
+    settings.bilingual=0;
+    updateLookup(cn,jp,3,&row,1,1,0);
+    if(paired||!checkPane(1,L"JP1\r\nJP2\r\nJP3"))return 71;
+    closeLookup();DestroyWindow(owner);
+    return 0;
+}
 int main(){
+    int scroll=testNovelScroll();
+    if(scroll){printf("Novel scroll failure %d\n",scroll);return scroll;}
+    puts("Single-language novel follow, selection, rewind, resume and page reset passed");
+    int comparison=testBilingual();
+    if(comparison){printf("Bilingual failure %d\n",comparison);return comparison;}
+    puts("F8 order, novel navigation, wait boundaries, locked ruby, feedback offsets and single fallback passed");
     int scaling=testScaling();
     if(scaling)return scaling;
     puts("F8 Magpie simulation: source, fullscreen, focus, selection, drag and restore passed");
     if(!testNovelRows())return 26;
     puts("15 novel rows, outline/fill alignment and split words verified for kana and romaji");
     WCHAR text[LINE_CHARS];
+#ifdef WA2_ULTIMATE
+    if(!copyText(text,(const B*)"\x9b\xd7\x9b\xd8\x9b\xd9\x9b\xea\x9b\xeb\x9c\x4b\x9c\x5c\x9c\x60\x9c\x67",19,0,0)
+       ||wcscmp(text,L"濒畿龛鸬鹚勿馁埼誉"))return 40;
+#else
+    if(chineseGlyph(0x9c67) || chineseGlyph(0x9bd7))return 41;
+#endif
     if(!copyText(text,(const B*)"\x95\xba\x88\xdf\x81\x43\x99\x95\x90\xcf\x88\xa6\x98\xe8\x91\x60\x88\xda\x81\x42",21,0,0)
        ||wcscmp(text,L"终于，还是下起来了。"))return 20;
     if(!copyText(text,(const B*)"<F14<Rabc|xyz>\\n<W10>de>\\kfg",32,1,0)
@@ -227,6 +369,8 @@ int main(){
         }
     }
     printf("%d history rows matched\n",checks);
+    settings.bilingual=1;
+    int pageParts=0;
     for(U i=0;i<count;i++){
         B *cn=data+entries[i].offset;
         B *jp=cn+strlen((const char*)cn)+1;
@@ -238,6 +382,21 @@ int main(){
                wcspbrk(text,L"<>\xfffd")){
                 printf("copy text failed %s %u language %d\n",entries[i].name,entries[i].id,lang);
                 return 25;
+            }
+        }
+        preparePanes(cn,jp,1024,novel,i%2);
+        if(!paired || (novel && !partCount)){
+            printf("Unpaired row %s:%u\n",entries[i].name,entries[i].id);
+            return 72;
+        }
+        if(novel){
+            for(int j=0;j<partCount;j++){
+                int last=parts[j];
+                for(int lang=0;lang<2;lang++){
+                    int len=copyText(text,lang?raw:cn,lang?2048:1024,lang,last);
+                    if(len!=panes[lang].segments.ends[last] || wcsncmp(text,panes[lang].text,len))return 73;
+                }
+                pageParts++;
             }
         }
         if(!decodeLine(text,raw,2048,1,1024,lineLocked))return 30;
@@ -305,5 +464,6 @@ int main(){
     printf("%d regular entries, %d entries with timing controls\n",standard,timed);
     printf("%u Chinese/Japanese lines decoded for F8\n",count*2);
     printf("F8: %d lines with readings, %d lines with protected ruby\n",withTags,withFixed);
+    printf("%d bilingual novel segments verified against visible prefixes\n",pageParts);
     return fail||clipped;
 }

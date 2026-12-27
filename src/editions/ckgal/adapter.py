@@ -152,8 +152,15 @@ def require_baseline():
 def build(folder, refined=None, *, package_only=False, subtitles_only=False):
     from src.installer.package import pack
     from src.installer.recipe import prepare_profile
+
+    def package_legacy():
+        if refined:
+            pack(selected=('refined', 'ckgal'))
+        else:
+            pack('ckgal')
+
     if package_only:
-        pack(None if refined else 'ckgal')
+        package_legacy()
         return
     require_baseline()
     exe = folder/GAME
@@ -175,4 +182,4 @@ def build(folder, refined=None, *, package_only=False, subtitles_only=False):
     shutil.copyfile(SRC/'subtitles/latin.py', WORK/'latin.py')
     subprocess.run([sys.executable, '-X', 'utf8', WORK/'latin.py'], check=True)
     compile_engine(WORK, ckgal=True)
-    pack(None if refined else 'ckgal')
+    package_legacy()

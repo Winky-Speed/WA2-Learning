@@ -27,8 +27,10 @@ class IncrementalTest(unittest.TestCase):
                      'src/editions/refined/version.py', 'src/editions/refined/adapter.py',
                      'src/editions/refined/hashes.json', 'src/editions/ckgal/ckgal.inc',
                      'src/editions/ckgal/adapter.py', 'src/editions/ckgal/hashes.json',
+                     'src/editions/ultimate/version.py', 'src/editions/ultimate/adapter.py',
+                     'src/editions/ultimate/hashes.json',
                      'src/installer/recipe.py', 'src/installer/ModSetup.cs', 'src/installer/package.py',
-                     'src/installer/Guide.txt', 'src/installer/Learning.ico',
+                     'src/installer/Guide.txt', 'src/installer/Learning.ico', 'src/installer/WA2-Learning.ini',
                      'Microsoft.NET/Framework64/v4.0.30319/csc.exe'):
             file = root/name
             file.parent.mkdir(exist_ok=True, parents=True)
@@ -40,7 +42,7 @@ class IncrementalTest(unittest.TestCase):
         self.enterContext(patch.object(inc.ck, 'ROUND2_SHA', recipe.sha(b'refined')))
         self.enterContext(patch.object(recipe, 'edition_info', self.info))
         self.enterContext(patch.object(inc.ck, 'variant', return_value=({}, recipe.sha(b'ckgal'))))
-        for adapter in (inc.ck, inc.refined):
+        for adapter in (inc.ck, inc.refined, inc.ultimate):
             self.enterContext(patch.object(adapter, 'build', self.prepare))
         self.enterContext(patch.object(inc, 'make_fonts', self.fonts))
         self.enterContext(patch.object(inc, 'compile_engine', self.compile))
@@ -49,7 +51,7 @@ class IncrementalTest(unittest.TestCase):
         self.enterContext(patch.object(inc.subprocess, 'run', self.verify))
 
     def info(self, key):
-        game = 'WA2.exe' if key == 'refined' else 'WA2_chs.exe'
+        game = 'WA2_chs.exe' if key == 'ckgal' else 'WA2.exe'
         return {}, game, recipe.sha(b'exe'), recipe.sha(key.encode()), 1
 
     def fonts(self, folder):
@@ -70,9 +72,10 @@ class IncrementalTest(unittest.TestCase):
         c.record(key, 'profile', 'recipe.gz', edits=[200, 1, 10, [[1, 9]]],
                  installed=installed, database=database)
 
-    def compile(self, folder, *, ckgal, target):
+    def compile(self, folder, *, ckgal, ultimate, target):
         key = folder.parent.name
         self.assertEqual(ckgal, key == 'ckgal')
+        self.assertEqual(ultimate, key == 'ultimate')
         self.events.append(key+' '+target)
         if target == 'engine':
             data = c.checksum(c.inputs(key, 'renderer'))
@@ -102,7 +105,8 @@ class IncrementalTest(unittest.TestCase):
         cold = self.run_build()
         self.assertEqual(cold, ['fonts', 'refined data', 'refined engine', 'refined hotkeys',
                                 'refined layout', 'ckgal data', 'ckgal engine', 'ckgal hotkeys',
-                                'ckgal layout', 'refined pack', 'universal pack', 'verify --universal'])
+                                'ckgal layout', 'ultimate data', 'ultimate engine', 'ultimate hotkeys',
+                                'ultimate layout', 'refined pack', 'universal pack', 'verify --universal'])
         (c.SRC/'lookup/ui.inc').touch()
         self.assertEqual(self.run_build(), [])
         self.assertEqual(self.run_build(force=True), cold)
@@ -121,9 +125,9 @@ class IncrementalTest(unittest.TestCase):
         (c.SRC/'installer/Guide.txt').write_bytes(b'guide')
         self.assertEqual(self.run_build(), ['refined pack', 'universal pack'])
         (c.ROOT/'readings/round2.csv').write_bytes(b'reviewed')
-        self.assertEqual(self.run_build(), ['refined data', 'ckgal data'])
+        self.assertEqual(self.run_build(), ['refined data', 'ckgal data', 'ultimate data'])
         (c.ROOT/'tests/layout_test.c').write_bytes(b'layout')
-        self.assertEqual(self.run_build(), ['refined layout', 'ckgal layout'])
+        self.assertEqual(self.run_build(), ['refined layout', 'ckgal layout', 'ultimate layout'])
         (c.ROOT/'tests/test_mod.py').write_bytes(b'installer')
         self.assertEqual(self.run_build(), ['verify --universal'])
 
@@ -135,7 +139,7 @@ class IncrementalTest(unittest.TestCase):
         (c.workspace('ckgal')/'profile.json').write_bytes(b'{')
         self.assertEqual(self.run_build(), ['refined data', 'ckgal data'])
         (c.ROOT/'requirements.txt').write_text('Pillow==1\npefile==2\n', encoding='ascii')
-        self.assertEqual(self.run_build(), ['refined data', 'ckgal data'])
+        self.assertEqual(self.run_build(), ['refined data', 'ckgal data', 'ultimate data'])
         (c.ROOT/'Fonts').mkdir()
         (c.ROOT/'Fonts/YuGothB.ttc').write_bytes(b'changed')
         events = self.run_build()
@@ -163,3 +167,12 @@ class IncrementalTest(unittest.TestCase):
         inc.ck.BASELINE.unlink()
         with self.assertRaises(SystemExit):
             self.run_build()
+
+    def test_ultimate_standalone_and_two_profile_subset(self):
+        self.games.pop('ckgal')
+        self.assertNotIn('ckgal data', self.run_build())
+        (c.SRC/'editions/ultimate/version.py').write_bytes(b'new version')
+        self.assertEqual(self.run_build(), ['ultimate data'])
+        self.games.pop('refined')
+        self.assertIn('ultimate pack', self.run_build())
+        self.assertEqual(self.run_build(), [])

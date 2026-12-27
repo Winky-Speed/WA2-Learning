@@ -48,15 +48,15 @@ python -X utf8 proofreading/progress.py
 python -X utf8 -m unittest discover -s proofreading
 ```
 
-第一条只预览。要在本地刷新统计，先提交结果文件，再运行 `python -X utf8 proofreading/progress.py --write`。[GitHub Actions](.github/workflows/proofreading.yml) 在 PR 中预览，合入主分支后自动写回。[MOD 检查](.github/workflows/mod.yml)验证源码、版本识别和文档链接，在 Windows 上编译两版渲染组件、检查快捷键，用模拟数据测试安装与还原。CI 不接触实际游戏文件，不发布安装包。
+第一条只预览。要在本地刷新统计，先提交结果文件，再运行 `python -X utf8 proofreading/progress.py --write`。[GitHub Actions](.github/workflows/proofreading.yml) 在 PR 中预览，合入主分支后自动写回。[MOD 检查](.github/workflows/mod.yml)验证源码、版本识别和文档链接，在 Windows 上编译三版渲染组件、检查快捷键，用模拟数据测试安装与还原。CI 不接触实际游戏文件，不发布安装包。
 
 ### 本地构建与定位
 
-[构建入口](build.py)按[本机路径配置](#常用构建命令)或命令行参数选择版本。两版的工作目录分别为 `.local/refined/work` 和 `.local/ckgal/work`。旧版依赖前者的 `build/WA2Text.dat`，必须通过第二轮 AI 精校数据的 SHA-256 校验。
+[构建入口](build.py)按[本机路径配置](#常用构建命令)或命令行参数选择版本。精修版、CK-GAL 和终极整合版分别使用 `.local/refined/work`、`.local/ckgal/work` 和 `.local/ultimate/work`。终极整合版可以独立构建。CK-GAL 依赖精修版的 `build/WA2Text.dat`，必须通过第二轮 AI 精校数据的 SHA-256 校验。
 
 | 环节 | 代码 | 核查重点 |
 | --- | --- | --- |
-| 游戏识别 | [精修版](src/editions/refined/adapter.py)、[CK-GAL](src/editions/ckgal/adapter.py) | 初步识别后逐文件核对对应目录的 hashes.json，避免混装 |
+| 游戏识别 | [精修版](src/editions/refined/adapter.py)、[CK-GAL](src/editions/ckgal/adapter.py)、[终极整合版](src/editions/ultimate/adapter.py) | 初步识别后逐文件核对对应目录的 hashes.json，避免混装 |
 | 提取与分词 | [extract.py](src/subtitles/extract.py)、[dual.py](src/subtitles/dual.py)、[phase1.py](src/subtitles/phase1.py) | 中日文本按章节与序号匹配，保留原作标注及续页 |
 | 应用修正 | [readings.py](src/subtitles/readings.py)、[prepare.py](src/subtitles/prepare.py) | 保留脚本字节与等待控制，核对两轮修正与数据库摘要 |
 | MOD 安装与还原 | [字幕重建数据](src/installer/recipe.py)、[安装器打包](src/installer/package.py)、[ModSetup.cs](src/installer/ModSetup.cs)、[Guide.txt](src/installer/Guide.txt) | 压缩包只放安装器。用本地脚本重建字幕，验证还原后文件与安装前一致 |
@@ -77,11 +77,11 @@ Test-Path "$env:SystemRoot\Fonts\segoeuib.ttf"
 Test-Path "$env:SystemRoot\Fonts\YuGothB.ttc"
 ```
 
-重复构建时，可在源码目录的 `.local/games.json` 中保存本机路径。Git 会忽略这个文件。示例使用正斜杠，只有精修版时删去第二个路径即可。
+重复构建时，可在源码目录的 `.local/games.json` 中保存本机路径。Git 会忽略这个文件。示例使用正斜杠，只保留本机要构建的版本即可。
 
 ```json
 {
-  "games": ["D:/Games/WA2", "E:/Games/WA2-CK"]
+  "games": ["D:/Games/WA2", "E:/Games/WA2-CK", "D:/Games/WA2-Ultimate"]
 }
 ```
 
@@ -92,13 +92,13 @@ Test-Path "$env:SystemRoot\Fonts\YuGothB.ttc"
 | 只检查游戏版本，无需预先生成精修版字幕 | `.\build.cmd --check` |
 | 发布前强制重建并复测 | `.\build.cmd --full` |
 | 已有精修版字幕库时单独构建旧版，输出到 `.local\ckgal\` | `.\build.cmd "E:\Games\WA2-CK"` |
-| 只编译两版 DLL，无需游戏文件 | `.\build.cmd --engine` |
+| 只编译三版 DLL，无需游戏文件 | `.\build.cmd --engine` |
 | 只编译 CK-GAL 版 DLL | `.\build.cmd --engine --edition ckgal` |
-| 只生成字幕、重建索引和版本信息 | `.\build.cmd --subtitles "D:\Games\WA2" "E:\Games\WA2-CK"` |
+| 只生成字幕、重建索引和版本信息 | `.\build.cmd --subtitles "D:\Games\WA2" "E:\Games\WA2-CK" "D:\Games\WA2-Ultimate"` |
 | 只用已验证的本机组件打包，组件缺失、损坏或过期时停止 | `.\build.cmd --package-only` |
-| 补齐缺失或过期的组件后打包，重新生成字幕时需要游戏目录 | `.\build.cmd --installer "D:\Games\WA2" "E:\Games\WA2-CK"` |
+| 补齐缺失或过期的组件后打包，重新生成字幕时需要游戏目录 | `.\build.cmd --installer "D:\Games\WA2" "E:\Games\WA2-CK" "D:\Games\WA2-Ultimate"` |
 
-`--engine` 和 `--installer` 需要在 PATH 中提供 CMake 3.20 或以上版本及 Ninja。这两个选项和 `--package-only` 默认面向两版，可加 `--edition refined` 或 `--edition ckgal` 选择单版。`--subtitles` 按游戏目录选择版本。首次使用 `--package-only` 前，先完成默认构建，或分别运行 `--subtitles` 和 `--engine`。
+`--engine` 和 `--installer` 需要在 PATH 中提供 CMake 3.20 或以上版本及 Ninja。这两个选项和 `--package-only` 默认面向三版，可加 `--edition refined`、`--edition ckgal` 或 `--edition ultimate` 选择单版。`--subtitles` 按游戏目录选择版本。首次使用 `--package-only` 前，先完成默认构建，或分别运行 `--subtitles` 和 `--engine`。
 
 **精修版独立启动器**仅用于保留原版入口的本地测试。运行 `.\build.cmd "D:\Games\WA2" --launcher`，将生成的 `.local\refined\WA2-Native` 整个文件夹复制到未安装 MOD 的精修版游戏根目录，打开 `WA2-Native\WA2-Native.exe`。启动器和 `engine` 必须配套更新。目录中包含本机游戏资源，请勿分发。
 
@@ -108,16 +108,16 @@ Test-Path "$env:SystemRoot\Fonts\YuGothB.ttc"
 
 独立构建时，[引擎目标](cmake/Engine.cmake)将字形、DLL、快捷键和排版测试分开。[打包目标](cmake/Installer.cmake)只读已准备的组件。`build.py --installer` 可先补齐缺失的组件。`build.py --package-only` 不读取游戏，不使用 CMake，也不会自动重建组件。
 
-每版的 `work` 目录内，`build/WA2Text.dll` 配套 `renderer.json`，`recipe.gz` 配套 `profile.json`。[组件校验](src/components.py)检查版本、来源和文件摘要。记录只留本机，勿使用他人提供的缓存。可在 `--engine` 后运行 `cmake --build .local/cmake --target test_hotkeys`。`test_layout` 另需先准备好两个版本的字幕库。
+每版的 `work` 目录内，`build/WA2Text.dll` 配套 `renderer.json`，`recipe.gz` 配套 `profile.json`。[组件校验](src/components.py)检查版本、来源和文件摘要。记录只留本机，勿使用他人提供的缓存。可在 `--engine` 后运行 `cmake --build .local/cmake --target test_hotkeys`。`test_layout` 另需先准备好三个版本的字幕库。
 
 [默认构建](src/incremental.py)先核对游戏文件，再按内容摘要判断字形、字幕、引擎、测试和安装器能否复用。更换字体、编译器或词典版本也会触发相应步骤。组件记录在各版 `work` 下，其他步骤的成功记录在 `.local/state`。新增输入时同步更新对应的依赖列表和[增量测试](tests/test_incremental.py)。`--full` 强制重跑所选版本全部步骤。`--launcher`、`--pilot`、`--baseline` 保留原有的完整导出流程。
 
-双版本默认构建会在统一安装包、验证脚本或已有安装状态变化时运行隔离测试。独立编译或打包后，请按下列命令复测。最后一条命令验证两个单版安装器相互拒绝混装，需先分别构建两个单版。测试在临时目录逐字节核对生成物和备份。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。
+多版本默认构建会在统一安装包、验证脚本或已有安装状态变化时运行隔离测试。独立编译或打包后，请按下列命令复测。最后一条命令验证精修版和 CK-GAL 单版安装器相互拒绝混装，需先分别构建这两个单版。测试在临时目录逐字节核对生成物和备份。如输入目录已安装旧 MOD，还会复制其备份和组件验证还原。
 
 ```powershell
 python -X utf8 -m unittest discover -s tests
 python -X utf8 tests/windows_smoke.py
-python -X utf8 tests/test_mod.py "D:\Games\WA2" "E:\Games\WA2-CK" --universal
+python -X utf8 tests/test_mod.py "D:\Games\WA2" "E:\Games\WA2-CK" --ultimate "D:\Games\WA2-Ultimate" --universal
 python -X utf8 tests/test_mod.py "D:\Games\WA2" "E:\Games\WA2-CK"
 ```
 

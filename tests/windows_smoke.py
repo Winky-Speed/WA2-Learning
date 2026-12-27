@@ -23,6 +23,9 @@ def fixture(folder, key):
     cn, jp = ('ck-gal.pak', 'script.pak') if ck else ('script_cn.pak', 'script_jp.pak')
     original, modified = key.encode(), key.encode() + b'!'
     (folder/exe).write_bytes(original)
+    if key == 'ultimate':
+        (folder/'mpdyn.dll').write_bytes(b'fixture')
+        (folder/'mpdyn.ini').write_bytes(b'dynamic=0')
     # One uncompressed record, hand-authored for this test.
     def archive(name, word):
         data = bytes(52) + struct.pack('<II', 60, len(word)) + word
@@ -57,7 +60,7 @@ def fixture(folder, key):
 
 
 def test_installer(root):
-    hosts = [root/'refined', root/'ck']
+    hosts = [root/'refined', root/'ck', root/'ultimate']
     profiles = [fixture(f, f.name) for f in hosts]
     archive = root/'WA2-Learning-Mod.zip'
     exe = root/'WA2-Learning-Setup.exe'
@@ -93,7 +96,10 @@ def test_installer(root):
         assert snapshot() == installed
         target = 'WA2_chs.exe' if folder.name == 'ck' else 'WA2.exe'
         guide = (folder/'WA2-Learning-使用说明.txt').read_text('utf-8-sig')
+        ini = (folder/'WA2-Learning.ini').read_text('utf-8-sig')
+        assert 'Bilingual=false' in ini and 'Language=F5,XButton1' in ini
         assert target in guide and 'Magpie' in guide and 'releases/latest' in guide
+        assert ('动态立绘' in guide) == (folder.name == 'ultimate')
         dll = folder/'WA2Text.dll'
         dll.write_bytes(b'preview-' + (b'ck' if folder.name == 'refined' else b'refined'))
         wrong = snapshot()
@@ -103,6 +109,17 @@ def test_installer(root):
             dll.write_bytes(prefix + folder.name.encode())
             run('verify')
         run('restore')
+        assert snapshot() == initial
+        config = folder/'WA2-Learning.ini'
+        config.write_bytes(b'[Lookup]\nBilingual=true\n[Hotkeys]\nLanguage=F4,XButton1\n')
+        custom = config.read_bytes()
+        run('install')
+        assert config.read_bytes() == custom
+        run('restore')
+        assert snapshot() == initial
+        run('install')
+        config.write_bytes(b';' + b'x'*8192)
+        run('restore-delete-config')
         assert snapshot() == initial
         if folder.name == 'ck':
             cn = folder/'ck-gal.pak'
@@ -139,13 +156,13 @@ if __name__ == '__main__':
     (ROOT/'.local').mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT/'.local') as temp:
         root = Path(temp)
-        for key in ('refined', 'ck'):
+        for key in ('refined', 'ck', 'ultimate'):
             work = root / ('compile-' + key)
             work.mkdir()
             # CI only verifies compilation and hotkeys. Real masks require local Japanese fonts.
             (work/'latin.h').write_text('static const unsigned char latin_fill[1]={0},'
                 'latin_edge[1]={0},advance[128]={0},latin_index[128]={0};\n', encoding='ascii')
-            compile_engine(work, ckgal=key == 'ck', smoke=True)
+            compile_engine(work, ckgal=key == 'ck', ultimate=key == 'ultimate', smoke=True)
         test_installer(root)
         csc = Path(os.environ['SystemRoot'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
         subprocess.run([csc, '/nologo', '/target:winexe', '/codepage:65001',

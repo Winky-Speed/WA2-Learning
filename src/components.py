@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
 LOCAL = ROOT / '.local'
-EDITIONS = ('refined', 'ckgal')
+EDITIONS = ('refined', 'ckgal', 'ultimate')
 
 
 def workspace(edition):
@@ -38,6 +38,8 @@ def inputs(edition, kind):
                  SRC/'editions/refined/hashes.json', SRC/'installer/recipe.py']
         if edition == 'ckgal':
             paths.extend([SRC/'editions/ckgal/adapter.py', SRC/'editions/ckgal/hashes.json'])
+        if edition == 'ultimate':
+            paths.extend(SRC/'editions/ultimate'/name for name in ('adapter.py', 'version.py', 'hashes.json'))
     else:
         raise ValueError(kind)
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}

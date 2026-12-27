@@ -9,6 +9,7 @@ import sys
 
 from src.editions.ckgal import adapter as ck
 from src.editions.refined import adapter as refined
+from src.editions.ultimate import adapter as ultimate
 from src.engine.compiler import ROOT
 from src.components import EDITIONS, LOCAL, checked
 
@@ -45,6 +46,10 @@ def detect(path):
     ) if any((folder / marker).exists() for marker in markers)]
     if len(matches) != 1:
         raise ValueError(f'目录混有两版文件或没有可识别的版本标记 {folder}')
+    if any((folder/name).exists() for name in ('mpdyn.dll','wa2s.dll')):
+        if matches[0] != 'refined' or (folder/'d3d9.dll').exists():
+            raise ValueError(f'终极整合版与其他版本混放 {folder}')
+        return 'ultimate', folder
     return matches[0], folder
 
 
@@ -61,6 +66,8 @@ def prepare_subtitles(selected):
         refined.build(selected['refined'], subtitles_only=True)
     if 'ckgal' in selected:
         ck.build(selected['ckgal'], subtitles_only=True)
+    if 'ultimate' in selected:
+        ultimate.build(selected['ultimate'], subtitles_only=True)
 
 
 def installer(args, parser):
@@ -68,7 +75,7 @@ def installer(args, parser):
     from src.installer.recipe import read_edits
     editions = (args.edition,) if args.edition else EDITIONS
     if args.package_only:
-        if args.games or args.refined or args.ckgal:
+        if args.games or args.refined or args.ckgal or args.ultimate:
             parser.error('--package-only 不读取游戏目录。指定单版请用 --edition。')
         if args.check:
             for edition in editions:
@@ -103,13 +110,18 @@ def installer(args, parser):
     if args.check:
         return
     if missing_engine:
-        cmake_target('engine', None if len(missing_engine) == 2 else missing_engine[0])
+        if len(missing_engine) == len(EDITIONS):
+            cmake_target('engine')
+        else:
+            for edition in missing_engine:
+                cmake_target('engine', edition)
     cmake_target('installer', args.edition)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('games', type=Path, nargs='*', help='one or both game folders')
+    parser.add_argument('games', type=Path, nargs='*', help='one folder per game edition')
+    parser.add_argument('--ultimate', type=Path, help='PC Theatre v1.9 with dynamic portraits')
     parser.add_argument('--refined', type=Path, help='2026-12-14 edition')
     parser.add_argument('--ckgal', type=Path, help='CK-GAL edition')
     parser.add_argument('--check', action='store_true', help='only verify local game inputs')
@@ -129,7 +141,7 @@ def main(argv=None):
     if (args.subtitles or args.installer or args.package_only) and (args.launcher or args.baseline or args.pilot):
         parser.error('独立构建不能与 --launcher、--baseline 或 --pilot 混用。')
     if args.engine:
-        if args.games or args.refined or args.ckgal or args.launcher or args.baseline or args.pilot:
+        if args.games or args.refined or args.ckgal or args.ultimate or args.launcher or args.baseline or args.pilot:
             parser.error('--engine 无需游戏目录。指定单版请用 --edition。')
         return cmake_target('engine', args.edition, args.check)
     if args.installer or args.package_only:
@@ -162,7 +174,7 @@ def main(argv=None):
 def resolve_games(args, parser):
     selected = {}
     paths = [(None, p) for p in args.games]
-    paths.extend((k, getattr(args, k)) for k in ('refined', 'ckgal') if getattr(args, k))
+    paths.extend((k, getattr(args, k)) for k in EDITIONS if getattr(args, k))
     try:
         if not paths:
             if not CONFIG.is_file():
@@ -178,6 +190,10 @@ def resolve_games(args, parser):
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     first, second = selected.get('refined'), selected.get('ckgal')
+    if 'ultimate' in selected:
+        if args.launcher or args.pilot or args.baseline:
+            parser.error('旧启动器及试校导出仅适用于精修版，请单独指定精修版目录。')
+        ultimate.check(selected['ultimate'])
     if args.baseline and second or not first and (args.launcher or args.pilot):
         parser.error('--baseline 仅支持单独构建精修版，--launcher 和 --pilot 需要精修版。')
     if first:

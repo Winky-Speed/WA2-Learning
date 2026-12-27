@@ -44,12 +44,14 @@ def link_renderer(original,expected,calls):
  assert [i.name for i in mod.DIRECTORY_ENTRY_IMPORT[-1].imports]==names
  return bytes(b)
 def exe():
- from version import original_exe
- b=link_renderer(original_exe(g).read_bytes(),'69c7871b6dc38a140a7ed61836ddec6f35d10cfaa3819d0573bcac34dd333bcb',[
+ from version import original_exe,HASHES,MOD_SHA
+ b=link_renderer(original_exe(g).read_bytes(),HASHES['WA2.exe'],[
   (0x447f60,(0x444954,0x4449cd)),(0xc50a00,(0x447f46,)),
   (0x44b1d0,(0x417df0,0x424fb4,0x4257d5)),(0x438b00,(0x441cbe,0x442724))])
+ assert hashlib.sha256(b).hexdigest()==MOD_SHA
  (out/'WA2-Learn.exe').write_bytes(b)
- for f in ('d3d9.dll','d3dx9_43.dll'):shutil.copyfile(g/f,out/f)
+ if 'd3d9.dll' in HASHES:
+  for f in ('d3d9.dll','d3dx9_43.dll'):shutil.copyfile(g/f,out/f)
 def lines(baseline=False):
  blob=bytearray()
  idx=[]
@@ -65,7 +67,8 @@ def lines(baseline=False):
  review=None
  if not baseline:
   from readings import ReviewedReadings
-  review=ReviewedReadings(base)
+  from version import STAGE1_SHA
+  review=ReviewedReadings(base,STAGE1_SHA)
  for line in gzip.open(base/'stage1.gz','rt',encoding='utf8'):
   s,i,c,t=line.rstrip('\n').split('\t')
   cn=bytes.fromhex(c)

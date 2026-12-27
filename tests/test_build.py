@@ -34,6 +34,18 @@ class BuildTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.detect(p)
 
+    def test_ultimate_uses_own_profile(self):
+        (self.refined/'mpdyn.dll').touch()
+        self.assertEqual(build.detect(self.refined/'WA2.exe'), ('ultimate', self.refined))
+        with patch.object(build.ultimate, 'check') as check:
+            build.main(['--check','--ultimate',str(self.refined)])
+            check.assert_called_once_with(self.refined)
+        (self.refined/'d3d9.dll').touch()
+        (self.ck/'wa2s.dll').touch()
+        for mixed in [self.refined, self.ck]:
+            with self.assertRaises(ValueError):
+                build.detect(mixed)
+
     def test_config_and_cli(self):
         config = self.base/'games.json'
         config.write_text('{"games":["CK-GAL","精修 版"]}', encoding='utf-8-sig')
@@ -63,6 +75,14 @@ class BuildTest(unittest.TestCase):
         config.write_text('{"games":[]}', encoding='utf8')
         with self.assertRaises(ValueError):
             build.configured_games(config)
+
+    def test_legacy_packaging_never_requires_ultimate(self):
+        with patch('src.installer.package.pack') as pack:
+            build.ck.build(self.ck, self.refined, package_only=True)
+            pack.assert_called_once_with(selected=('refined', 'ckgal'))
+            pack.reset_mock()
+            build.ck.build(self.ck, package_only=True)
+            pack.assert_called_once_with('ckgal')
 
     def test_translation_hashes_are_separate(self):
         pak = self.ck/'ck-gal.pak'

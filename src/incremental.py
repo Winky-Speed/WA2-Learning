@@ -9,6 +9,7 @@ import sys
 from src import components as c
 from src.editions.ckgal import adapter as ck
 from src.editions.refined import adapter as refined
+from src.editions.ultimate import adapter as ultimate
 from src.engine.compiler import compile_engine, make_fonts
 from src.installer import package, recipe
 
@@ -76,7 +77,7 @@ def engine(edition, fonts, force):
         folder.mkdir(parents=True, exist_ok=True)
         if target != 'hotkeys':
             shutil.copyfile(fonts/'latin.h', folder/'latin.h')
-        compile_engine(folder, ckgal=legacy, target=target)
+        compile_engine(folder, ckgal=legacy, ultimate=edition == 'ultimate', target=target)
 
     component(edition, 'renderer', lambda: compile_target('engine'), force)
     # An independent --engine may have run without tests. No DLL is ever
@@ -89,18 +90,18 @@ def engine(edition, fonts, force):
         step(f'{edition}-{target}', inputs, [], lambda: compile_target(target), force)
 
 
-def installer(edition, force):
+def installer(edition, force, selected=None):
     folder, setup, archive = package.destination(edition)
     outputs = [folder/(setup+'.exe'), folder/(archive+'.zip')]
-    files = ['package.py', 'ModSetup.cs', 'Guide.txt', 'Learning.ico']
+    files = ['package.py', 'ModSetup.cs', 'Guide.txt', 'Learning.ico', 'WA2-Learning.ini']
     deps = {name: c.digest(c.SRC/'installer'/name) for name in files}
     deps['compiler'] = c.digest(Path(os.environ['SystemRoot'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe')
-    for key in (edition,) if edition else c.EDITIONS:
+    for key in (edition,) if edition else selected or c.EDITIONS:
         # Fingerprint the exact C# substitutions and embedded resources.
         code, resources = package.profile(key)
         deps[key] = c.checksum(code)
         deps.update({k: c.digest(v) for k, v in resources.items()})
-    step((edition or 'universal')+'-package', deps, outputs, lambda: package.pack(edition), force)
+    step((edition or 'universal')+'-package', deps, outputs, lambda: package.pack(edition, selected=selected), force)
     return outputs[1]
 
 
@@ -108,24 +109,26 @@ def verify(games, archive, force):
     script = c.ROOT/'tests/test_mod.py'
     inputs = {'script': c.digest(script), 'zip': c.digest(archive)}
     args = [sys.executable, '-X', 'utf8', script]
-    both = len(games) == 2
+    multiple = len(games) > 1
     for edition in c.EDITIONS:
         if edition not in games:
             continue
         folder = games[edition]
+        if edition == 'ultimate':
+            args.append('--ultimate')
         args.append(folder)
         hashes, game, *_ = recipe.edition_info(edition)
         inputs[edition] = ck.variant(folder)[0] if edition == 'ckgal' else hashes
-        if both:
+        if multiple:
             # Isolation tests also exercise pre-existing installations.
             backup = game+'.wa2-original'
             for name in (game, backup, 'WA2Text.dll', 'WA2Text.dat'):
                 p = folder/name
                 inputs[edition+'/'+name] = c.digest(p) if p.is_file() else None
-    if both:
-        args.append('--universal')
-    elif 'ckgal' in games:
+    if 'ckgal' in games and 'refined' not in games:
         args.append('--ck-only')
+    if multiple:
+        args.append('--universal')
     step(archive.parent.name+'-verify', inputs, [], lambda: subprocess.run(args, check=True), force)
 
 
@@ -134,7 +137,7 @@ def build(games, force=False):
     inputs = dict(c.toolchain('renderer'), script=c.digest(c.SRC/'subtitles/latin.py'),
                   generator=c.digest(c.SRC/'engine/compiler.py'))
     step('fonts', inputs, [fonts/'latin.h'], lambda: make_fonts(fonts), force)
-    for edition, adapter in [('refined', refined), ('ckgal', ck)]:
+    for edition, adapter in [('refined', refined), ('ckgal', ck), ('ultimate', ultimate)]:
         if edition not in games:
             continue
         refresh = force
@@ -147,10 +150,11 @@ def build(games, force=False):
                 refresh = True
         component(edition, 'profile', lambda: adapter.build(games[edition], subtitles_only=True), refresh)
         engine(edition, fonts, force)
-    if len(games) == 2:
+    if len(games) > 1:
         # Keep the existing additional refined installer from a two-game build.
-        installer('refined', force)
-        archive = installer(None, force)
+        if 'refined' in games:
+            installer('refined', force)
+        archive = installer(None, force, tuple(k for k in c.EDITIONS if k in games))
     else:
         archive = installer(next(iter(games)), force)
     verify(games, archive, force)
