@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "forms": 2395,
+  "positions": 15786,
+  "tasks": 15796,
+  "protected": 19,
+  "masked": 37,
+  "editions": {
+    "refined": 15786,
+    "ultimate": 15786,
+    "ckgal": 13927
+  },
+  "batches": {
+    "A01": {
+      "forms": 148,
+      "tasks": 971,
+      "sha256": "42f3e2abbbfe78c9380d9b60d263466ffb4c51d7159b432ace1793c645914c36"
+    },
+    "A02": {
+      "forms": 148,
+      "tasks": 1027,
+      "sha256": "3f14672808bbd73bca7b7391a98b540d0386dbee65a9aa65e8c22515b69bbd60"
+    },
+    "A03": {
+      "forms": 152,
+      "tasks": 1006,
+      "sha256": "ce38e6748ab3589b1e15ee13b18819409f9d3c77dfdb3e07763825f3b2938998"
+    },
+    "A04": {
+      "forms": 148,
+      "tasks": 959,
+      "sha256": "3594df3be483de61edb2a7d2bd99fb0a89c864d91cd95b8f29e828cb1451be02"
+    },
+    "B01": {
+      "forms": 146,
+      "tasks": 975,
+      "sha256": "b4f5e85e619b971ac7776789939931fb01d4c225072c2df81ba8450220d9e4ef"
+    },
+    "B02": {
+      "forms": 151,
+      "tasks": 1020,
+      "sha256": "3508d67cd887ac8b72c14793131d853d6f81d63b93dac83de8c546842cd38c26"
+    },
+    "B03": {
+      "forms": 149,
+      "tasks": 945,
+      "sha256": "3e1719cd5ff5ad8477bf6a73c30ce05cfdb3dcddba8994b7c54bb00b921a7aa8"
+    },
+    "B04": {
+      "forms": 155,
+      "tasks": 1004,
+      "sha256": "0bd5f86c6e6005308eddf068979046f755f9b99dd890006ab42ae19de46f7bf8"
+    },
+    "C01": {
+      "forms": 152,
+      "tasks": 1009,
+      "sha256": "5f26523235d49321b6bec2da370bd222c5ae08d48954857822723b98d17b0391"
+    },
+    "C02": {
+      "forms": 153,
+      "tasks": 1005,
+      "sha256": "9426e40bf22a2448ca788b63be141b909a4168e708d3014c7117d4fefee40377"
+    },
+    "C03": {
+      "forms": 151,
+      "tasks": 967,
+      "sha256": "5c797ca45fa23d0d18b03090c0e85a530c665f5a2b9f1577838fb15a447ee83f"
+    },
+    "C04": {
+      "forms": 147,
+      "tasks": 992,
+      "sha256": "be5ed967e90a4dc055daf56a057ad4b5bc7178efa0450fba7fbf01c5878e6be9"
+    },
+    "D01": {
+      "forms": 147,
+      "tasks": 935,
+      "sha256": "3e0a3c97bd4aaf6492fc766bf434ad9220fe5ff99e5a3ee3a9d586688ef089f0"
+    },
+    "D02": {
+      "forms": 150,
+      "tasks": 1008,
+      "sha256": "7a20f31cc6420f9ebb1c0bc4265e79d8baafa828d8dda20ec1c89cff5cfe7a73"
+    },
+    "D03": {
+      "forms": 148,
+      "tasks": 947,
+      "sha256": "38662c6931ba12dc8a34f9b27c6ec64e8bd84518c3d77d44247811996d0d75ee"
+    },
+    "D04": {
+      "forms": 150,
+      "tasks": 1026,
+      "sha256": "bdb0ef6f58afa42837405b09b62f6c4de5829987a1066bd00677e04abf1b0dfc"
+    }
+  },
+  "snapshot": "ae9d3c4352058c3a"
+}

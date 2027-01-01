@@ -28,6 +28,8 @@ stage1-review.json
 !/proofreading/queue/*.jsonl
 !/proofreading/context/*.jsonl
 !/proofreading/round1/archive/*.jsonl
+!/proofreading/katakana/tasks/*.jsonl
+!/proofreading/katakana/results/*/*.jsonl
 /engine/
 /WA2-Native/
 /WA2-Review/

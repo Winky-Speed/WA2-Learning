@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WA2 Learning · 片假名词表</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19304b;--dim:#566d87;--lake:#006779;--line:#d8e3eb;--ice:#e1f4f8}
+body{margin:0;background:#eff4f8;color:var(--ink);font:14px/1.65 "Microsoft YaHei UI",sans-serif}
+header{display:flex;align-items:center;gap:18px;background:#132d46;color:white;padding:19px 3.5%}
+header svg{color:#a6e6fc}
+h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:1px}header small{color:#9fd4e4;letter-spacing:2px;font:11px Consolas,monospace}
+#totals{margin-left:auto;display:flex;gap:34px;color:#bed4e4;font-size:12px}
+#totals b{display:block;font:600 23px "Segoe UI",sans-serif;color:white}
+main{margin:20px 3.5%;display:grid;grid-template-columns:minmax(320px,32%) 1fr;height:calc(100dvh - 139px);min-height:440px;gap:18px}
+aside,article{border-radius:14px;border:1px solid var(--line);background:white;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+nav{padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select{width:100%;min-width:0;background:#f7fafc;padding:9px;border:1px solid #cbdbe5;border-radius:7px;color:var(--ink);font:inherit;font-size:13px}
+input{grid-column:1/-1}button{cursor:pointer;background:white;color:var(--ink);font:inherit;border:0}
+#counter{font-size:12px;display:flex;justify-content:space-between;padding:7px 16px;background:#eef4f7;color:var(--dim)}
+#terms,#examples{overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+#terms button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border-bottom:1px solid #e9eff3;gap:8px}
+#terms b{display:block;font-size:16px;overflow-wrap:anywhere}#terms small{color:var(--dim)}#terms i{font:14px Consolas,monospace}
+#terms button:hover{background:#f1f8fc}#terms .on{background:var(--ice);box-shadow:inset 4px 0 var(--lake);color:var(--lake)}
+section{padding:20px 24px;border-bottom:1px solid var(--line)}
+h2{font-size:27px;word-break:break-all}
+#details{color:var(--dim);margin:6px 0 14px;font-size:13px}
+#edition{width:auto;max-width:100%}#kind{color:var(--lake);font-weight:600;margin-bottom:4px;font-size:13px}
+#pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pages{margin-left:auto;color:var(--dim);font-size:13px}
+#pager button{border:1px solid var(--line);border-radius:7px;padding:6px 10px;color:var(--lake)}
+#pager button:disabled{opacity:.4;cursor:default}
+#note{font-size:12px;color:var(--dim);padding:9px 24px;background:#f5f9fc}
+#examples>div{padding:18px 24px;border-bottom:1px solid var(--line)}
+h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--lake);margin-bottom:12px}
+h3 small{font-weight:400;color:var(--dim)}
+strong{font-weight:500;background:#fff1d6;color:#864709;padding:1px 7px;border-radius:4px}
+p[lang]{white-space:pre-line;overflow-wrap:anywhere;color:#637790;font:14px/1.8 "Yu Gothic Medium","Meiryo",sans-serif}
+p.current{font-size:17px;color:var(--ink);margin:10px 0}
+mark{background:#b9edf0;color:#003943;border-radius:3px;padding:1px 0;font-weight:bold}
+@media(max-width:810px){main{grid-template-columns:1fr;height:auto}aside{height:325px}article{max-height:90vh}#totals{display:none}section{padding:14px}#examples>div{padding:12px}}
+</style>
+<header>
+<svg viewBox="-24 -24 48 48" width="40" height="40" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true">
+<path id="arm" d="M0 0V-21 M-5 -16L0 -11L5 -16 M-5 -9L0 -5L5 -9"/>
+<use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg>
+<div><small>WA2 LEARNING</small><h1>片假名词表</h1></div><div id="totals"></div>
+</header>
+<main>
+<aside><nav>
+<input type="search" id="query" aria-label="查找片假名写法或编号" placeholder="搜索写法或编号，如 ロック">
+<select id="group" aria-label="初筛类别"><option value="">全部类别</option></select>
+<select id="filter" aria-label="筛选条件">
+<option value="all">全部写法</option><option value="poly">建议逐处辨义</option><option value="lock">含原作注音</option>
+<option value="once">仅出现一次</option><option value="new">仅精修及终极版</option><option value="mask">紧邻伏字 ○</option>
+</select></nav>
+<div id="counter"><span id="count"></span><span>出现次数 ↓</span></div><div id="terms"></div>
+</aside>
+<article>
+<section>
+<div id="kind"></div><h2 id="word" lang="ja"></h2><div id="details"></div>
+<div id="pager"><select id="edition" aria-label="查看版本"></select><span id="pages"></span>
+<button id="prev">上一页</button><button id="next">下一页</button></div>
+</section>
+<div id="note">分类仅供初筛，尚未校对原词。前后文取自同章相邻文本，分支处可能不连续。含剧透。</div>
+<div id="examples"></div>
+</article>
+</main>
+<script id="payload" type="application/json"><!--DATA--></script>
+<script>
+const [stats,items]=JSON.parse(document.getElementById('payload').textContent)
+const $=id=>document.getElementById(id), labels={refined:'精修版',ultimate:'终极版',ckgal:'CK 旧版'}
+const num=x=>x.toLocaleString('en-US')
+function add(parent,tag,value){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+for (const [name,n] of [['片假名写法',stats.forms],['去重位置',stats.positions],['含原作注音的位置',stats.locked]]){
+  const el=add($('totals'),'div',name);add(el,'b',num(n))
+}
+for (const [group,n] of Object.entries(stats.groups)) $('group').add(new Option(group+' · '+n,group))
+let active, examples=[], page=0
+function select(btn,item){
+  if(active)active.classList.remove('on')
+  active=btn
+  $('examples').replaceChildren();$('edition').replaceChildren();$('pager').hidden=!btn
+  if(!btn){
+    $('kind').textContent='';$('word').textContent='没有符合条件的写法'
+    $('details').textContent='可以清空搜索框或切换筛选条件。'
+    $('pager').style.display='none';return
+  }
+  $('pager').style.display='flex';btn.classList.add('on')
+  const [m,rows]=item
+  $('kind').textContent=m.group+(m.polysemy?'  ·  建议逐处辨义':'')+'   /   '+m.id
+  $('word').textContent=m.word
+  $('details').textContent=m.hint+'。'+(m.locked?'含原作注音 '+m.locked+' 处，保留原作读音。':'')
+  $('edition').add(new Option('合并三版 · '+m.count,''))
+  for (const [key,n] of Object.entries(m.editions)) $('edition').add(new Option(labels[key]+' · '+n,key))
+  const reload=()=>{
+    const ver=$('edition').value
+    examples=rows.flatMap(r=>r.contexts.filter(c=>!ver||c.versions.includes(ver)).map(c=>[r,c]))
+    if ($('filter').value==='lock')examples.sort((a,b)=>b[0].original.length-a[0].original.length)
+    if ($('filter').value==='mask')examples.sort((a,b)=>Number(b[0].masked)-Number(a[0].masked))
+    page=0;draw()
+  }
+  $('edition').onchange=reload
+  reload()
+}
+function draw(){
+  const list=$('examples'),per=12,start=page*per
+  list.replaceChildren();list.scrollTop=0
+  $('pages').textContent=(start+1)+'–'+Math.min(start+per,examples.length)+' / '+examples.length+' 组语境'
+  $('prev').disabled=!page;$('next').disabled=start+per>=examples.length
+  for(const [r,c] of examples.slice(start,start+per)){
+    const card=add(list,'div',''),head=add(card,'h3',r.chapter+' / '+c.seq)
+    add(head,'small',c.versions.map(v=>labels[v]).join(' · '))
+    if(r.masked)add(head,'strong','紧邻伏字 ○')
+    for(const tag of r.original)add(head,'strong','原作保留　'+tag[2]+'｜'+tag[3])
+    if(c.prev)add(card,'p',c.prev.trim()).lang='ja'
+    const main=add(card,'p',c.text.slice(0,r.start));main.lang='ja';main.className='current'
+    add(main,'mark',r.surface);main.append(c.text.slice(r.end))
+    if(c.next)add(card,'p',c.next.trim()).lang='ja'
+  }
+}
+$('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()}
+function filter(){
+  const query=$('query').value.trim().normalize('NFKC').toUpperCase().replace(/[ぁ-ゖ]/g,x=>String.fromCharCode(x.charCodeAt(0)+96))
+  const group=$('group').value,flag=$('filter').value
+  const shown=items.filter(([m])=>(m.word.includes(query)||m.id.toUpperCase().includes(query))&&(!group||m.group===group)&&
+    ({all:true,poly:m.polysemy,lock:m.locked>0,once:m.count===1,new:!m.editions.ckgal,mask:m.masked>0})[flag])
+  if(query)shown.sort(([a],[b])=>Number(b.word===query)-Number(a.word===query))
+  $('count').textContent=num(shown.length)+' 种写法'
+  const list=$('terms');list.replaceChildren();list.scrollTop=0
+  for(const item of shown){
+    const [m]=item,btn=add(list,'button',''),left=add(btn,'span','')
+    add(left,'b',m.word).lang='ja'
+    add(left,'small',m.group+(m.locked?' · 原作标注':'')+(m.polysemy?' · 辨义':''))
+    add(btn,'i',num(m.count));btn.onclick=()=>select(btn,item)
+  }
+  select(list.firstElementChild,shown[0])
+}
+$('query').oninput=filter;$('group').onchange=filter;$('filter').onchange=filter
+filter()
+</script>
+</html>
