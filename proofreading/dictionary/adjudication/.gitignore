@@ -1,0 +1,5 @@
+__pycache__/
+!tasks/*/*.jsonl
+!results/*/*/*.jsonl
+results/*/*/pending.json
+results/*/*/writing.lock
