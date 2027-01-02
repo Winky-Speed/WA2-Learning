@@ -1,0 +1,250 @@
+{"id":"W-b527bac6f78cd6a1","word":"カクテル","group":"V","answer":"1|含着杯里的配饰樱桃，却喝不完鸡尾酒","reason":"含着杯里的配饰樱桃，却喝不完鸡尾酒","judgments":[{"position":"2016/359/24-28","decision":"1","meaning":"cocktail 鸡尾酒"}]}
+{"id":"W-b532a9f5b197196c","word":"えっと","group":"V","answer":"1|A临编借口先支吾，B久别登台打招呼前稍作停顿","reason":"A临编借口先支吾，B久别登台打招呼前稍作停顿","judgments":[{"position":"2027/67/3-6","decision":"1","meaning":"嗯；那个；呃；额"},{"position":"3012/424/1-4","decision":"1","meaning":"嗯；那个；呃；额"}]}
+{"id":"W-b5392c854725f8dc","word":"無口","group":"V","answer":"1|两人一路沉默到分别时才开口","reason":"两人一路沉默到分别时才开口","judgments":[{"position":"3013/1197/12-14","decision":"1","meaning":"沉默寡言；寡言；不爱说话；沉静"}]}
+{"id":"W-b5509eb9339960e3","word":"離脱","group":"V","answer":"1|回忆初次脱离惯常生活的世界","reason":"回忆初次脱离惯常生活的世界","judgments":[{"position":"3908/297/26-28","decision":"1","meaning":"脱离；退出；分离；分裂"}]}
+{"id":"W-b56f637212694c14","word":"年寄る","group":"V","answer":"P:年寄り臭い|问平常是否老气横秋，年寄り是老人，非变老的动作","reason":"问平常是否老气横秋，年寄り是老人，非变老的动作","judgments":[{"position":"2021/136/10-13","decision":"P:年寄り臭い","phrase":"年寄り臭い"}]}
+{"id":"W-b5745d6f8601a29a","word":"力いっぱい","group":"V","answer":"1|和纱抓住头用尽力气往自己身边按","reason":"和纱抓住头用尽力气往自己身边按","judgments":[{"position":"3901/134/16-21","decision":"1","meaning":"竭尽全力；尽全力；尽力；用尽全身力气"}]}
+{"id":"W-b5a18d43cada029f","word":"校内","group":"V","answer":"1|为外人擅自在校园内走动致歉","reason":"为外人擅自在校园内走动致歉","judgments":[{"position":"2006/176/20-22","decision":"1","meaning":"校内；学校内"}]}
+{"id":"W-b5b6bc12bd48fc7e","word":"ふて腐れる","group":"V","answer":"1|告诫新人赌气便无法成长","reason":"告诫新人赌气便无法成长","judgments":[{"position":"2017/2/4-8","decision":"1","meaning":"变得赌气；变得不负责任（因不满）"}]}
+{"id":"W-b5b9d84abf042453","word":"市井","group":"V","answer":"+民间的、普通的|用普通杂志记者对照名钢琴家，非街道","reason":"用普通杂志记者对照名钢琴家，非街道","judgments":[{"position":"3009/773/0-2","decision":"+民间的、普通的","meaning":"民间的、普通的"}]}
+{"id":"W-b5babdc1b8a0a62d","word":"都落ち","group":"V","answer":"+失势、跌落|从音乐科榜首沦为普通科勉强毕业，并非离京","reason":"从音乐科榜首沦为普通科勉强毕业，并非离京","judgments":[{"position":"2006/108/28-31","decision":"+失势、跌落","meaning":"失势、跌落"}]}
+{"id":"W-b5ec9e9dad8ef682","word":"物置き","group":"V","answer":"1|把堆放许多乐器的私人录音室戏称杂物间","reason":"把堆放许多乐器的私人录音室戏称杂物间","judgments":[{"position":"5002/59/112-115","decision":"1","meaning":"储藏室；杂物间"}]}
+{"id":"W-b66e4ff1c8c8cbe0","word":"学歴","group":"V","answer":"1|谈求职胜出的因素，学历与面试表现并列","reason":"谈求职胜出的因素，学历与面试表现并列","judgments":[{"position":"3001/81/7-9","decision":"1","meaning":"学历；学业经历；学业背景"}]}
+{"id":"W-b66fecf5b5369cdf","word":"ニラ","group":"V","answer":"1|雪菜做的粥里放了白菜和韭菜","reason":"雪菜做的粥里放了白菜和韭菜","judgments":[{"position":"2407/408/17-19","decision":"1","meaning":"韭菜"}]}
+{"id":"W-b6784b42f191667b","word":"繋ぎ合わせる","group":"V","answer":"1|双方嘴唇也贴合在一起","reason":"双方嘴唇也贴合在一起","judgments":[{"position":"2511/432/8-13","decision":"1","meaning":"连接；接合；系结；打结"}]}
+{"id":"W-b68eb8bfadc70a01","word":"上出来","group":"V","answer":"1|调侃这番宏图对他来说已算发挥出色","reason":"调侃这番宏图对他来说已算发挥出色","judgments":[{"position":"3906/585/27-30","decision":"1","meaning":"出色的表现；出色的成绩；巨大的成功"}]}
+{"id":"W-b690f5397a2fc511","word":"カムフラージュ","group":"V","answer":"1|含糊其辞恰能掩饰敏感话题","reason":"含糊其辞恰能掩饰敏感话题","judgments":[{"position":"3907/776/32-39","decision":"1","meaning":"camouflage 掩饰"}]}
+{"id":"W-b6f9e1d6493ebe93","word":"修学旅行","group":"V","answer":"1|与学园祭并提的学生时代集体出游","reason":"与学园祭并提的学生时代集体出游","judgments":[{"position":"2320/160/1-5","decision":"1","meaning":"修学旅行；校外考察旅行；学校游学旅行"}]}
+{"id":"W-b7032c18d210e029","word":"徹底的","group":"V","answer":"1|刚大扫除过，屋里彻底干净了","reason":"刚大扫除过，屋里彻底干净了","judgments":[{"position":"2403/108/21-24","decision":"1","meaning":"彻底的；详尽的；完全的"}]}
+{"id":"W-b714519c27488ef7","word":"急ごしらえ","group":"V","answer":"+匆忙准备的|出行仓促，指旅行包里的行李匆匆收拾好","reason":"出行仓促，指旅行包里的行李匆匆收拾好","judgments":[{"position":"2025/82/16-21","decision":"+匆忙准备的","meaning":"匆忙准备的"}]}
+{"id":"W-b71abfce7e2dfda6","word":"フロア","group":"V","answer":"1|餐厅内与后厨相对的顾客用餐区","reason":"餐厅内与后厨相对的顾客用餐区","judgments":[{"position":"2015/49/33-36","decision":"1","meaning":"floor 餐厅前厅"}]}
+{"id":"W-b736d89e1ba0914d","word":"あり合わせ","group":"V","answer":"1|晚饭照常拿手边现有东西凑合","reason":"晚饭照常拿手边现有东西凑合","judgments":[{"position":"2402/1111/8-13","decision":"1","meaning":"现成的；手头现有的；随时可得的"}]}
+{"id":"W-b739115213ad1c3e","word":"相続税","group":"V","answer":"1|担心继承房屋时付不起巨额遗产税","reason":"担心继承房屋时付不起巨额遗产税","judgments":[{"position":"6004/165/4-7","decision":"1","meaning":"遗产税；继承税"}]}
+{"id":"W-b7594d63bfd70b9a","word":"断言","group":"V","answer":"1|平时说话斩钉截铁，反衬这次答得含糊","reason":"平时说话斩钉截铁，反衬这次答得含糊","judgments":[{"position":"1008_030/217/13-15","decision":"1","meaning":"断言；声言；宣称"}]}
+{"id":"W-b75f13d5fc884b20","word":"凍死","group":"V","answer":"1|和纱睡在户外，被责问是否想冻死","reason":"和纱睡在户外，被责问是否想冻死","judgments":[{"position":"3108/447/13-15","decision":"1","meaning":"冻死；因寒冷而死亡"}]}
+{"id":"W-b77dca45f6833898","word":"あつらえる","group":"V","answer":"1|租来的雪具难像量身定制的那么合身","reason":"租来的雪具难像量身定制的那么合身","judgments":[{"position":"2516/279/14-18","decision":"1","meaning":"订制；定制；下单"}]}
+{"id":"W-b786688d8d5d914e","word":"痛ましい","group":"V","answer":"1|看雪菜自行整理狼狈样子，觉得令人痛心","reason":"看雪菜自行整理狼狈样子，觉得令人痛心","judgments":[{"position":"1010_050/77/2-6","decision":"1","meaning":"令人痛心的；令人伤心的；令人心碎的；悲惨的；可怜的"}]}
+{"id":"W-b78866444d3e1025","word":"アコースティック","group":"V","answer":"1|用原声演奏老歌是辨认乐队的特点","reason":"用原声演奏老歌是辨认乐队的特点","judgments":[{"position":"3007/50/24-32","decision":"1","meaning":"acoustic 原声的"}]}
+{"id":"W-b791d91570ad461b","word":"独り言","group":"V","answer":"1|终于对和纱早先自言自语的话做出回应","reason":"终于对和纱早先自言自语的话做出回应","judgments":[{"position":"3907/723/20-23","decision":"1","meaning":"自言自语；独白；喃喃自语"}]}
+{"id":"W-b7ab7d609fa4c0fd","word":"凍る","group":"V","answer":"1/+僵住|A比喻时间冻结不动，B为忍泪绷住脸部肌肉","reason":"A比喻时间冻结不动，B为忍泪绷住脸部肌肉","judgments":[{"position":"3014/290/6-8","decision":"1","meaning":"冻结；冻住；结冰"},{"position":"1012/319/13-15","decision":"+僵住","meaning":"僵住"}]}
+{"id":"W-b7d04eb805d7c4df","word":"カステラ","group":"V","answer":"1|晚饭前拿出福间屋的长崎蛋糕","reason":"晚饭前拿出福间屋的长崎蛋糕","judgments":[{"position":"1005/964/9-13","decision":"1","meaning":"Castela 长崎蛋糕"}]}
+{"id":"W-b7e25a5bdab18781","word":"サブ","group":"V","answer":"1|安排在中川手下辅助她管店","reason":"安排在中川手下辅助她管店","judgments":[{"position":"2313/673/32-34","decision":"1","meaning":"sub 副手"}]}
+{"id":"W-b7f873c201ffeaed","word":"規模","group":"V","answer":"1|选票快用完，担心非正式比赛办得太大","reason":"选票快用完，担心非正式比赛办得太大","judgments":[{"position":"1008/69/23-25","decision":"1","meaning":"规模；范围；计划；结构"}]}
+{"id":"W-b7fdc82c5131e557","word":"自制","group":"V","answer":"1|惊讶自己进房时居然忍住拥抱的冲动","reason":"惊讶自己进房时居然忍住拥抱的冲动","judgments":[{"position":"2019/588/24-26","decision":"1","meaning":"自制；自我克制；自我约束"}]}
+{"id":"W-b80c40ecce80ba69","word":"笑顔","group":"V","answer":"1|A冬马淘气地笑，B雪菜也用笑脸回应","reason":"A冬马淘气地笑，B雪菜也用笑脸回应","judgments":[{"position":"1008_030/127/26-28","decision":"1","meaning":"笑脸；微笑"},{"position":"1008_050/175/26-28","decision":"1","meaning":"笑脸；微笑"}]}
+{"id":"W-b822224565c74d79","word":"手首","group":"V","answer":"1|A麻理抓住键盘上的手腕，B左侧只在腕部缠绷带","reason":"A麻理抓住键盘上的手腕，B左侧只在腕部缠绷带","judgments":[{"position":"2504/177/30-32","decision":"1","meaning":"手腕；腕部"},{"position":"3017/268/19-21","decision":"1","meaning":"手腕；腕部"}]}
+{"id":"W-b851fedc49a4f45d","word":"中座","group":"V","answer":"1|两人中途离开太明显怕惹猜疑","reason":"两人中途离开太明显怕惹猜疑","judgments":[{"position":"2032/114/7-9","decision":"1","meaning":"中途离席；中途退场；借故离开（会议、谈话等）"}]}
+{"id":"W-b854d149a97d70e9","word":"敬意","group":"V","answer":"1|和纱郑重回握指挥的手表示尊重","reason":"和纱郑重回握指挥的手表示尊重","judgments":[{"position":"4009/845/47-49","decision":"1","meaning":"尊敬；敬意"}]}
+{"id":"W-b8765f4645e4ffc9","word":"公開","group":"V","answer":"1|这次是重映，首次公映在近十年前","reason":"这次是重映，首次公映在近十年前","judgments":[{"position":"2018/126/24-26","decision":"1","meaning":"公开；向公众开放；展出；揭幕；发布（电影、信息等）；披露；公布"}]}
+{"id":"W-b8b89a59307d671e","word":"効率化","group":"V","answer":"1|为一周内初具成果必须提升效率","reason":"为一周内初具成果必须提升效率","judgments":[{"position":"3208/130/4-7","decision":"1","meaning":"提高效率；优化；效率化"}]}
+{"id":"W-b8dd37fae61b0013","word":"アルファ","group":"V","answer":"P:アルファ波|打瞌睡后拿琴音与阿尔法脑波打趣，波不可拆","reason":"打瞌睡后拿琴音与阿尔法脑波打趣，波不可拆","judgments":[{"position":"1008_030/189/27-31","decision":"P:アルファ波","phrase":"アルファ波"}]}
+{"id":"W-b9152c5492a1c165","word":"嗚咽","group":"V","answer":"1|眼里含泪，责备中也带着哽咽","reason":"眼里含泪，责备中也带着哽咽","judgments":[{"position":"2407/393/14-16","decision":"1","meaning":"啜泣；哭泣；哽咽"}]}
+{"id":"W-b927290607a09b35","word":"ノコノコ","group":"V","answer":"1|没被邀请也大摇大摆跟来喝酒","reason":"没被邀请也大摇大摆跟来喝酒","judgments":[{"position":"3004/53/12-16","decision":"1","meaning":"大摇大摆"}]}
+{"id":"W-b97b85e501eff2ad","word":"指輪","group":"V","answer":"1|列举婚礼缺少的环节，连戒指也没交换","reason":"列举婚礼缺少的环节，连戒指也没交换","judgments":[{"position":"3907/923/27-29","decision":"1","meaning":"戒指；指环"}]}
+{"id":"W-b99e5c93fe4c3bb3","word":"リフォーム","group":"V","answer":"1|说等房子翻修完便搬回去","reason":"说等房子翻修完便搬回去","judgments":[{"position":"3108/26/1-6","decision":"1","meaning":"reform 房屋翻修"}]}
+{"id":"W-b9ba0d6f511aa268","word":"外聞","group":"V","answer":"P:恥も外聞もない|连羞耻和旁人眼光都不顾，骂人不知羞","reason":"连羞耻和旁人眼光都不顾，骂人不知羞","judgments":[{"position":"2314/73/7-9","decision":"P:恥も外聞もない","phrase":"恥も外聞もない"}]}
+{"id":"W-b9edab48c7997542","word":"刺激物","group":"V","answer":"1|胃弱时吃了受不了的刺激性食品","reason":"胃弱时吃了受不了的刺激性食品","judgments":[{"position":"2407/287/3-6","decision":"1","meaning":"刺激物；兴奋剂"}]}
+{"id":"W-b9fdd30fce673858","word":"歯磨き粉","group":"V","answer":"1|旅行洗漱套装里的牙膏用去大半","reason":"旅行洗漱套装里的牙膏用去大半","judgments":[{"position":"2403/231/7-11","decision":"1","meaning":"牙粉；牙膏"}]}
+{"id":"W-ba1d1419df1f5afb","word":"毎回","group":"V","answer":"1|制作人希望每一回都能听到这种话","reason":"制作人希望每一回都能听到这种话","judgments":[{"position":"3013/820/2-4","decision":"1","meaning":"每次；每回；每一轮"}]}
+{"id":"W-ba210b9fc8cd4648","word":"日の目","group":"V","answer":"P:日の目を見る|和纱睡着了，阴招用不着亮出来，非阳光","reason":"和纱睡着了，阴招用不着亮出来，非阳光","judgments":[{"position":"3013/479/28-31","decision":"P:日の目を見る","phrase":"日の目を見る"}]}
+{"id":"W-ba470e68a6fce93d","word":"瞑る","group":"V","answer":"P:目を瞑る|请客到A套餐还可睁一只眼闭一只眼，表示勉强接受","reason":"请客到A套餐还可睁一只眼闭一只眼，表示勉强接受","judgments":[{"position":"2001/45/16-18","decision":"P:目を瞑る","phrase":"目を瞑る"}]}
+{"id":"W-ba99a547a493fa64","word":"呑気","group":"V","answer":"1|对母校一贯悠闲宽松的印象使他轻敌","reason":"对母校一贯悠闲宽松的印象使他轻敌","judgments":[{"position":"2315/65/26-28","decision":"1","meaning":"轻松；随和；无忧无虑；乐观；悠闲；粗心；欠考虑"}]}
+{"id":"W-bae5deff69de9c3e","word":"痺れ","group":"V","answer":"1|反复弹奏后指尖又痛又麻","reason":"反复弹奏后指尖又痛又麻","judgments":[{"position":"3210/128/10-12","decision":"1","meaning":"麻木；感觉迟钝；针刺感"}]}
+{"id":"W-baf652ff1e35eefd","word":"視聴者","group":"V","answer":"1|请受访者最后向屏幕前的观众说句话","reason":"请受访者最后向屏幕前的观众说句话","judgments":[{"position":"4009/878/9-12","decision":"1","meaning":"（电视、流媒体视频等的）观众；收视者；听众（有时指广播、音频流媒体的）"}]}
+{"id":"W-bb20fbbb4d163f18","word":"移管","group":"V","answer":"+移交、转交|辞职后把工作交给松冈接手，非权力转让","reason":"辞职后把工作交给松冈接手，非权力转让","judgments":[{"position":"3108/92/37-39","decision":"+移交、转交","meaning":"移交、转交"}]}
+{"id":"W-bb24d80e508eeb14","word":"艶めかしい","group":"V","answer":"1|A双唇妩媚，B表情和嗓音等都很撩人","reason":"A双唇妩媚，B表情和嗓音等都很撩人","judgments":[{"position":"2509/123/2-7","decision":"1","meaning":"迷人的；妩媚的；妖娆的；勾魂摄魄的；风情万种的"},{"position":"2016/445/25-31","decision":"1","meaning":"迷人的；妩媚的；妖娆的；勾魂摄魄的；风情万种的"}]}
+{"id":"W-bb5edfd7deea5729","word":"谷","group":"V","answer":"P:峰ヶ谷|乘电车下车处的地名，不是单指山谷","reason":"乘电车下车处的地名，不是单指山谷","judgments":[{"position":"2018/379/8-9","decision":"P:峰ヶ谷","phrase":"峰ヶ谷"}]}
+{"id":"W-bb9dabb18a9db163","word":"人違い","group":"V","answer":"1|因对方没回应名字而怀疑认错人","reason":"因对方没回应名字而怀疑认错人","judgments":[{"position":"2016/23/9-12","decision":"1","meaning":"认错人；误认身份"}]}
+{"id":"W-bbb8200f84ef68d0","word":"ヤジる","group":"V","answer":"1|预先警告别在那组出场时起哄","reason":"预先警告别在那组出场时起哄","judgments":[{"position":"2031/255/29-32","decision":"1","meaning":"讥笑；嘲弄；喝倒彩；起哄"}]}
+{"id":"W-bbc086e027e80efc","word":"ふふふ","group":"V","answer":"1|两人笑自己像初中生，发出连续轻笑","reason":"两人笑自己像初中生，发出连续轻笑","judgments":[{"position":"2516/490/1-4","decision":"1","meaning":"呵呵呵；嘻嘻嘻"}]}
+{"id":"W-bbdbcf57ba8ade84","word":"凧","group":"V","answer":"1|以断线风筝比喻小春瘫倒在地的样子","reason":"以断线风筝比喻小春瘫倒在地的样子","judgments":[{"position":"2313/1555/14-15","decision":"1","meaning":"风筝"}]}
+{"id":"W-bc302e62d625b7fa","word":"通常","group":"V","answer":"1|刚摊派的工作量是平常三倍","reason":"刚摊派的工作量是平常三倍","judgments":[{"position":"2001/260/6-8","decision":"1","meaning":"通常；寻常；普通；正常；一般；普遍"}]}
+{"id":"W-bc5273e97af064c6","word":"クズ","group":"V","answer":"1|反击北原更会给人添麻烦，骂他人渣","reason":"反击北原更会给人添麻烦，骂他人渣","judgments":[{"position":"1007/995/13-15","decision":"1","meaning":"人渣"}]}
+{"id":"W-bc5622c208c4235c","word":"空港","group":"V","answer":"1|A航班信息中的始发机场，B电车驶向的机场","reason":"A航班信息中的始发机场，B电车驶向的机场","judgments":[{"position":"1011_030/393/12-14","decision":"1","meaning":"机场"},{"position":"1013/68/5-7","decision":"1","meaning":"机场"}]}
+{"id":"W-bc5dffadac7775e0","word":"伝える","group":"V","answer":"1|A消息已经传到对方那里，B要让对方知道心意有多深","reason":"A消息已经传到对方那里，B要让对方知道心意有多深","judgments":[{"position":"2022/230/4-6","decision":"1","meaning":"传达；报告；传送；沟通；告诉；传授；传播；教导；留传；传承"},{"position":"2030/414/9-12","decision":"1","meaning":"传达；报告；传送；沟通；告诉；传授；传播；教导；留传；传承"}]}
+{"id":"W-bc8b464705611b2f","word":"渾身","group":"V","answer":"1|使出最后力气送出的倾力之作","reason":"使出最后力气送出的倾力之作","judgments":[{"position":"2011/2/23-25","decision":"1","meaning":"浑身之力；全身心；竭尽全力"}]}
+{"id":"W-bc95f43f0065d23d","word":"ニックネーム","group":"V","answer":"1|上大学还把北原叫作委员长，是外号","reason":"上大学还把北原叫作委员长，是外号","judgments":[{"position":"5102/12/211-217","decision":"1","meaning":"nickname 绰号"}]}
+{"id":"W-bcaf4e82f1caeff9","word":"引き締まる","group":"V","answer":"1|与五官并列夸身体线条紧实","reason":"与五官并列夸身体线条紧实","judgments":[{"position":"2003/132/5-10","decision":"1","meaning":"变得紧绷；紧绷；变得结实（如身体）"}]}
+{"id":"W-bcd11464d2ee4c90","word":"ハイエナ","group":"V","answer":"1|讽刺为套消息冒充亲属的记者像鬣狗","reason":"讽刺为套消息冒充亲属的记者像鬣狗","judgments":[{"position":"3016/168/30-34","decision":"1","meaning":"hyena 鬣狗"}]}
+{"id":"W-bcd35a60ad3d275f","word":"脅威","group":"V","answer":"1|朋设的陷阱成了没料到的危险","reason":"朋设的陷阱成了没料到的危险","judgments":[{"position":"2029/777/21-23","decision":"1","meaning":"威胁；威吓"}]}
+{"id":"W-bce0ed7643b82607","word":"ヒトカラ","group":"V","answer":"1|与三人合练对照，平常雪菜一个人唱卡拉OK","reason":"与三人合练对照，平常雪菜一个人唱卡拉OK","judgments":[{"position":"7300/56/58-62","decision":"1","meaning":"独自唱卡拉OK"}]}
+{"id":"W-bcefdeff3fbad6c1","word":"公平","group":"V","answer":"1|说他犯错根源在于一开始就不公平","reason":"说他犯错根源在于一开始就不公平","judgments":[{"position":"3206/123/39-41","decision":"1","meaning":"公平；公正；正义；客观"}]}
+{"id":"W-bd01fd028b13de69","word":"ねちっこい","group":"V","answer":"+黏人、纠缠不休|与淡泊相对，调侃来了兴致便缠人，非性格死板","reason":"与淡泊相对，调侃来了兴致便缠人，非性格死板","judgments":[{"position":"2402/943/20-25","decision":"+黏人、纠缠不休","meaning":"黏人、纠缠不休"}]}
+{"id":"W-bd0f6dd3c7df018e","word":"ぷっくり","group":"V","answer":"1|膨れた前突出圆鼓鼓的形状","reason":"膨れた前突出圆鼓鼓的形状","judgments":[{"position":"2507/534/21-25","decision":"1","meaning":"鼓起；膨胀；丰满"}]}
+{"id":"W-bd121a1fa4563b82","word":"扮する","group":"V","answer":"1|同学的推波助澜装成强加任务的样子","reason":"同学的推波助澜装成强加任务的样子","judgments":[{"position":"5001/78/374-376","decision":"1","meaning":"扮演；装扮成；化妆成"}]}
+{"id":"W-bd4494a25cf9376e","word":"入荷","group":"V","answer":"1|乐器店新到一把不错的二手吉他","reason":"乐器店新到一把不错的二手吉他","judgments":[{"position":"7000/58/96-98","decision":"1","meaning":"货物到达；收到的货物"}]}
+{"id":"W-bd850de87d953be5","word":"点検","group":"V","answer":"1|管理循环中执行之后的检查环节","reason":"管理循环中执行之后的检查环节","judgments":[{"position":"2021/161/23-25","decision":"1","meaning":"详细检查；彻底检验；检查"}]}
+{"id":"W-bd8855f71acfacde","word":"メロディー","group":"V","answer":"1|和歌词一起契合冬季的曲调","reason":"和歌词一起契合冬季的曲调","judgments":[{"position":"5206/39/218-223","decision":"1","meaning":"melody 旋律"}]}
+{"id":"W-bdd48c5d3a4595fb","word":"レコーダー","group":"V","answer":"1|说脑中全记住了，故不用设备录音","reason":"说脑中全记住了，故不用设备录音","judgments":[{"position":"3905/472/1-6","decision":"1","meaning":"recorder 录音机"}]}
+{"id":"W-bde3c002a147dc8e","word":"一大事","group":"V","answer":"1|自觉措辞重复，因为词里本就有大事之意","reason":"自觉措辞重复，因为词里本就有大事之意","judgments":[{"position":"2017/41/1-4","decision":"1","meaning":"重大事件；重要事情；严重事件；重大事故；紧急情况"}]}
+{"id":"W-bde3fe444e2e6acc","word":"葉","group":"V","answer":"1|枯树上连一片叶子都没有","reason":"枯树上连一片叶子都没有","judgments":[{"position":"3211/83/15-16","decision":"1","meaning":"叶；叶片；（松树的）针叶；叶状体；叶丛"}]}
+{"id":"W-bdeb680701016cbe","word":"支持者","group":"V","answer":"1|和纱认为北原靠解决麻烦逐步赢来拥护者","reason":"和纱认为北原靠解决麻烦逐步赢来拥护者","judgments":[{"position":"5001/74/350-353","decision":"1","meaning":"支持者；拥护者；倡导者；后援者"}]}
+{"id":"W-be050cd1e46daee8","word":"びいき","group":"V","answer":"P:身内びいき|说共事久了就偏袒自己人，びいき为复合中浊化","reason":"说共事久了就偏袒自己人，びいき为复合中浊化","judgments":[{"position":"2023/162/6-9","decision":"P:身内びいき","phrase":"身内びいき"}]}
+{"id":"W-be1db0061014b60d","word":"薄雲","group":"V","answer":"1|春日淡云铺开使天空发白","reason":"春日淡云铺开使天空发白","judgments":[{"position":"5001/15/171-173","decision":"1","meaning":"薄云；淡云"}]}
+{"id":"W-be1e1ca73120cdee","word":"ボード","group":"V","answer":"P:ページングボード|怕媒体发现而禁用机场接人举的姓名牌","reason":"怕媒体发现而禁用机场接人举的姓名牌","judgments":[{"position":"6001/1/6-9","decision":"P:ページングボード","phrase":"ページングボード"}]}
+{"id":"W-be2538b8792c2cef","word":"嘲笑う","group":"V","answer":"1|A仿佛命运在讥笑担心，B想嘲笑愚行却落泪","reason":"A仿佛命运在讥笑担心，B想嘲笑愚行却落泪","judgments":[{"position":"3022/455/6-9","decision":"1","meaning":"嘲笑，耻笑，讥笑，讪笑"},{"position":"3016/298/11-15","decision":"1","meaning":"嘲笑，耻笑，讥笑，讪笑"}]}
+{"id":"W-be44d703e9c302bf","word":"思い当たる","group":"V","answer":"1|一照镜子才恍然明白两人为何偷笑","reason":"一照镜子才恍然明白两人为何偷笑","judgments":[{"position":"3209/630/5-10","decision":"1","meaning":"突然想起；想到；回想起；恍然大悟；找到答案；抓住问题要点"}]}
+{"id":"W-be4c7e7d97aecedd","word":"講演","group":"V","answer":"1|上月去北海道是为做演讲","reason":"上月去北海道是为做演讲","judgments":[{"position":"3111/58/23-25","decision":"1","meaning":"讲演；演讲；讲座"}]}
+{"id":"W-be73729c632a42b8","word":"リクルートスーツ","group":"V","answer":"1|谈求职准备不足，连应聘西装都没买","reason":"谈求职准备不足，连应聘西装都没买","judgments":[{"position":"2516/323/27-35","decision":"1","meaning":"求职西装"}]}
+{"id":"W-be76c3908747132d","word":"ミスリード","group":"V","answer":"+曲解、误读|指故意弄错话中修饰关系，非引导他人犯错","reason":"指故意弄错话中修饰关系，非引导他人犯错","judgments":[{"position":"2312/18/18-23","decision":"+曲解、误读","meaning":"曲解、误读"}]}
+{"id":"W-be8c03a10da71e80","word":"デビューアルバム","group":"V","answer":"1|虽随杂志附送，仍是和纱在日本首发的专辑","reason":"虽随杂志附送，仍是和纱在日本首发的专辑","judgments":[{"position":"3209/140/25-33","decision":"1","meaning":"debut album 出道专辑"}]}
+{"id":"W-be987988f1ca3a7d","word":"裂け目","group":"V","answer":"1|疑心加重，觉得两人世界的裂缝渐宽","reason":"疑心加重，觉得两人世界的裂缝渐宽","judgments":[{"position":"3907/841/10-13","decision":"1","meaning":"裂口；裂缝；撕裂；裂隙；缝隙；鸿沟；裂谷"}]}
+{"id":"W-bed570f899837fa6","word":"目配せ","group":"V","answer":"1|想用眼神询问，雪菜低头没看见","reason":"想用眼神询问，雪菜低头没看见","judgments":[{"position":"3019/221/9-12","decision":"1","meaning":"眼神示意；使眼色；眨眼"}]}
+{"id":"W-bf2fd2f6e45a0994","word":"直接的","group":"V","answer":"1|急不可耐，转而渴求更直接的接触","reason":"急不可耐，转而渴求更直接的接触","judgments":[{"position":"3001/235/19-22","decision":"1","meaning":"直接的；直接"}]}
+{"id":"W-bf417969dc746d0a","word":"差し置く","group":"V","answer":"1|先为最重要的人付出，把自身利益搁置一旁","reason":"先为最重要的人付出，把自身利益搁置一旁","judgments":[{"position":"3209/566/10-14","decision":"1","meaning":"搁置；置之不理；不予理会"}]}
+{"id":"W-bf4530a4ce6a90c2","word":"借り","group":"V","answer":"+欠下的人情、恩情|打算工作后回报家人付学费的恩情，未明说贷款","reason":"打算工作后回报家人付学费的恩情，未明说贷款","judgments":[{"position":"2029/168/22-24","decision":"+欠下的人情、恩情","meaning":"欠下的人情、恩情"}]}
+{"id":"W-bf575eb6b97b34ab","word":"犯罪","group":"V","answer":"1|借犯罪追诉时效质问恋爱中的过错何时能消","reason":"借犯罪追诉时效质问恋爱中的过错何时能消","judgments":[{"position":"2403/327/22-24","decision":"1","meaning":"犯罪；犯法；违法行为"}]}
+{"id":"W-bf57f8a2bcc941a7","word":"延期","group":"V","answer":"1|因不舒服想把今天的约会推后","reason":"因不舒服想把今天的约会推后","judgments":[{"position":"3103/76/25-27","decision":"1","meaning":"延期；推迟；展期"}]}
+{"id":"W-bf93554c638ba315","word":"丸まる","group":"V","answer":"+弓起、蜷缩|麻理背对着人缩着身，描写背弓起的姿势","reason":"麻理背对着人缩着身，描写背弓起的姿势","judgments":[{"position":"2507/430/41-44","decision":"+弓起、蜷缩","meaning":"弓起、蜷缩"}]}
+{"id":"W-bfa37c7c5f4adc75","word":"絶望的","group":"V","answer":"1|乐队只剩吉他，其他人选都无着落","reason":"乐队只剩吉他，其他人选都无着落","judgments":[{"position":"2029/120/3-6","decision":"1","meaning":"绝望的；无望的；令人绝望的"}]}
+{"id":"W-bfa61a6a00234c75","word":"不貞寝","group":"V","answer":"1|见人还没回来，想赌气躺下却睡不着","reason":"见人还没回来，想赌气躺下却睡不着","judgments":[{"position":"3107/487/16-19","decision":"1","meaning":"赌气上床睡觉；生气躺在床上；赌气睡觉"}]}
+{"id":"W-bfad80320d3e3c7d","word":"副編","group":"V","answer":"1|猜测滨田升任副主编才有更多预算","reason":"猜测滨田升任副主编才有更多预算","judgments":[{"position":"4009/1219/12-14","decision":"1","meaning":"副编辑；副主编"}]}
+{"id":"W-bfc5d872e1f7035b","word":"貧乏人","group":"V","answer":"1|自称眼下缺钱要对方请客","reason":"自称眼下缺钱要对方请客","judgments":[{"position":"4002/30/8-11","decision":"1","meaning":"贫穷人；穷人；贫困者"}]}
+{"id":"W-bfee9c8d68d33a72","word":"選び","group":"V","answer":"1|购物目的是挑两份圣诞礼物","reason":"购物目的是挑两份圣诞礼物","judgments":[{"position":"2013/81/14-16","decision":"1","meaning":"选择；挑选；决定"}]}
+{"id":"W-bff0d4b35ea6967f","word":"パラノイア","group":"V","answer":"1|夸张形容嗜甜到偏执的地步","reason":"夸张形容嗜甜到偏执的地步","judgments":[{"position":"3011/36/8-13","decision":"1","meaning":"Paranoia 偏执"}]}
+{"id":"W-bffae3481cf4965f","word":"誤字","group":"V","answer":"1|随口指出刚发现的错字","reason":"随口指出刚发现的错字","judgments":[{"position":"2014/30/3-5","decision":"1","meaning":"误字；错别字；印刷错误；拼写错误；打字错误"}]}
+{"id":"W-c00d1cda1cfa2b13","word":"老後","group":"V","answer":"1|争论该担心谁年老后的生活","reason":"争论该担心谁年老后的生活","judgments":[{"position":"3021/17/16-18","decision":"1","meaning":"晚年；老年"}]}
+{"id":"W-c00deb939408c04a","word":"見放す","group":"V","answer":"1|叹自己始终不能丢下对方不管","reason":"叹自己始终不能丢下对方不管","judgments":[{"position":"2408/326/13-16","decision":"1","meaning":"抛弃；放弃；背弃"}]}
+{"id":"W-c035e6bdf498a88e","word":"暖","group":"V","answer":"1|身体取暖不及排解孤独来得重要","reason":"身体取暖不及排解孤独来得重要","judgments":[{"position":"2301/162/5-6","decision":"1","meaning":"温暖；暖和"}]}
+{"id":"W-c064662180ce10b7","word":"飛騨","group":"V","answer":"P:飛騨牛|食材单中的飞驒牛肉品名，非单说地区","reason":"食材单中的飞驒牛肉品名，非单说地区","judgments":[{"position":"2402/417/4-6","decision":"P:飛騨牛","phrase":"飛騨牛"}]}
+{"id":"W-c0d53da1280c681e","word":"廊下","group":"V","answer":"1|A有人沿过道跑近，B吉他声从安静的走廊传来","reason":"A有人沿过道跑近，B吉他声从安静的走廊传来","judgments":[{"position":"1005/116/4-6","decision":"1","meaning":"走廊；过道；通道"},{"position":"5002/61/7-9","decision":"1","meaning":"走廊；过道；通道"}]}
+{"id":"W-c0f81c10bed17e81","word":"ラブラブ","group":"V","answer":"1|有男朋友且感情正甜蜜","reason":"有男朋友且感情正甜蜜","judgments":[{"position":"2010/105/17-21","decision":"1","meaning":"恩爱"}]}
+{"id":"W-c11a03c1e53639bc","word":"始まり","group":"V","answer":"1|A钟声象征情绪爆发的开端，B考完明天开始放春假","reason":"A钟声象征情绪爆发的开端，B考完明天开始放春假","judgments":[{"position":"2515/126/28-31","decision":"1","meaning":"开始；开端；起源"},{"position":"2313/98/33-36","decision":"1","meaning":"开始；开端；起源"}]}
+{"id":"W-c1388b62cb3d2aec","word":"区別","group":"V","answer":"1|因台上表白而分不清戏和现实","reason":"因台上表白而分不清戏和现实","judgments":[{"position":"2408/62/23-25","decision":"1","meaning":"区别；区分；辨别；差异"}]}
+{"id":"W-c13ef5d4457df437","word":"会見","group":"V","answer":"P:記者会見|宣布辞职后紧接着开新闻发布会","reason":"宣布辞职后紧接着开新闻发布会","judgments":[{"position":"6102/86/25-27","decision":"P:記者会見","phrase":"記者会見"}]}
+{"id":"W-c1632f64c33b1161","word":"おずおず","group":"V","answer":"1|担心打断要事，小木曾怯生生举手","reason":"担心打断要事，小木曾怯生生举手","judgments":[{"position":"1006/59/24-28","decision":"1","meaning":"怯生生地；战战兢兢地；胆怯地；颤抖地"}]}
+{"id":"W-c173ea68afc44f15","word":"惨たらしい","group":"V","answer":"1|撕裂染红的惨状令人痛心，原注惨读むご","reason":"撕裂染红的惨状令人痛心，原注惨读むご","judgments":[{"position":"3016/304/18-23","decision":"1","preserve_ruby":true,"meaning":"残忍的；残暴的；野蛮的；可怕的；恐怖的；悲惨的"}]}
+{"id":"W-c1831cb1fa3e5f58","word":"焦燥","group":"V","answer":"1|麻理慢慢起身，衬出我内心急切不安","reason":"麻理慢慢起身，衬出我内心急切不安","judgments":[{"position":"2513/529/6-8","decision":"1","meaning":"焦躁；烦躁；急躁；不耐烦"}]}
+{"id":"W-c18c8ad1c86d3202","word":"三が日","group":"V","answer":"1|抱怨新年头三天吃的都是年菜年糕汤","reason":"抱怨新年头三天吃的都是年菜年糕汤","judgments":[{"position":"2403/159/6-9","decision":"1","meaning":"新年头三天（1月1日至3日）"}]}
+{"id":"W-c1b8c2320a3b1154","word":"付け入る","group":"V","answer":"1|她冷淡得不彻底，他就有空子可钻","reason":"她冷淡得不彻底，他就有空子可钻","judgments":[{"position":"1005/876/6-10","decision":"1","meaning":"乘虚而入；利用（某人的弱点、疏忽等）"}]}
+{"id":"W-c1d13cfe383c0a5e","word":"取り囲む","group":"V","answer":"1|编辑部同事围过来帮忙解围","reason":"编辑部同事围过来帮忙解围","judgments":[{"position":"2008/74/6-10","decision":"1","meaning":"围住；包围；聚集在…周围；包抄；围困"}]}
+{"id":"W-c1da71645454ae7b","word":"ドイツ人","group":"V","answer":"1|以德国人作比较，谈认真和节俭","reason":"以德国人作比较，谈认真和节俭","judgments":[{"position":"4009/134/4-8","decision":"1","meaning":"德国人"}]}
+{"id":"W-c1e94816e1fe5bf0","word":"ビッグサイズ","group":"V","answer":"1|特地指定三只装布丁要大号","reason":"特地指定三只装布丁要大号","judgments":[{"position":"3012/182/20-26","decision":"1","meaning":"big size 大号"}]}
+{"id":"W-c1f6196f950d8f10","word":"朝ご飯","group":"V","answer":"1|收拾时顺便给对方准备早饭","reason":"收拾时顺便给对方准备早饭","judgments":[{"position":"3104/20/29-32","decision":"1","meaning":"早餐；早饭"}]}
+{"id":"W-c237c380027e68a8","word":"一言","group":"V","answer":"1|A艰难挤出一句话，B雪菜的复杂一言难尽","reason":"A艰难挤出一句话，B雪菜的复杂一言难尽","judgments":[{"position":"2023/44/2-4","decision":"1","meaning":"一句话；片言只语；简短评论"},{"position":"3210/906/6-8","decision":"1","meaning":"一句话；片言只语；简短评论"}]}
+{"id":"W-c25ff99135e09779","word":"サイコロステーキ","group":"V","answer":"1|点餐时要的切成骰子状的牛排","reason":"点餐时要的切成骰子状的牛排","judgments":[{"position":"2002/140/20-28","decision":"1","meaning":"骰子牛排"}]}
+{"id":"W-c27d79ae68face4e","word":"ツーショット","group":"V","answer":"1|像联谊新手不觉间两人凑成对，未提拍照","reason":"像联谊新手不觉间两人凑成对，未提拍照","judgments":[{"position":"2516/98/23-29","decision":"1","meaning":"two-shot 两人凑成一对"}]}
+{"id":"W-c28606d2069d79bc","word":"突撃","group":"V","answer":"1|两人进门就冲向火锅开吃，夸张如冲锋","reason":"两人进门就冲向火锅开吃，夸张如冲锋","judgments":[{"position":"2012/333/41-43","decision":"1","meaning":"冲锋；冲击；突击；进攻"}]}
+{"id":"W-c29b1b7f5cbc9bb4","word":"買い足す","group":"V","answer":"1|提议顺便再添购些酒","reason":"提议顺便再添购些酒","judgments":[{"position":"2014/75/39-43","decision":"1","meaning":"买进一些；追加购买"}]}
+{"id":"W-c29c160c94f56593","word":"利己","group":"V","answer":"P:利己主義|从自身感受出发管闲事，形容奉行利己主义","reason":"从自身感受出发管闲事，形容奉行利己主义","judgments":[{"position":"2012/130/10-12","decision":"P:利己主義","phrase":"利己主義"}]}
+{"id":"W-c2a68cb4374eb6dd","word":"道すがら","group":"V","answer":"1|去外景地的路上一直听和纱数落","reason":"去外景地的路上一直听和纱数落","judgments":[{"position":"3013/620/8-12","decision":"1","meaning":"沿途；路上；途中"}]}
+{"id":"W-c2c3802f78521027","word":"冬休み","group":"V","answer":"1|A寒假准备排晚班，B得在放寒假前交报告","reason":"A寒假准备排晚班，B得在放寒假前交报告","judgments":[{"position":"2009/200/4-7","decision":"1","meaning":"冬季假期；寒假"},{"position":"2012/231/19-22","decision":"1","meaning":"冬季假期；寒假"}]}
+{"id":"W-c2e1872f89b14a40","word":"陽","group":"V","answer":"1|A太阳完全落山，B斜阳从教室窗户照进来","reason":"A太阳完全落山，B斜阳从教室窗户照进来","judgments":[{"position":"3907/197/7-8","decision":"1","meaning":"太阳；阳光；日光"},{"position":"5003/29/11-12","decision":"1","meaning":"太阳；阳光；日光"}]}
+{"id":"W-c3096ebb1a67ccc7","word":"家財道具","group":"V","answer":"1|整理房间把散乱的日用家什归位","reason":"整理房间把散乱的日用家什归位","judgments":[{"position":"2513/784/10-14","decision":"1","meaning":"家具和日用品；家财；生活用品；动产"}]}
+{"id":"W-c320e5706454995c","word":"一体化","group":"V","answer":"1|戏称赖床的和纱已和新床融为一体","reason":"戏称赖床的和纱已和新床融为一体","judgments":[{"position":"3012/80/53-56","decision":"1","meaning":"统一；整合；一体化"}]}
+{"id":"W-c321d6c24f9cd224","word":"足裏","group":"V","answer":"1|同脚尖脚跟并列，站久后脚底也凉了","reason":"同脚尖脚跟并列，站久后脚底也凉了","judgments":[{"position":"3001/201/9-11","decision":"1","meaning":"脚底；足底"}]}
+{"id":"W-c32e5b2ee8f26756","word":"じゃれつく","group":"V","answer":"+缠着嬉闹、撒娇|比作小狗般亲昵逗弄，非单纯依偎","reason":"比作小狗般亲昵逗弄，非单纯依偎","judgments":[{"position":"3901/69/32-37","decision":"+缠着嬉闹、撒娇","meaning":"缠着嬉闹、撒娇"}]}
+{"id":"W-c33e5694feca2b5a","word":"観察力","group":"V","answer":"1|自认看不出她在演戏还是自然流露","reason":"自认看不出她在演戏还是自然流露","judgments":[{"position":"2408/162/26-29","decision":"1","meaning":"观察力"}]}
+{"id":"W-c34135a7a79708c5","word":"まじまじ","group":"V","answer":"1|为查伤情将手摊开盯着细看","reason":"为查伤情将手摊开盯着细看","judgments":[{"position":"1005/122/28-32","decision":"1","meaning":"盯着；直勾勾地；目不转睛地"}]}
+{"id":"W-c3439015e7facf4a","word":"馬鹿げる","group":"V","answer":"1|A认为她接近自己的动机荒唐，B怕因荒唐事和雪菜闹僵","reason":"A认为她接近自己的动机荒唐，B怕因荒唐事和雪菜闹僵","judgments":[{"position":"2406/302/18-21","decision":"1","meaning":"荒唐；愚蠢；可笑"},{"position":"2015/199/4-7","decision":"1","meaning":"荒唐；愚蠢；可笑"}]}
+{"id":"W-c36c5daf59bd8067","word":"拾い集める","group":"V","answer":"1|把零散心意当碎片，盼有朝一日能重新拾起","reason":"把零散心意当碎片，盼有朝一日能重新拾起","judgments":[{"position":"2014/282/23-28","decision":"1","meaning":"收集；拾取；搜集（信息）"}]}
+{"id":"W-c377a215f2ad63ed","word":"月例会","group":"V","answer":"1|滨田请休息参加同期同事每月的聚会","reason":"滨田请休息参加同期同事每月的聚会","judgments":[{"position":"3909/3/14-17","decision":"1","meaning":"月例会；月度例会"}]}
+{"id":"W-c37e4c165db82818","word":"自己流","group":"V","answer":"1|两年没拜师，全靠自己摸索着练","reason":"两年没拜师，全靠自己摸索着练","judgments":[{"position":"1010_030/65/21-24","decision":"1","meaning":"自己的风格；自学方式"}]}
+{"id":"W-c38ab070b66e573c","word":"辛辣","group":"V","answer":"1|形容挑主人公毛病时措辞尖锐","reason":"形容挑主人公毛病时措辞尖锐","judgments":[{"position":"7300/14/99-101","decision":"1","meaning":"辛辣；尖刻；刻薄；严厉；苛刻"}]}
+{"id":"W-c38e6252b798aee4","word":"アニメフェア","group":"V","answer":"1|在法国采访的是以动画为主题的展会","reason":"在法国采访的是以动画为主题的展会","judgments":[{"position":"2001/240/38-44","decision":"1","meaning":"动画展"}]}
+{"id":"W-c3902b39040b526a","word":"解き放つ","group":"V","answer":"1|解开绷带后手掌终于获得自由","reason":"解开绷带后手掌终于获得自由","judgments":[{"position":"3018/119/9-13","decision":"1","meaning":"释放；放开"}]}
+{"id":"W-c3de0537d18e12fe","word":"落とし穴","group":"V","answer":"1|把体贴别人反而进退两难比作陷阱","reason":"把体贴别人反而进退两难比作陷阱","judgments":[{"position":"2029/242/25-29","decision":"1","meaning":"陷阱；圈套；坑"}]}
+{"id":"W-c3ed50e5983755a6","word":"突き合わせ","group":"V","answer":"U|与打ち合わせ谐趣对照，另花十分钟疑暗指亲昵接触，仅凭此段难定，核对义可疑","reason":"与打ち合わせ谐趣对照，另花十分钟疑暗指亲昵接触，仅凭此段难定，核对义可疑","judgments":[{"position":"2032/163/23-28","decision":"U"}]}
+{"id":"W-c43230edb6b5c320","word":"崩れ去る","group":"V","answer":"1|开场就让自己先吃惊，原先推测彻底破灭","reason":"开场就让自己先吃惊，原先推测彻底破灭","judgments":[{"position":"2408/147/33-37","decision":"1","meaning":"崩塌；瓦解"}]}
+{"id":"W-c4b00b92ea9cad7e","word":"鞭打つ","group":"V","answer":"1|用鞭打作比喻，表示继续施加强烈刺激","reason":"用鞭打作比喻，表示继续施加强烈刺激","judgments":[{"position":"3902/560/10-13","decision":"1","meaning":"鞭打；鞭挞；挥鞭；驱策；激励"}]}
+{"id":"W-c4cdbce81449a9e6","word":"書斎","group":"V","answer":"1|父亲留在家里书房不出来见人","reason":"父亲留在家里书房不出来见人","judgments":[{"position":"2032/117/9-11","decision":"1","meaning":"书房；书斋；家庭办公室；阅览室"}]}
+{"id":"W-c4d20d4532353b38","word":"災害","group":"V","answer":"P:二次災害|自己的心痛只是雪菜受伤后波及的次生损害","reason":"自己的心痛只是雪菜受伤后波及的次生损害","judgments":[{"position":"2012/469/27-29","decision":"P:二次災害","phrase":"二次災害"}]}
+{"id":"W-c4d9a167864acd88","word":"化けの皮","group":"V","answer":"1|褪去外在伪装才见到真实的雪菜","reason":"褪去外在伪装才见到真实的雪菜","judgments":[{"position":"2002/36/4-8","decision":"1","meaning":"伪装；假面具；虚伪的外表（掩盖本性的）"}]}
+{"id":"W-c4daecc00eed1cec","word":"メンツ","group":"V","answer":"1|回忆上次同这班人旅行还是大学时","reason":"回忆上次同这班人旅行还是大学时","judgments":[{"position":"4002/73/6-9","decision":"1","meaning":"面子 这班人"}]}
+{"id":"W-c4dc9d2211db5cb6","word":"ハンバーガーチェーン","group":"V","answer":"1|汉堡连锁店分店太多，难拿来当路标","reason":"汉堡连锁店分店太多，难拿来当路标","judgments":[{"position":"3009/274/34-44","decision":"1","meaning":"hamburger chain 汉堡连锁店"}]}
+{"id":"W-c507424433cffcbd","word":"千載一遇","group":"V","answer":"1|因错过难得一遇的好机会而焦急","reason":"因错过难得一遇的好机会而焦急","judgments":[{"position":"2411/558/3-7","decision":"1","meaning":"千载一遇（的机会）；千金难买的机遇；百年难遇的良机"}]}
+{"id":"W-c5297ac11910acb6","word":"本音","group":"V","answer":"1|A承认真正动机另有所在，B雪菜既想又怕听真心话","reason":"A承认真正动机另有所在，B雪菜既想又怕听真心话","judgments":[{"position":"2031/1429/27-29","decision":"1","meaning":"真实想法；真实意图；真实意见"},{"position":"3006/299/6-8","decision":"1","meaning":"真实想法；真实意图；真实意见"}]}
+{"id":"W-c52a586ef03f3de3","word":"引き戻す","group":"V","answer":"1|依绪努力想把他拉回雪菜身边","reason":"依绪努力想把他拉回雪菜身边","judgments":[{"position":"3106/123/21-26","decision":"1","meaning":"拉回；恢复；挽回"}]}
+{"id":"W-c53714829c2000b8","word":"ウザい","group":"V","answer":"1/P:ウザがる|A夫妻恩爱到惹人烦，B接られて说这习惯遭和纱嫌烦","reason":"A夫妻恩爱到惹人烦，B接られて说这习惯遭和纱嫌烦","judgments":[{"position":"6004/143/6-9","decision":"1","meaning":"令人厌烦的；吵闹的"},{"position":"3018/94/21-23","decision":"P:ウザがる","phrase":"ウザがる"}]}
+{"id":"W-c5559f60f5cf77d1","word":"滑走路","group":"V","answer":"1|飞机在跑道上开始加速滑行","reason":"飞机在跑道上开始加速滑行","judgments":[{"position":"3110/116/18-21","decision":"1","meaning":"跑道；简易机场跑道；着陆带"}]}
+{"id":"W-c556fc7c659707a2","word":"オーバーワーク","group":"V","answer":"1|一周内要教吉他排曲等，任务量超过和纱负荷","reason":"一周内要教吉他排曲等，任务量超过和纱负荷","judgments":[{"position":"7300/36/232-239","decision":"1","meaning":"overwork 工作过量"}]}
+{"id":"W-c55cbe0a93e1b166","word":"小腹","group":"V","answer":"P:小腹がすく|も代が，说正好有点饿，并非专说下腹","reason":"も代が，说正好有点饿，并非专说下腹","judgments":[{"position":"2501/97/32-34","decision":"P:小腹がすく","phrase":"小腹がすく"}]}
+{"id":"W-c560201b331c5443","word":"事件","group":"V","answer":"1|受到特殊待遇和获得珍贵票券对自己是件大事","reason":"受到特殊待遇和获得珍贵票券对自己是件大事","judgments":[{"position":"2502/88/19-21","decision":"1","meaning":"事件；事故；案件；情节；麻烦；丑闻"}]}
+{"id":"W-c5624811119112da","word":"偽証","group":"V","answer":"+说假话|声称再不唱歌是违心话，不涉及法庭作证","reason":"声称再不唱歌是违心话，不涉及法庭作证","judgments":[{"position":"2030/251/25-27","decision":"+说假话","meaning":"说假话"}]}
+{"id":"W-c56d9b7ddcb89474","word":"長野県","group":"V","answer":"1|问赶首班车的人是否身在长野县","reason":"问赶首班车的人是否身在长野县","judgments":[{"position":"2516/854/21-24","decision":"1","meaning":"长野县（中部地区）"}]}
+{"id":"W-c5a3edaffeba70e0","word":"上半身","group":"V","answer":"1|前倾时把上身重量交给对方支撑","reason":"前倾时把上身重量交给对方支撑","judgments":[{"position":"2031/1746/8-11","decision":"1","meaning":"身体的上半部；上身"}]}
+{"id":"W-c5a942cc61be92c1","word":"胃腸","group":"V","answer":"1|只吃过一份便当，闻香令肠胃受刺激","reason":"只吃过一份便当，闻香令肠胃受刺激","judgments":[{"position":"3907/210/33-35","decision":"1","meaning":"胃肠；胃肠道；消化器官"}]}
+{"id":"W-c5d446ba18753df7","word":"デフォ","group":"V","answer":"1|说此类活动安排不周是常态","reason":"说此类活动安排不周是常态","judgments":[{"position":"1007/1066/29-32","decision":"1","meaning":"default 常态"}]}
+{"id":"W-c5d56c10ce5308df","word":"トランクス","group":"V","answer":"1|被扯下的是男性平角内裤","reason":"被扯下的是男性平角内裤","judgments":[{"position":"2511/104/10-15","decision":"1","meaning":"trunks 男式平角内裤"}]}
+{"id":"W-c60cf95ed91a13ca","word":"傍観者","group":"V","answer":"1|既不上前也不离开，只能旁观","reason":"既不上前也不离开，只能旁观","judgments":[{"position":"2009/1116/38-41","decision":"1","meaning":"旁观者；局外人"}]}
+{"id":"W-c60f77783a62fafc","word":"ステージプログラム","group":"V","answer":"1|确认送交厂商的舞台节目单定稿","reason":"确认送交厂商的舞台节目单定稿","judgments":[{"position":"1003/53/7-16","decision":"1","meaning":"stage program 舞台节目单"}]}
+{"id":"W-c61f551c4b4f083d","word":"代替案","group":"V","answer":"1|推辞上台后另提自己真正想做的事作替代","reason":"推辞上台后另提自己真正想做的事作替代","judgments":[{"position":"7300/9/202-205","decision":"1","meaning":"替代方案；替代提案；对案；反提案"}]}
+{"id":"W-c633d361dbd25efa","word":"タダ","group":"V","answer":"1|以票价几乎免费解释常年满座","reason":"以票价几乎免费解释常年满座","judgments":[{"position":"2031/139/19-21","decision":"1","meaning":"免费"}]}
+{"id":"W-c63c70a1ce2d928a","word":"砂上","group":"V","answer":"P:砂上の楼閣|以沙上楼阁喻永不分开的约定根基不稳","reason":"以沙上楼阁喻永不分开的约定根基不稳","judgments":[{"position":"3909/89/8-10","decision":"P:砂上の楼閣","phrase":"砂上の楼閣"}]}
+{"id":"W-c63f0bc7f49b7fbc","word":"勤務","group":"V","answer":"1|往后实际就留在当地工作","reason":"往后实际就留在当地工作","judgments":[{"position":"2514/53/30-32","decision":"1","meaning":"勤务；服务；工作"}]}
+{"id":"W-c64391fb6d092d51","word":"置いてきぼり","group":"V","answer":"1|和纱伤心质问为何总丢下自己","reason":"和纱伤心质问为何总丢下自己","judgments":[{"position":"1011_030/647/9-15","decision":"1","meaning":"丢下；遗弃；抛弃"}]}
+{"id":"W-c654bd0f2f5ca3d6","word":"滅びる","group":"V","answer":"1|陷入困境无力动弹，只能慢慢毁灭","reason":"陷入困境无力动弹，只能慢慢毁灭","judgments":[{"position":"2316/368/8-10","decision":"1","meaning":"衰亡；沦亡；败亡；毁灭；灭绝；消亡"}]}
+{"id":"W-c66892431c51a4ec","word":"暫定","group":"V","answer":"1|离职后由松冈全接手是临时安排","reason":"离职后由松冈全接手是临时安排","judgments":[{"position":"3108/92/17-19","decision":"1","meaning":"临时的；暂定的；暂时的；过渡性的"}]}
+{"id":"W-c6b16b3bdb76bc15","word":"出迎える","group":"V","answer":"1|回忆前些天到机场曾是为了接人","reason":"回忆前些天到机场曾是为了接人","judgments":[{"position":"1013/194/27-30","decision":"1","meaning":"迎接；迎候"}]}
+{"id":"W-c6e5ead287b6adfd","word":"ライブハウス","group":"V","answer":"1|以当地小演出场地对比巴黎大舞台","reason":"以当地小演出场地对比巴黎大舞台","judgments":[{"position":"4009/190/7-13","decision":"1","meaning":"小型现场演出场馆"}]}
+{"id":"W-c7015a776e82b8ec","word":"逆方向","group":"V","answer":"1|道别后本该各往相反的方向走","reason":"道别后本该各往相反的方向走","judgments":[{"position":"3001/653/18-21","decision":"1","meaning":"相反方向；逆向；反方向"}]}
+{"id":"W-c738df21c0f62894","word":"ギア","group":"V","answer":"1|停车踩离合后把挡位切到空挡","reason":"停车踩离合后把挡位切到空挡","judgments":[{"position":"5203/60/193-195","decision":"1","meaning":"gear 挡位"}]}
+{"id":"W-c770ff2ab45916e5","word":"電車賃","group":"V","answer":"1|采购价超过三个人来回的乘车费用","reason":"采购价超过三个人来回的乘车费用","judgments":[{"position":"1010_030/292/48-51","decision":"1","meaning":"电车车费；列车车票"}]}
+{"id":"W-c782f0d73f4836e7","word":"見込み違い","group":"V","answer":"1|发现自己先前对人的评价有误","reason":"发现自己先前对人的评价有误","judgments":[{"position":"1002/381/10-15","decision":"1","meaning":"估计错误；计算失误"}]}
+{"id":"W-c7a12db02045f095","word":"鬱屈","group":"V","answer":"1|藏在心底已久的压抑情感要迸发","reason":"藏在心底已久的压抑情感要迸发","judgments":[{"position":"3902/576/30-32","decision":"1","meaning":"郁闷；沉闷；压抑"}]}
+{"id":"W-c7ae3abf443baa12","word":"放校","group":"V","answer":"1|读到第七年还不毕业便会被退学","reason":"读到第七年还不毕业便会被退学","judgments":[{"position":"2407/34/24-26","decision":"1","meaning":"开除学籍；被逐出学校"}]}
+{"id":"W-c7c865479b98e149","word":"破裂音","group":"V","answer":"+啪的一声|写接触时短促清脆的响动，不是语音术语","reason":"写接触时短促清脆的响动，不是语音术语","judgments":[{"position":"3902/613/21-24","decision":"+啪的一声","meaning":"啪的一声"}]}
+{"id":"W-c7d33703e592b0b2","word":"言葉遣い","group":"V","answer":"1|说两人相似之处包括措辞谈吐","reason":"说两人相似之处包括措辞谈吐","judgments":[{"position":"2511/486/24-28","decision":"1","meaning":"说话方式；措辞；语言运用"}]}
+{"id":"W-c7d98ea5be8be54c","word":"ひそか","group":"V","answer":"1|和纱嘴硬不愿暗自对练琴者有好感","reason":"和纱嘴硬不愿暗自对练琴者有好感","judgments":[{"position":"5002/17/279-282","decision":"1","meaning":"秘密的；私密的；隐秘的"}]}
+{"id":"W-c809e083a995f16e","word":"冷や奴","group":"V","answer":"1|点餐时和炸豆腐并列的凉豆腐","reason":"点餐时和炸豆腐并列的凉豆腐","judgments":[{"position":"3002/7/17-20","decision":"1","meaning":"冷豆腐；凉豆腐"}]}
+{"id":"W-c8212ffab25e892c","word":"部品","group":"V","answer":"1|把恢复控制的手脚比作身体零件","reason":"把恢复控制的手脚比作身体零件","judgments":[{"position":"3904/188/21-23","decision":"1","meaning":"零件；配件；部件"}]}
+{"id":"W-c8458ea321638f32","word":"ピック","group":"V","answer":"1|收下吉他拨片当护身符珍藏","reason":"收下吉他拨片当护身符珍藏","judgments":[{"position":"2411/493/14-17","decision":"1","meaning":"pick 吉他拨片"}]}
+{"id":"W-c845b8e98d653e90","word":"ジンジャエール","group":"V","answer":"1|麻理端来干杯的是姜汁汽水","reason":"麻理端来干杯的是姜汁汽水","judgments":[{"position":"2507/19/20-27","decision":"1","meaning":"ginger ale 姜汁汽水"}]}
+{"id":"W-c8465290f40947da","word":"受け容れる","group":"V","answer":"1|老师笑着接受学生无礼的要求","reason":"老师笑着接受学生无礼的要求","judgments":[{"position":"5000/4/203-207","decision":"1","meaning":"接受；接纳；同意"}]}
+{"id":"W-c8559e7791a0cc08","word":"雲間","group":"V","answer":"1|海边公园靠云层缝隙透下的阳光取暖","reason":"海边公园靠云层缝隙透下的阳光取暖","judgments":[{"position":"3103/234/8-10","decision":"1","meaning":"云隙；云间"}]}
+{"id":"W-c86ec9c62395bea6","word":"自爆","group":"V","answer":"+自讨苦吃|本想攻击别人反让自己受双倍伤害","reason":"本想攻击别人反让自己受双倍伤害","judgments":[{"position":"3018/280/49-51","decision":"+自讨苦吃","meaning":"自讨苦吃"}]}
+{"id":"W-c873a6d5d49869de","word":"依緒","group":"V","answer":"1|A雪菜点名说依绪也招客，B想象依绪笑完会拍肩","reason":"A雪菜点名说依绪也招客，B想象依绪笑完会拍肩","judgments":[{"position":"1007/1334/1-3","decision":"1","meaning":"いお 名字"},{"position":"2017/202/15-17","decision":"1","meaning":"いお 名字"}]}
+{"id":"W-c876f8f2c3aab4bc","word":"精算","group":"V","answer":"+偿清、抵偿|请求用惩罚偿还罪过，借结账喻赎罪","reason":"请求用惩罚偿还罪过，借结账喻赎罪","judgments":[{"position":"3107/161/25-27","decision":"+偿清、抵偿","meaning":"偿清、抵偿"}]}
+{"id":"W-c87b4054535c7ec2","word":"ずけずけ","group":"V","answer":"1|当着本人面毫不客气直指其忘恩负义","reason":"当着本人面毫不客气直指其忘恩负义","judgments":[{"position":"3013/202/18-22","decision":"1","meaning":"直言不讳地；坦率地；直白地；毫无保留地；直截了当地；毫不迟疑地"}]}
+{"id":"W-c87e60b5c0a00e05","word":"飲みかける","group":"V","answer":"P:飲みかけ|接の修饰茶，是名词用法，指和纱喝过还没喝完","reason":"接の修饰茶，是名词用法，指和纱喝过还没喝完","judgments":[{"position":"3017/314/29-33","decision":"P:飲みかけ","phrase":"飲みかけ"}]}
+{"id":"W-c886581f2ced5853","word":"技量","group":"V","answer":"1|键盘手凭高超演奏本领不输主唱","reason":"键盘手凭高超演奏本领不输主唱","judgments":[{"position":"2402/1163/5-7","decision":"1","meaning":"能力；才能；技能；本领"}]}
+{"id":"W-c89560da69a0881b","word":"揉みほぐす","group":"V","answer":"1|从脚底到脚趾细细揉按放松","reason":"从脚底到脚趾细细揉按放松","judgments":[{"position":"2507/479/57-62","decision":"1","meaning":"揉搓；按摩"}]}
+{"id":"W-c8981bf7fdd95125","word":"リサイタル","group":"V","answer":"1|独自弹琴盖过楼下吹奏部，戏称独奏会","reason":"独自弹琴盖过楼下吹奏部，戏称独奏会","judgments":[{"position":"5003/6/261-266","decision":"1","meaning":"recital 独奏会"}]}
+{"id":"W-c8ae978f0f5a869e","word":"清水","group":"V","answer":"1|同班女生自报全名，清水是早百合的姓","reason":"同班女生自报全名，清水是早百合的姓","judgments":[{"position":"2032/215/1-3","decision":"1","meaning":"しみず 姓氏"}]}
+{"id":"W-c8ecf25ce4ca9eb4","word":"評価基準","group":"V","answer":"1|喜欢上女生的理由恰符武也择人的标准","reason":"喜欢上女生的理由恰符武也择人的标准","judgments":[{"position":"3903/413/14-18","decision":"1","meaning":"评价标准；评估基准"}]}
+{"id":"W-c922cb31019e44c0","word":"見抜ける","group":"V","answer":"1|大家没能看透的结论被依绪道出","reason":"大家没能看透的结论被依绪道出","judgments":[{"position":"3002/201/5-8","decision":"1","meaning":"看穿；识破；能够看透"}]}
+{"id":"W-c925efd1d29b1e00","word":"嘲笑","group":"V","answer":"1|典型的起身眩晕使他只能自嘲","reason":"典型的起身眩晕使他只能自嘲","judgments":[{"position":"2407/219/19-21","decision":"1","meaning":"嘲笑；嘲讽；讥讽；冷笑"}]}
+{"id":"W-c927da3e98b8a834","word":"投資","group":"V","answer":"1|公司视新人成本为日后会有回报的投入","reason":"公司视新人成本为日后会有回报的投入","judgments":[{"position":"2507/55/19-21","decision":"1","meaning":"投资"}]}
+{"id":"W-c93674a0ea2ef870","word":"平積み","group":"V","answer":"1|唱片正面向上平摞着出售","reason":"唱片正面向上平摞着出售","judgments":[{"position":"1005/232/44-47","decision":"1","meaning":"平放堆积；正面朝上堆放（杂志、书籍等）"}]}
+{"id":"W-c9579e2a54d9852e","word":"刺激的","group":"V","answer":"1|咖喱久煮后不再有强烈辛香","reason":"咖喱久煮后不再有强烈辛香","judgments":[{"position":"3017/48/21-24","decision":"1","meaning":"刺激的；令人兴奋的；挑衅性的"}]}
+{"id":"W-c9681e4857e727e9","word":"コンクリ","group":"V","answer":"1|窗下用混凝土铺硬的地面摔下去危险","reason":"窗下用混凝土铺硬的地面摔下去危险","judgments":[{"position":"2006/143/27-31","decision":"1","meaning":"concrete 混凝土"}]}
+{"id":"W-c96a0deb887c2a1f","word":"恩師","group":"V","answer":"1|师生缺少真情，无人能被和纱视作恩师","reason":"师生缺少真情，无人能被和纱视作恩师","judgments":[{"position":"3021/100/23-25","decision":"1","meaning":"恩师；恩师（对自己有深厚恩情的老师）"}]}
+{"id":"W-c977c8e20f1fd8ec","word":"質実","group":"V","answer":"P:質実剛健|用朴实刚健概括杂志用纸等整体风格","reason":"用朴实刚健概括杂志用纸等整体风格","judgments":[{"position":"2017/116/12-14","decision":"P:質実剛健","phrase":"質実剛健"}]}
+{"id":"W-c9d48640f43dd97b","word":"ズブズブ","group":"V","answer":"1|指麻理陷入感情越来越深难以抽身","reason":"指麻理陷入感情越来越深难以抽身","judgments":[{"position":"2515/290/45-49","decision":"1","meaning":"越陷越深"}]}
+{"id":"W-c9f7a99715ba7d1a","word":"代替品","group":"V","answer":"1|质问难道小春只是雪菜的替身","reason":"质问难道小春只是雪菜的替身","judgments":[{"position":"2315/83/33-36","decision":"1","meaning":"替代品；备用品"}]}
+{"id":"W-ca10082d87e08dfa","word":"素っ気無い","group":"V","answer":"1|小春报姓名时语气冷淡","reason":"小春报姓名时语气冷淡","judgments":[{"position":"2002/202/0-5","decision":"1","meaning":"冷淡；简慢；生硬；不客气"}]}
+{"id":"W-ca3d53ad8f3600cb","word":"クラッシャー","group":"V","answer":"P:サークルクラッシャー|讽刺搅乱社团关系的人，非粉碎机器","reason":"讽刺搅乱社团关系的人，非粉碎机器","judgments":[{"position":"2029/485/29-35","decision":"P:サークルクラッシャー","phrase":"サークルクラッシャー"}]}
+{"id":"W-ca6b8442b5ab16f5","word":"紆余","group":"V","answer":"P:紆余曲折|固定四字词表示一路经历的种种波折","reason":"固定四字词表示一路经历的种种波折","judgments":[{"position":"2507/507/12-14","decision":"P:紆余曲折","phrase":"紆余曲折"}]}
+{"id":"W-ca893f822ebcb60f","word":"手早い","group":"V","answer":"1|雪菜手脚麻利，做好多道菜分装冷藏","reason":"雪菜手脚麻利，做好多道菜分装冷藏","judgments":[{"position":"2407/459/8-11","decision":"1","meaning":"手脚敏捷；动作迅速；反应灵敏"}]}
+{"id":"W-caa0db4a5859f375","word":"復讐","group":"V","answer":"1|自认未曾招恨到会被和纱报复","reason":"自认未曾招恨到会被和纱报复","judgments":[{"position":"3903/358/6-8","decision":"1","meaning":"复仇；报仇"}]}
+{"id":"W-caaec94e44fbb8b0","word":"探り当てる","group":"V","answer":"1|千晶试探后终于找到正确方法","reason":"千晶试探后终于找到正确方法","judgments":[{"position":"2402/1651/11-15","decision":"1","meaning":"探寻出；查探出；找到"}]}
+{"id":"W-cafcdc546ec1becd","word":"ルー","group":"V","answer":"1|母亲亲手做咖喱却用市售咖喱块","reason":"母亲亲手做咖喱却用市售咖喱块","judgments":[{"position":"5201/21/150-152","decision":"1","meaning":"roux 咖喱块"}]}
+{"id":"W-cb015f686e2b60bb","word":"全面","group":"V","answer":"+最显眼的位置|以一人演技为全剧卖点，搭配押し立てる疑取同音前面义","reason":"以一人演技为全剧卖点，搭配押し立てる疑取同音前面义","judgments":[{"position":"2411/322/36-38","decision":"+最显眼的位置","meaning":"最显眼的位置"}]}
+{"id":"W-cb29fb68df24c523","word":"ためらい","group":"V","answer":"1|即使联系不上人也会毫不迟疑奔赴现场","reason":"即使联系不上人也会毫不迟疑奔赴现场","judgments":[{"position":"2507/781/17-21","decision":"1","meaning":"犹豫；踌躇；迟疑"}]}
+{"id":"W-cb3bedd5673f448e","word":"持ち掛ける","group":"V","answer":"+主动找人谈起|依绪追上雪菜说悄悄话，非提出方案","reason":"依绪追上雪菜说悄悄话，非提出方案","judgments":[{"position":"5202/6/95-99","decision":"+主动找人谈起","meaning":"主动找人谈起"}]}
+{"id":"W-cb4ec245528ff483","word":"見つかる","group":"V","answer":"1|A找找应能找到雪菜家人，B房中处处发现此前痕迹","reason":"A找找应能找到雪菜家人，B房中处处发现此前痕迹","judgments":[{"position":"1008/167/23-27","decision":"1","meaning":"被发现；被找到"},{"position":"2022/96/30-34","decision":"1","meaning":"被发现；被找到"}]}
+{"id":"W-cb5fcf1180dd5cde","word":"同士","group":"V","answer":"+彼此都是……的人|接初めて说双方都是第一次，非伙伴称谓","reason":"接初めて说双方都是第一次，非伙伴称谓","judgments":[{"position":"1012_030/589/25-27","decision":"+彼此都是……的人","meaning":"彼此都是……的人"}]}
+{"id":"W-cb709c685d925e60","word":"ホン","group":"V","answer":"1|谈舞台表演，排练前读的是剧本","reason":"谈舞台表演，排练前读的是剧本","judgments":[{"position":"2411/955/22-24","decision":"1","meaning":"剧本"}]}
+{"id":"W-cb9e391bf8bf516b","word":"バロメーター","group":"V","answer":"1|以吐槽尖锐程度作心理健康晴雨表","reason":"以吐槽尖锐程度作心理健康晴雨表","judgments":[{"position":"2013/131/21-27","decision":"1","meaning":"barometer 晴雨表"}]}
+{"id":"W-cba53c556af31c95","word":"クオリティ","group":"V","answer":"1|让她把花样上的精力都用来提高演奏水准","reason":"让她把花样上的精力都用来提高演奏水准","judgments":[{"position":"3208/156/31-36","decision":"1","meaning":"quality 演奏质量"}]}
+{"id":"W-cbba9bfc7b226a4a","word":"ぽろぽろ","group":"V","answer":"1|说话间眼泪大颗大颗往下掉","reason":"说话间眼泪大颗大颗往下掉","judgments":[{"position":"2030/91/2-6","decision":"1","meaning":"大滴地；成滴状地"}]}
+{"id":"W-cbd9667c3fa1225e","word":"生存","group":"V","answer":"1|自嘲日子只算活着，连生活都谈不上","reason":"自嘲日子只算活着，连生活都谈不上","judgments":[{"position":"2402/1110/23-25","decision":"1","meaning":"存在；生存；生命；存活"}]}
+{"id":"W-cbf0cdf18abecc92","word":"無修正","group":"V","answer":"1|问有没有未经删改遮挡的成人影片","reason":"问有没有未经删改遮挡的成人影片","judgments":[{"position":"2012/364/6-9","decision":"1","meaning":"未修正；未编辑；未删节；未删改；未审查"}]}
+{"id":"W-cbf762267cfb951e","word":"消費","group":"V","answer":"+喝掉、消耗|正喝第一杯快到第二杯，没谈花费","reason":"正喝第一杯快到第二杯，没谈花费","judgments":[{"position":"2014/309/9-11","decision":"+喝掉、消耗","meaning":"喝掉、消耗"}]}
+{"id":"W-cbffd47aa756e9b0","word":"お調子者","group":"V","answer":"1|说小木曾虽易得意忘形但本性善良","reason":"说小木曾虽易得意忘形但本性善良","judgments":[{"position":"2009/683/17-21","decision":"1","meaning":"容易得意忘形的人；善于随声附和的人；容易被带动的人"}]}
+{"id":"W-cc03c9f5dc409779","word":"見分ける","group":"V","answer":"1|自叹分不清她是在演还是真性情","reason":"自叹分不清她是在演还是真性情","judgments":[{"position":"2408/162/22-26","decision":"1","meaning":"区别；识别；分辨；区分"}]}
+{"id":"W-cc0bccbad6264ac5","word":"解説","group":"V","answer":"1|为让自己听懂，缓慢仔细讲解解决办法","reason":"为让自己听懂，缓慢仔细讲解解决办法","judgments":[{"position":"3906/320/40-42","decision":"1","meaning":"解说；注解；解释；阐述"}]}
+{"id":"W-cc147e162c82bbc7","word":"開始","group":"V","answer":"1|A活动招募开始当天，B十点开始受理购票","reason":"A活动招募开始当天，B十点开始受理购票","judgments":[{"position":"1002/409/34-36","decision":"1","meaning":"开始；开端；起始；着手"},{"position":"3005/27/22-24","decision":"1","meaning":"开始；开端；起始；着手"}]}
+{"id":"W-cc55004c9547def9","word":"おやすみなさい","group":"V","answer":"1|A留食物前道晚安，B道晚安后补谢礼物","reason":"A留食物前道晚安，B道晚安后补谢礼物","judgments":[{"position":"3201/247/7-14","decision":"1","meaning":"晚安"},{"position":"3905/29/7-14","decision":"1","meaning":"晚安"}]}
+{"id":"W-cc5eaa6f22fe2c89","word":"職業","group":"V","answer":"1|右手是谋生工具，从职业看难以想象会弄伤它","reason":"右手是谋生工具，从职业看难以想象会弄伤它","judgments":[{"position":"3016/295/13-15","decision":"1","meaning":"职业；工作；行业；营生；行当"}]}
+{"id":"W-cc815cbd7b052f11","word":"計略","group":"V","answer":"1|遗憾没能顺势中她为帮忙而设的计","reason":"遗憾没能顺势中她为帮忙而设的计","judgments":[{"position":"2301/24/10-12","decision":"1","meaning":"计划；计策；诡计；陷阱；阴谋"}]}
+{"id":"W-cc9d6b099914c44f","word":"秤","group":"V","answer":"P:秤に掛ける|与自己可能失去的东西相权衡，无实物秤","reason":"与自己可能失去的东西相权衡，无实物秤","judgments":[{"position":"2321/260/17-18","decision":"P:秤に掛ける","phrase":"秤に掛ける"}]}
+{"id":"W-ccce49e2535d1897","word":"ボイトレ","group":"V","answer":"1|抢着唱是想展示练声的成果","reason":"抢着唱是想展示练声的成果","judgments":[{"position":"4002/178/21-25","decision":"1","meaning":"voice training 声乐训练"}]}
+{"id":"W-cce2cbc81172c946","word":"話し合う","group":"V","answer":"1|A劝两人彻底谈一次，B同意交谈但要彼此坦诚","reason":"A劝两人彻底谈一次，B同意交谈但要彼此坦诚","judgments":[{"position":"2503/243/19-23","decision":"1","meaning":"讨论；商量；协商"},{"position":"2009/571/1-5","decision":"1","meaning":"讨论；商量；协商"}]}
+{"id":"W-cd0cbf2621be294e","word":"別次元","group":"V","answer":"1|雪菜的要求和金额大小完全是两回事","reason":"雪菜的要求和金额大小完全是两回事","judgments":[{"position":"3001/551/20-23","decision":"1","meaning":"另一个次元；不同层次；完全不同的水平"}]}
+{"id":"W-cd44fc6a4e165ecd","word":"てこずる","group":"V","answer":"1|按理解力该轻松解出的题却费了好大劲","reason":"按理解力该轻松解出的题却费了好大劲","judgments":[{"position":"2308/35/43-47","decision":"1","meaning":"费力；吃力；难以应付"}]}
+{"id":"W-cd4e8412ddfcecf3","word":"主義","group":"V","answer":"1|与理论相对，强调自己奉行现场实践原则","reason":"与理论相对，强调自己奉行现场实践原则","judgments":[{"position":"2022/132/32-34","decision":"1","meaning":"学说；规则；原则；-主义"}]}
+{"id":"W-cd557b6b505a9706","word":"おくび","group":"V","answer":"P:おくびにも出さない|和纱丝毫没流露对他的关心，非打嗝","reason":"和纱丝毫没流露对他的关心，非打嗝","judgments":[{"position":"6004/113/22-25","decision":"P:おくびにも出さない","phrase":"おくびにも出さない"}]}
+{"id":"W-cd61bf37aa4d581e","word":"なけなし","group":"V","answer":"1|雪菜鼓起仅有的一点勇气拨电话","reason":"雪菜鼓起仅有的一点勇气拨电话","judgments":[{"position":"2009/1121/4-8","decision":"1","meaning":"仅有的一点；微薄的；少得可怜的"}]}
+{"id":"W-cd7165865e2c4be7","word":"とっぷり","group":"V","answer":"1|两小时过去，天色已全黑","reason":"两小时过去，天色已全黑","judgments":[{"position":"2407/196/2-6","decision":"1","meaning":"完全地；彻底地；充分地"}]}
+{"id":"W-cd8fe966dc32e16c","word":"異動","group":"V","answer":"1|不想进公司第一年就被调岗","reason":"不想进公司第一年就被调岗","judgments":[{"position":"3001/46/15-17","decision":"1","meaning":"（人事）变动；调动；转任；人事重组"}]}
